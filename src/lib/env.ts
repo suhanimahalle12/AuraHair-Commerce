@@ -2,8 +2,8 @@ import { z } from "zod";
 
 /**
  * Server-side environment validation — the single place env vars are read.
- * Validation is lazy (first access) so `next build` succeeds without a full
- * runtime environment; misconfiguration fails fast on first real use.
+ * Validation is lazy (first access) so tooling without a full runtime env
+ * can still import modules; misconfiguration fails fast on first real use.
  */
 const envSchema = z.object({
   MONGODB_URI: z
@@ -13,6 +13,18 @@ const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
   LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).default("info"),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+
+  // Auth (Phase 1)
+  NEXTAUTH_SECRET: z
+    .string()
+    .min(16, "NEXTAUTH_SECRET must be at least 16 chars — generate with: openssl rand -base64 32"),
+  NEXTAUTH_URL: z.string().url().optional(),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+
+  // Email (full provider wiring lands in Phase 3; reset emails use it already)
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default("OJAS <onboarding@resend.dev>"),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -28,4 +40,10 @@ export function env(): Env {
   }
   cached = parsed.data;
   return cached;
+}
+
+/** True when a Google OAuth app is configured (enables the Google sign-in option). */
+export function googleAuthEnabled(): boolean {
+  const e = env();
+  return Boolean(e.GOOGLE_CLIENT_ID && e.GOOGLE_CLIENT_SECRET);
 }

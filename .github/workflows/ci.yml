@@ -31,7 +31,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          MONGODB_URI: mongodb://localhost:27017/ojas
+          MONGODB_URI: mongodb://127.0.0.1:27017/ojas
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
+          NEXTAUTH_SECRET: ci-only-build-secret-not-used-at-runtime
+          NEXTAUTH_URL: http://localhost:3000
 
   # Playwright end-to-end job is added in Phase 8 (per CLAUDE.md build phases).

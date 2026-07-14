@@ -12,7 +12,7 @@
 | Phase | Status |
 |---|---|
 | 0 — Scaffolding | ✅ Complete (2026-07-14) — app boots, DB connects, lint/typecheck/tests/build green |
-| 1 — Data & Auth | ⬜ Not started |
+| 1 — Data & Auth | ✅ Complete (2026-07-14) — seed (8 products/6 ingredients/5 concerns/3 collections/3 posts, all with SeoAeoGeo), NextAuth v4 (owner+customer verified live), reset flow, middleware + server-side role gates |
 | 2 — Storefront core | ⬜ Not started |
 | 3 — Checkout & Orders | ⬜ Not started |
 | 4 — Remaining storefront pages | ⬜ Not started |

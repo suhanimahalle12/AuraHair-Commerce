@@ -11,9 +11,10 @@ import { Schema } from "mongoose";
 
 export const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** Validator for integer money (paise) and integer count fields. */
+/** Validator for integer money (paise) and integer count fields.
+ *  Tolerates null — several fields use `default: null` to mean "not set". */
 export const intValidator = {
-  validator: (v: number) => Number.isSafeInteger(v),
+  validator: (v: number | null) => v === null || Number.isSafeInteger(v),
   message: "{PATH} must be an integer (money is stored as paise, never floats)",
 };
 

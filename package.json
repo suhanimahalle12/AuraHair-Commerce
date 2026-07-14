@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:db": "tsx scripts/dev-db.ts",
+    "seed": "tsx scripts/seed/index.ts",
+    "seed:reset": "tsx scripts/seed/index.ts --reset",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -15,9 +17,11 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "bcryptjs": "3.0.3",
     "framer-motion": "12.42.2",
     "mongoose": "8.24.1",
     "next": "15.5.20",
+    "next-auth": "4.24.14",
     "pino": "9.14.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
