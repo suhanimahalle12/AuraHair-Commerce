@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/*
+ * OJAS design tokens — single source of truth (CLAUDE.md §2).
+ * Components must use these tokens (via Tailwind classes like bg-oj-cream,
+ * text-oj-forest, font-display) — never scattered inline hex values.
+ */
+@theme {
+  --color-oj-cream: #f6f1e7;
+  --color-oj-forest: #1f3b2e;
+  --color-oj-forest-deep: #16281f;
+  --color-oj-ink: #26241f;
+  --color-oj-gold: #b0894f;
+  --color-oj-gold-light: #c6a667;
+  --color-oj-sand: #e8dfc8;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-body: var(--font-manrope), "Manrope", sans-serif;
+
+  /* Motion language (CLAUDE.md §2) */
+  --ease-oj-reveal: cubic-bezier(0.16, 0.84, 0.44, 1);
+
+  /* Letter-spacing scale for uppercase nav/labels */
+  --tracking-oj-label: 0.08em;
+  --tracking-oj-wide: 0.22em;
+  --tracking-oj-logo: 0.34em;
+  --tracking-oj-max: 0.42em;
+}
+
+/* Raw brand variables per the reference UI, for non-Tailwind contexts
+   (emails previews, JSON-LD-adjacent inline styles, canvas, etc.) */
+:root {
+  --oj-cream: #f6f1e7;
+  --oj-forest: #1f3b2e;
+  --oj-forest-deep: #16281f;
+  --oj-ink: #26241f;
+  --oj-gold: #b0894f;
+  --oj-gold-light: #c6a667;
+  --oj-sand: #e8dfc8;
+}
+
+body {
+  background-color: var(--oj-cream);
+  color: var(--oj-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--oj-gold-light);
+  color: var(--oj-forest-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# testing
+coverage/
+
+# env — never commit secrets; .env.example is the documented template
+.env
+.env.local
+.env.*.local
+
+# misc
+*.pem
+.DS_Store
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# local dev database data (docker volume bind / memory-server cache)
+.mongo-data/
+
+# reference design files (not part of the shipped app)
+E-commerce Platform UI/
+
+# local Claude Code permissions (machine-specific)
+.claude/settings.local.json

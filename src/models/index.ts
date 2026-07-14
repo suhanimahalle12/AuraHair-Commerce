@@ -1,0 +1,38 @@
+/**
+ * Barrel for all Mongoose models (CLAUDE.md §5). Importing from "@/models"
+ * also guarantees every schema is registered before population/queries run.
+ *
+ * Note: auth session storage is managed by the Auth.js MongoDB adapter
+ * (introduced in Phase 1) — see DECISIONS.md.
+ */
+export * from "./common";
+export * from "./seoAeoGeo";
+export * from "./registry";
+
+export * from "./User";
+export * from "./Product";
+export * from "./Collection";
+export * from "./Concern";
+export * from "./Ingredient";
+export * from "./Review";
+export * from "./QAThread";
+export * from "./Cart";
+export * from "./Order";
+export * from "./Payment";
+export * from "./ShippingMethod";
+export * from "./TaxRule";
+export * from "./Coupon";
+export * from "./CouponRedemption";
+export * from "./Wishlist";
+export * from "./LoyaltyAccount";
+export * from "./LoyaltyTransaction";
+export * from "./BlogPost";
+export * from "./Faq";
+export * from "./PolicyPage";
+export * from "./HomepageSection";
+export * from "./Announcement";
+export * from "./ContactSubmission";
+export * from "./AuditLog";
+export * from "./Settings";
+export * from "./Redirect";
+export * from "./SystemPageSeo";
