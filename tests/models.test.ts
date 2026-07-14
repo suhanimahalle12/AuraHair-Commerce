@@ -41,6 +41,7 @@ describe("Mongoose schemas (Phase 0 smoke, real in-memory MongoDB)", () => {
         "Ingredient",
         "LoyaltyAccount",
         "LoyaltyTransaction",
+        "NewsletterSubscriber",
         "Order",
         "Payment",
         "PolicyPage",

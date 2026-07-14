@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Product placeholder art is first-party SVG (public/images/products);
+    // scripts are neutralised via the CSP below.
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   eslint: {
     // Linting is a separate, mandatory gate (npm run lint — pre-commit + CI).

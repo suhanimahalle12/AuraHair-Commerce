@@ -55,6 +55,8 @@ export interface Product {
   ratingAvg: number;
   ratingCount: number;
   soldCount: number;
+  /** Cheapest variant price — recomputed on every save; powers price sort/filter. */
+  minPricePaise: number;
   seo: SeoAeoGeo;
   deletedAt: Date | null; // soft delete (CLAUDE.md §5)
   createdAt: Date;
@@ -134,11 +136,21 @@ ProductSchema.add({
   ratingAvg: { type: Number, default: 0, min: 0, max: 5 },
   ratingCount: { type: Number, default: 0, validate: intValidator, min: 0 },
   soldCount: { type: Number, default: 0, validate: intValidator, min: 0 },
+  minPricePaise: { type: Number, default: 0, validate: intValidator, min: 0, index: true },
   seo: { type: SeoAeoGeoSchema, default: () => ({}) },
   deletedAt: { type: Date, default: null, index: true },
 });
 
 attachSlugSync(ProductSchema);
+
+// Derived pricing field — always recomputed, never trusted from input.
+ProductSchema.pre("validate", function (next) {
+  const variants = this.variants ?? [];
+  this.minPricePaise = variants.length
+    ? Math.min(...variants.map((v: { pricePaise: number }) => v.pricePaise))
+    : 0;
+  next();
+});
 
 // Cross-document SKU uniqueness (duplicates within one document are caught by
 // the array validator above).

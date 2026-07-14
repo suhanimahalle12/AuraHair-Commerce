@@ -8,6 +8,12 @@ jobs:
   quality:
     name: Lint, typecheck, unit tests, build
     runs-on: ubuntu-latest
+    services:
+      # ISR pages (Home/PDP) prerender from the database at build time.
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
     steps:
       - uses: actions/checkout@v4
 

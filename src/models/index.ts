@@ -31,6 +31,7 @@ export * from "./Faq";
 export * from "./PolicyPage";
 export * from "./HomepageSection";
 export * from "./Announcement";
+export * from "./NewsletterSubscriber";
 export * from "./ContactSubmission";
 export * from "./AuditLog";
 export * from "./Settings";
