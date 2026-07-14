@@ -34,6 +34,7 @@ export * from "./Announcement";
 export * from "./NewsletterSubscriber";
 export * from "./ContactSubmission";
 export * from "./AuditLog";
+export * from "./Counter";
 export * from "./Settings";
 export * from "./Redirect";
 export * from "./SystemPageSeo";

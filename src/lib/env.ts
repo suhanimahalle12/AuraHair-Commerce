@@ -22,9 +22,18 @@ const envSchema = z.object({
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),
 
-  // Email (full provider wiring lands in Phase 3; reset emails use it already)
+  // Email
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("OJAS <onboarding@resend.dev>"),
+
+  // Payments (Phase 3) — the active online gateway; COD is toggled in Settings
+  PAYMENT_PROVIDER: z.enum(["razorpay", "stripe"]).default("razorpay"),
+  RAZORPAY_KEY_ID: z.string().optional(),
+  RAZORPAY_KEY_SECRET: z.string().optional(),
+  RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
+  STRIPE_SECRET_KEY: z.string().optional(),
+  STRIPE_WEBHOOK_SECRET: z.string().optional(),
+  NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -46,4 +55,21 @@ export function env(): Env {
 export function googleAuthEnabled(): boolean {
   const e = env();
   return Boolean(e.GOOGLE_CLIENT_ID && e.GOOGLE_CLIENT_SECRET);
+}
+
+export function razorpayConfigured(): boolean {
+  const e = env();
+  return Boolean(e.RAZORPAY_KEY_ID && e.RAZORPAY_KEY_SECRET);
+}
+
+export function stripeConfigured(): boolean {
+  return Boolean(env().STRIPE_SECRET_KEY);
+}
+
+/** The online gateway that is both selected AND has credentials; null = COD only. */
+export function activeGateway(): "razorpay" | "stripe" | null {
+  const e = env();
+  if (e.PAYMENT_PROVIDER === "razorpay" && razorpayConfigured()) return "razorpay";
+  if (e.PAYMENT_PROVIDER === "stripe" && stripeConfigured()) return "stripe";
+  return null;
 }

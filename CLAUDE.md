@@ -14,7 +14,7 @@
 | 0 — Scaffolding | ✅ Complete (2026-07-14) — app boots, DB connects, lint/typecheck/tests/build green |
 | 1 — Data & Auth | ✅ Complete (2026-07-14) — seed (8 products/6 ingredients/5 concerns/3 collections/3 posts, all with SeoAeoGeo), NextAuth v4 (owner+customer verified live), reset flow, middleware + server-side role gates |
 | 2 — Storefront core | ✅ Complete (2026-07-14) — DB-driven Home, PLP filters/sort/pagination (verified counts), PDP with variants/reviews/Q&A, persistent guest+user cart (add/update/remove/merge verified live) |
-| 3 — Checkout & Orders | ⬜ Not started |
+| 3 — Checkout & Orders | ✅ Complete (2026-07-14) — guest+member COD purchases verified live (coupon, GST, loyalty 145pts, stock 120→118), Razorpay/Stripe behind PaymentProvider iface, idempotent webhooks, reservation sweeper, confirmation email, admin orders list |
 | 4 — Remaining storefront pages | ⬜ Not started |
 | 5 — Admin panel | ⬜ Not started |
 | 6 — SEO/AEO/GEO Control Center | ⬜ Not started |

@@ -28,7 +28,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin" className="transition-colors hover:text-oj-gold-light">
             Dashboard
           </Link>
-          {/* Products, Orders, Customers, CMS, SEO Control Center… — Phase 5/6 */}
+          <Link href="/admin/orders" className="transition-colors hover:text-oj-gold-light">
+            Orders
+          </Link>
+          {/* Products, Customers, CMS, SEO Control Center… — Phase 5/6 */}
         </nav>
       </aside>
       <div className="flex-1">

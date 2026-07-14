@@ -79,16 +79,14 @@ export function CartPageView({ upsell }: { upsell: ProductCardData[] }) {
           <p className="mt-4 font-body text-xs font-300 text-oj-ink/50">
             Promo codes and loyalty points are applied at checkout.
           </p>
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="mt-6 w-full cursor-not-allowed border border-oj-forest/30 bg-oj-forest/20 px-6 py-3.5 font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-forest/50"
+          <Link
+            href="/checkout"
+            className="mt-6 block w-full border border-oj-forest bg-oj-forest px-6 py-3.5 text-center font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep"
           >
-            Checkout — opening soon
-          </button>
+            Checkout
+          </Link>
           <p className="mt-2 text-center font-body text-[11px] text-oj-ink/45">
-            Secure checkout arrives with the next release of the atelier.
+            UPI, cards, netbanking and cash on delivery.
           </p>
         </aside>
       </div>
