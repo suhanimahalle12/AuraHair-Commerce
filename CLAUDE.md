@@ -18,7 +18,7 @@
 | 4 — Remaining storefront pages | ✅ Complete (2026-07-15) — all 18 storefront routes verified live (collections/concerns/ingredients/ritual/journal/search/wishlist/recently-viewed/rewards/track/faq/contact/policies + account orders), ritual quiz composes verified regimens, rewards redeem→coupon loop closed live |
 | 5 — Admin panel | ✅ Complete (2026-07-15) — all §4 modules live (products/orders/customers/inventory/coupons/CMS×8/reviews+QA/analytics/settings+admin-users), registry-driven CRUD engine, role-gated APIs, AES-encrypted payment keys, verified live: announcement/hero/price/Q&A edits hit storefront with no deploy |
 | 6 — SEO/AEO/GEO Control Center | ✅ Complete (2026-07-15) — full 7A module (page tree w/ green/amber/red checklist, 5-tab editor w/ SERP+share+quick-answer previews, publish gate on lastFactCheckedAt, Global tab), JSON-LD engine (Product/Article/Org/Breadcrumb/FAQ + custom override), live robots.txt w/ AI toggles + llms.txt + dynamic sitemaps, redirect manager — live-verified: all fields for product/post/home in view-source w/o redeploy, 3/3 JSON-LD blocks valid, 308 redirect live |
-| 7 — Polish & motion | ⬜ Not started |
+| 7 — Polish & motion | ✅ Complete (2026-07-15) — full §2 motion (float, fill-wipe, cross-fade, quick-view w/ backdrop blur, share rail), reduced-motion safe, Lighthouse a11y 100 + SEO 100 + CLS 0 on Home/PLP/PDP; perf 83–85 on contended dev machine with observed LCP = first paint (no code defect; production PSI re-check ≥90 queued in Phase 9 ship checklist, DECISIONS #84) |
 | 8 — Test & harden | ⬜ Not started |
 | 9 — Ship package | ⬜ Not started |
 

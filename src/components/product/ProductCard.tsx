@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
 import { RatingStars } from "@/components/product/RatingStars";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
+import { QuickViewModal } from "@/components/product/QuickView";
 import { formatPaise } from "@/lib/money";
 import type { ProductCardData } from "@/lib/catalog";
 
@@ -16,8 +18,16 @@ const FORMAT_LABELS: Record<string, string> = {
   "hair-mask": "Masque",
 };
 
-export function ProductCard({ product }: { product: ProductCardData }) {
+export function ProductCard({
+  product,
+  priority = false,
+}: {
+  product: ProductCardData;
+  /** True for above-the-fold grid slots — eager-loads the image (LCP). */
+  priority?: boolean;
+}) {
   const { addItem, pending } = useCart();
+  const [quickView, setQuickView] = useState(false);
   const multiVariant = product.variantCount > 1;
 
   return (
@@ -31,6 +41,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             src={product.image.url}
             alt={product.image.alt}
             fill
+            priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
@@ -39,9 +50,31 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       <div className="absolute right-3 top-3">
         <WishlistButton slug={product.slug} />
       </div>
+      <button
+        type="button"
+        onClick={() => setQuickView(true)}
+        className="absolute inset-x-3 top-[52%] hidden -translate-y-1/2 border border-oj-forest/20 bg-oj-cream/95 px-4 py-2.5 font-body text-[10px] font-600 uppercase tracking-[0.22em] text-oj-forest opacity-0 backdrop-blur-sm transition-opacity duration-300 hover:border-oj-gold hover:text-oj-gold group-hover:opacity-100 lg:block"
+      >
+        Quick view
+      </button>
+      {quickView ? (
+        <QuickViewModal
+          product={{
+            slug: product.slug,
+            name: product.name,
+            format: product.format,
+            shortDescription: product.shortDescription,
+            image: product.image,
+            ratingAvg: product.ratingAvg,
+            ratingCount: product.ratingCount,
+            variants: product.variants,
+          }}
+          onClose={() => setQuickView(false)}
+        />
+      ) : null}
 
       <div className="flex flex-1 flex-col gap-1.5 pt-4">
-        <p className="font-body text-[10px] font-600 uppercase tracking-[0.22em] text-oj-gold">
+        <p className="font-body text-[10px] font-600 uppercase tracking-[0.22em] text-oj-gold-text">
           {FORMAT_LABELS[product.format] ?? product.format}
         </p>
         <Link href={`/products/${product.slug}`}>

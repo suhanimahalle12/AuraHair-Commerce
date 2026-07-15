@@ -197,7 +197,7 @@ export default function SeoCenterPage() {
             {Object.entries(filteredGroups).map(([key, items]) =>
               items.length === 0 ? null : (
                 <div key={key}>
-                  <p className="border-b border-oj-forest/10 bg-oj-sand/30 px-4 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+                  <p className="border-b border-oj-forest/10 bg-oj-sand/30 px-4 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                     {GROUP_LABELS[key] ?? key} ({items.length})
                   </p>
                   {items.map((item) => {
@@ -232,14 +232,14 @@ export default function SeoCenterPage() {
             <GlobalTab groups={groups} onChanged={() => void loadTree()} />
           ) : !selected || !descriptor ? (
             <div className="flex h-64 items-center justify-center border border-oj-forest/15 bg-white/40">
-              <p className="font-body text-sm text-oj-ink/50">Pick a page to edit, or open Global.</p>
+              <p className="font-body text-sm text-oj-ink/75">Pick a page to edit, or open Global.</p>
             </div>
           ) : (
             <div className="flex flex-col gap-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="font-display text-2xl font-500 text-oj-forest">{label}</h2>
-                  <p className="font-body text-xs text-oj-ink/55">
+                  <p className="font-body text-xs text-oj-ink/75">
                     {SITE_URL}
                     {path} · {descriptor.live ? "live" : "draft"}
                   </p>
@@ -270,7 +270,7 @@ export default function SeoCenterPage() {
                     className={`border px-4 py-2.5 font-body text-[11px] font-600 uppercase tracking-[0.14em] transition-colors ${
                       tab === t.key
                         ? "border-oj-gold bg-oj-gold/10 text-oj-forest"
-                        : "border-oj-forest/20 text-oj-ink/60 hover:text-oj-gold"
+                        : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"
                     }`}
                   >
                     {t.label}
@@ -335,7 +335,7 @@ export default function SeoCenterPage() {
                         <AInput value={seo.twitterImage ?? ""} onChange={(e) => patch({ twitterImage: e.target.value })} />
                       </AField>
                     </div>
-                    <p className="font-body text-[11px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+                    <p className="font-body text-[11px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                       As shared on WhatsApp / LinkedIn / X
                     </p>
                     <SharePreview
@@ -482,7 +482,7 @@ export default function SeoCenterPage() {
                     <p className="font-body text-[10px] font-700 uppercase tracking-[0.18em] text-oj-forest">Preview as AI quick answer</p>
                     <QuickAnswerPreview quickAnswer={seo.quickAnswer ?? ""} label={label} />
                     <div className="flex flex-wrap items-center justify-between gap-4 border-t border-oj-forest/10 pt-4">
-                      <p className="font-body text-xs text-oj-ink/55">
+                      <p className="font-body text-xs text-oj-ink/75">
                         Last updated{" "}
                         {seo.updatedAt ? new Date(seo.updatedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "never"}
                         {updatedByEmail ? ` by ${updatedByEmail}` : ""}

@@ -58,7 +58,7 @@ export function SharePreview({
         <p className="mt-0.5 font-body text-sm font-600 text-oj-ink line-clamp-1">
           {title || "Share title appears here"}
         </p>
-        <p className="font-body text-xs text-oj-ink/60 line-clamp-2">
+        <p className="font-body text-xs text-oj-ink/75 line-clamp-2">
           {description || "Share description appears here."}
         </p>
       </div>

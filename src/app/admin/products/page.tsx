@@ -203,7 +203,7 @@ export default function ProductsAdminPage() {
           <thead>
             <tr className="border-b border-oj-forest/15">
               {["Product", "Format", "From", "Stock", "Rating", "Sold", "Status", ""].map((h, i) => (
-                <th key={i} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+                <th key={i} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                   {h}
                 </th>
               ))}

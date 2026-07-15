@@ -45,7 +45,7 @@ export function RecentlyViewedView() {
 
   if (cards === null) {
     return (
-      <p aria-busy="true" className="py-20 text-center font-body text-sm text-oj-ink/50">
+      <p aria-busy="true" className="py-20 text-center font-body text-sm text-oj-ink/75">
         Retracing your steps…
       </p>
     );
@@ -55,7 +55,7 @@ export function RecentlyViewedView() {
     return (
       <div className="flex flex-col items-center gap-5 py-20 text-center">
         <p className="font-display text-2xl text-oj-forest">No footprints yet.</p>
-        <p className="font-body text-sm font-300 text-oj-ink/60">
+        <p className="font-body text-sm font-300 text-oj-ink/75">
           Formulas you view will gather here for easy return.
         </p>
         <Link

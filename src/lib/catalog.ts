@@ -110,6 +110,8 @@ export interface ProductCardData {
   defaultSku: string | null;
   defaultVariantAvailable: boolean;
   variantCount: number;
+  /** Per-variant snapshot for quick-view (bounded: products have ≤10 variants). */
+  variants: { sku: string; label: string; pricePaise: number; available: boolean }[];
 }
 
 type LeanCardProduct = Pick<
@@ -148,6 +150,12 @@ export function toProductCard(product: LeanCardProduct): ProductCardData {
       ? defaultVariant.stockOnHand - defaultVariant.stockReserved > 0
       : false,
     variantCount: product.variants.length,
+    variants: product.variants.map((v) => ({
+      sku: v.sku,
+      label: v.label,
+      pricePaise: v.pricePaise,
+      available: v.stockOnHand - (v.stockReserved ?? 0) > 0,
+    })),
   };
 }
 

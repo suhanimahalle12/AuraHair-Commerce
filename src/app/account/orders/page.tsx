@@ -39,7 +39,7 @@ export default async function AccountOrdersPage() {
             Your account
           </p>
           <h1 className="mt-2 font-display text-4xl font-500 text-oj-forest">Order history</h1>
-          <Link href="/account" className="mt-3 inline-block font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/50 underline-offset-4 hover:text-oj-gold hover:underline">
+          <Link href="/account" className="mt-3 inline-block font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/75 underline-offset-4 hover:text-oj-gold hover:underline">
             ← Back to account
           </Link>
         </header>
@@ -68,7 +68,7 @@ export default async function AccountOrdersPage() {
                     <p className="font-body text-sm font-700 text-oj-forest transition-colors group-hover:text-oj-gold">
                       {order.orderNumber}
                     </p>
-                    <p className="mt-1 font-body text-xs text-oj-ink/60">
+                    <p className="mt-1 font-body text-xs text-oj-ink/75">
                       {new Date(order.createdAt).toLocaleDateString("en-IN", { dateStyle: "long" })}
                       {" · "}
                       {order.items.reduce((n, i) => n + i.quantity, 0)} items

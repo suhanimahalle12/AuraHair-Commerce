@@ -13,7 +13,7 @@ export function CartPageView({ upsell }: { upsell: ProductCardData[] }) {
 
   if (!cart) {
     return (
-      <div className="py-24 text-center font-body text-sm text-oj-ink/60" aria-busy="true">
+      <div className="py-24 text-center font-body text-sm text-oj-ink/75" aria-busy="true">
         Setting the table…
       </div>
     );
@@ -23,7 +23,7 @@ export function CartPageView({ upsell }: { upsell: ProductCardData[] }) {
     return (
       <div className="flex flex-col items-center gap-5 py-24 text-center">
         <h1 className="font-display text-4xl font-500 text-oj-forest">Your cart is quiet.</h1>
-        <p className="font-body text-sm font-300 text-oj-ink/60">
+        <p className="font-body text-sm font-300 text-oj-ink/75">
           A ritual begins with a single formula.
         </p>
         <Link
@@ -59,11 +59,11 @@ export function CartPageView({ upsell }: { upsell: ProductCardData[] }) {
               <dt>Subtotal</dt>
               <dd>{formatPaise(cart.subtotalPaise)}</dd>
             </div>
-            <div className="flex justify-between text-oj-ink/50">
+            <div className="flex justify-between text-oj-ink/75">
               <dt>Shipping</dt>
               <dd>{cart.remainingForFreeShippingPaise === 0 && cart.freeShippingThresholdPaise > 0 ? "Complimentary" : "At checkout"}</dd>
             </div>
-            <div className="flex justify-between text-oj-ink/50">
+            <div className="flex justify-between text-oj-ink/75">
               <dt>Taxes</dt>
               <dd>At checkout</dd>
             </div>
@@ -76,7 +76,7 @@ export function CartPageView({ upsell }: { upsell: ProductCardData[] }) {
               {formatPaise(cart.subtotalPaise)}
             </span>
           </div>
-          <p className="mt-4 font-body text-xs font-300 text-oj-ink/50">
+          <p className="mt-4 font-body text-xs font-300 text-oj-ink/75">
             Promo codes and loyalty points are applied at checkout.
           </p>
           <Link
@@ -85,7 +85,7 @@ export function CartPageView({ upsell }: { upsell: ProductCardData[] }) {
           >
             Checkout
           </Link>
-          <p className="mt-2 text-center font-body text-[11px] text-oj-ink/45">
+          <p className="mt-2 text-center font-body text-[11px] text-oj-ink/75">
             UPI, cards, netbanking and cash on delivery.
           </p>
         </aside>

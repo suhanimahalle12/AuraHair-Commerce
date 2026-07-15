@@ -59,7 +59,7 @@ export function ProductPicker({
           );
         })}
         {visible.length === 0 ? (
-          <p className="px-2 py-3 font-body text-xs text-oj-ink/50">No products match.</p>
+          <p className="px-2 py-3 font-body text-xs text-oj-ink/75">No products match.</p>
         ) : null}
       </div>
     </div>

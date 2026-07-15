@@ -49,7 +49,7 @@ export default async function PolicyPage({ params }: PageProps) {
         className="flex flex-col gap-5 font-body text-[15px] font-300 leading-relaxed text-oj-ink/85 [&_h2]:mt-4 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-500 [&_h2]:text-oj-forest [&_p]:m-0"
         dangerouslySetInnerHTML={{ __html: policy.content }}
       />
-      <p className="mt-12 border-t border-oj-forest/10 pt-6 font-body text-xs text-oj-ink/50">
+      <p className="mt-12 border-t border-oj-forest/10 pt-6 font-body text-xs text-oj-ink/75">
         Last updated{" "}
         {new Date(policy.updatedAt).toLocaleDateString("en-IN", { dateStyle: "long" })}.
       </p>

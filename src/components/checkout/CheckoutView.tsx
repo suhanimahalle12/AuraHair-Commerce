@@ -306,10 +306,10 @@ export function CheckoutView({
                   <span className="font-body text-sm text-oj-ink">
                     <span className="font-600 text-oj-forest">{option.name}</span>
                     {option.etaDaysMin !== null ? (
-                      <span className="text-oj-ink/60"> · {option.etaDaysMin}–{option.etaDaysMax} days</span>
+                      <span className="text-oj-ink/75"> · {option.etaDaysMin}–{option.etaDaysMax} days</span>
                     ) : null}
                     <br />
-                    <span className="text-xs text-oj-ink/60">{option.description}</span>
+                    <span className="text-xs text-oj-ink/75">{option.description}</span>
                   </span>
                 </span>
                 <span className="font-body text-sm text-oj-forest">
@@ -328,7 +328,7 @@ export function CheckoutView({
                 <input type="radio" name="payment" checked={paymentMethod === "razorpay"} onChange={() => setPaymentMethod("razorpay")} className="accent-oj-forest" />
                 <span className="font-body text-sm text-oj-ink">
                   <span className="font-600 text-oj-forest">Pay now</span>
-                  <span className="text-oj-ink/60"> · UPI, cards, netbanking via Razorpay</span>
+                  <span className="text-oj-ink/75"> · UPI, cards, netbanking via Razorpay</span>
                 </span>
               </label>
             ) : null}
@@ -337,7 +337,7 @@ export function CheckoutView({
                 <input type="radio" name="payment" checked={paymentMethod === "stripe"} onChange={() => setPaymentMethod("stripe")} className="accent-oj-forest" />
                 <span className="font-body text-sm text-oj-ink">
                   <span className="font-600 text-oj-forest">Pay now</span>
-                  <span className="text-oj-ink/60"> · secure card payment via Stripe</span>
+                  <span className="text-oj-ink/75"> · secure card payment via Stripe</span>
                 </span>
               </label>
             ) : null}
@@ -346,7 +346,7 @@ export function CheckoutView({
                 <input type="radio" name="payment" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} className="accent-oj-forest" />
                 <span className="font-body text-sm text-oj-ink">
                   <span className="font-600 text-oj-forest">Cash on delivery</span>
-                  <span className="text-oj-ink/60"> · pay when it arrives</span>
+                  <span className="text-oj-ink/75"> · pay when it arrives</span>
                 </span>
               </label>
             ) : null}
@@ -366,7 +366,7 @@ export function CheckoutView({
           {(data?.cart.items ?? cart?.items ?? []).map((item) => (
             <li key={item.variantSku} className="flex justify-between gap-4 font-body text-sm text-oj-ink">
               <span className="text-oj-ink/80">
-                {item.name} <span className="text-oj-ink/50">· {item.variantLabel} × {item.quantity}</span>
+                {item.name} <span className="text-oj-ink/75">· {item.variantLabel} × {item.quantity}</span>
               </span>
               <span>{formatPaise(item.lineTotalPaise)}</span>
             </li>
@@ -411,7 +411,7 @@ export function CheckoutView({
             <dd>{selectedShipping ? (shippingPaise === 0 ? "Complimentary" : formatPaise(shippingPaise)) : "—"}</dd>
           </div>
           {data?.quote.taxPaise ? (
-            <div className="flex justify-between text-oj-ink/50">
+            <div className="flex justify-between text-oj-ink/75">
               <dt>Includes {data.quote.taxName ?? "GST"}</dt>
               <dd>{formatPaise(data.quote.taxPaise)}</dd>
             </div>
@@ -427,7 +427,7 @@ export function CheckoutView({
             {paymentMethod === "cod" ? "Place order" : "Place order & pay"}
           </SubmitButton>
         </div>
-        <p className="mt-3 text-center font-body text-[11px] text-oj-ink/45">
+        <p className="mt-3 text-center font-body text-[11px] text-oj-ink/75">
           Prices include GST. No surprises at the door.
         </p>
       </aside>

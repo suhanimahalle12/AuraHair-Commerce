@@ -37,11 +37,11 @@ export default async function AccountPage() {
 
         <section className="grid gap-4 border border-oj-forest/15 bg-white/40 p-8 font-body text-sm text-oj-ink sm:grid-cols-2">
           <div>
-            <p className="text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest/60">Email</p>
+            <p className="text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest/80">Email</p>
             <p className="mt-1">{user.email}</p>
           </div>
           <div>
-            <p className="text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest/60">
+            <p className="text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest/80">
               Reward points
             </p>
             <p className="mt-1">{loyalty?.pointsBalance ?? 0} points</p>

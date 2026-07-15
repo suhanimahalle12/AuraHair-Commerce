@@ -37,7 +37,7 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8">
       <div className="flex items-center gap-3 border border-oj-forest/25 bg-white/60 px-5 py-4 focus-within:border-oj-gold">
-        <SearchIcon className="h-4 w-4 shrink-0 text-oj-forest/60" />
+        <SearchIcon className="h-4 w-4 shrink-0 text-oj-forest/80" />
         <label htmlFor="faq-search" className="sr-only">Search the FAQ</label>
         <input
           id="faq-search"
@@ -54,7 +54,7 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
           type="button"
           aria-pressed={activeCategory === null}
           onClick={() => setActiveCategory(null)}
-          className={`border px-4 py-2 font-body text-[11px] font-600 uppercase tracking-[0.14em] transition-colors ${activeCategory === null ? "border-oj-gold text-oj-gold" : "border-oj-forest/20 text-oj-ink/60 hover:text-oj-gold"}`}
+          className={`border px-4 py-2 font-body text-[11px] font-600 uppercase tracking-[0.14em] transition-colors ${activeCategory === null ? "border-oj-gold text-oj-gold" : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"}`}
         >
           All
         </button>
@@ -64,7 +64,7 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
             type="button"
             aria-pressed={activeCategory === c}
             onClick={() => setActiveCategory(activeCategory === c ? null : c)}
-            className={`border px-4 py-2 font-body text-[11px] font-600 uppercase tracking-[0.14em] transition-colors ${activeCategory === c ? "border-oj-gold text-oj-gold" : "border-oj-forest/20 text-oj-ink/60 hover:text-oj-gold"}`}
+            className={`border px-4 py-2 font-body text-[11px] font-600 uppercase tracking-[0.14em] transition-colors ${activeCategory === c ? "border-oj-gold text-oj-gold" : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"}`}
           >
             {c}
           </button>
@@ -76,7 +76,7 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
       </p>
 
       {grouped.length === 0 ? (
-        <p className="py-10 text-center font-body text-sm text-oj-ink/60">
+        <p className="py-10 text-center font-body text-sm text-oj-ink/75">
           Nothing matches — try a different word, or ask us via the contact page.
         </p>
       ) : (

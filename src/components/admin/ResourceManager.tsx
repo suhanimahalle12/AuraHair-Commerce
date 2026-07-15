@@ -139,7 +139,7 @@ export function ResourceManager({
           <thead>
             <tr className="border-b border-oj-forest/15">
               {columns.map((c) => (
-                <th key={c.key} scope="col" className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+                <th key={c.key} scope="col" className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                   {c.label}
                 </th>
               ))}
@@ -170,7 +170,7 @@ export function ResourceManager({
             ))}
             {!loading && items.length === 0 ? (
               <tr>
-                <td colSpan={columns.length + 1} className="px-4 py-10 text-center font-body text-sm text-oj-ink/50">
+                <td colSpan={columns.length + 1} className="px-4 py-10 text-center font-body text-sm text-oj-ink/75">
                   Nothing here yet.
                 </td>
               </tr>

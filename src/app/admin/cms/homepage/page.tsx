@@ -32,7 +32,7 @@ export default function HomepageAdminPage() {
       emptyDoc={() => ({})}
       renderForm={(doc, set) => (
         <>
-          <p className="font-body text-xs text-oj-ink/60">
+          <p className="font-body text-xs text-oj-ink/75">
             Band type: <span className="font-600 uppercase text-oj-forest">{doc.type}</span>
           </p>
           <AField label="Title">

@@ -54,7 +54,7 @@ export default function OrdersAdminPage() {
           <thead>
             <tr className="border-b border-oj-forest/15">
               {["Order", "Placed", "Customer", "Items", "Total", "Payment", "Status"].map((h) => (
-                <th key={h} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+                <th key={h} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                   {h}
                 </th>
               ))}
@@ -84,7 +84,7 @@ export default function OrdersAdminPage() {
             ))}
             {items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center font-body text-sm text-oj-ink/50">
+                <td colSpan={7} className="px-4 py-10 text-center font-body text-sm text-oj-ink/75">
                   No orders match.
                 </td>
               </tr>

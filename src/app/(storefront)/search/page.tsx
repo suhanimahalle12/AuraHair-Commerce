@@ -42,7 +42,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
       {q.trim().length >= 2 ? (
         <div className="mt-14 flex flex-col gap-14">
-          <p aria-live="polite" className="text-center font-body text-xs text-oj-ink/60">
+          <p aria-live="polite" className="text-center font-body text-xs text-oj-ink/75">
             {results.total === 0
               ? `Nothing found for “${results.query}”. Try an ingredient, a concern, or a format.`
               : `${results.total} results for “${results.query}”`}
@@ -97,7 +97,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                         {p.title}
                       </span>
                       {p.excerpt ? (
-                        <p className="mt-1 font-body text-xs font-300 text-oj-ink/60 line-clamp-2">
+                        <p className="mt-1 font-body text-xs font-300 text-oj-ink/75 line-clamp-2">
                           {p.excerpt}
                         </p>
                       ) : null}
@@ -127,7 +127,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           ) : null}
         </div>
       ) : (
-        <p className="mt-14 text-center font-body text-sm font-300 text-oj-ink/50">
+        <p className="mt-14 text-center font-body text-sm font-300 text-oj-ink/75">
           Try “amla”, “hair fall”, or “monsoon”.
         </p>
       )}

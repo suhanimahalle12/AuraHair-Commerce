@@ -5,6 +5,7 @@ import { seoToMetadata } from "@/lib/seo";
 import { composePageJsonLd, webPageJsonLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
+import { ShareRail } from "@/components/layout/ShareRail";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProductCard } from "@/components/product/ProductCard";
 
@@ -50,6 +51,7 @@ export default async function IngredientPage({ params }: PageProps) {
   return (
     <div className="mx-auto max-w-6xl px-6 py-14">
       <JsonLd graphs={graphs} />
+      <ShareRail title={`${ingredient.name} — OJAS`} path={`/ingredients/${ingredient.slug}`} />
       <PageHero
         eyebrow={ingredient.botanicalName ?? "The herb"}
         title={ingredient.name}
@@ -98,7 +100,7 @@ export default async function IngredientPage({ params }: PageProps) {
               <dl className="mt-5 flex flex-col gap-4">
                 {keyFacts.map((fact) => (
                   <div key={fact.label}>
-                    <dt className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest/60">
+                    <dt className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest/80">
                       {fact.label}
                     </dt>
                     <dd className="mt-1 font-body text-sm text-oj-ink">{fact.value}</dd>

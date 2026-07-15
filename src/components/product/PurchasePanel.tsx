@@ -98,7 +98,7 @@ export function PurchasePanel({ slug, name, variants }: PurchasePanelProps) {
             </div>
           </fieldset>
         ) : (
-          <p className="font-body text-xs text-oj-ink/60">{selected.label}</p>
+          <p className="font-body text-xs text-oj-ink/75">{selected.label}</p>
         )}
 
         <div className="flex items-stretch gap-4">
@@ -129,7 +129,7 @@ export function PurchasePanel({ slug, name, variants }: PurchasePanelProps) {
             type="button"
             disabled={pending || !selected.available}
             onClick={add}
-            className="flex-1 border border-oj-forest bg-oj-forest px-8 py-3.5 font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep disabled:cursor-not-allowed disabled:opacity-50"
+            className="oj-wipe flex-1 border border-oj-forest bg-oj-forest px-8 py-3.5 font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-sand disabled:cursor-not-allowed disabled:opacity-50"
           >
             {pending ? "Adding…" : addLabel}
           </button>
@@ -152,7 +152,7 @@ export function PurchasePanel({ slug, name, variants }: PurchasePanelProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="truncate font-body text-sm font-600 text-oj-forest">{name}</p>
-            <p className="font-body text-xs text-oj-ink/60">
+            <p className="font-body text-xs text-oj-ink/75">
               {selected.label} · {formatPaise(selected.pricePaise)}
             </p>
           </div>

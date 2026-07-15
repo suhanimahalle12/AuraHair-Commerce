@@ -111,13 +111,13 @@ export function Footer({ storeName, social }: FooterProps) {
               <Link
                 key={l.href}
                 href={l.href}
-                className="font-body text-[11px] font-500 uppercase tracking-[0.18em] text-oj-sand/60 transition-colors hover:text-oj-gold-light"
+                className="font-body text-[11px] font-500 uppercase tracking-[0.18em] text-oj-sand/80 transition-colors hover:text-oj-gold-light"
               >
                 {l.label}
               </Link>
             ))}
           </nav>
-          <p className="font-body text-[11px] tracking-[0.08em] text-oj-sand/50">
+          <p className="font-body text-[11px] tracking-[0.08em] text-oj-sand/80">
             UPI · Visa · Mastercard · Cash on delivery
           </p>
         </div>

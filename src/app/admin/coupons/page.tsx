@@ -31,7 +31,7 @@ function RevenueByCoupon() {
         <thead>
           <tr className="border-b border-oj-forest/15">
             {["Code", "Orders", "Discount given", "Revenue carried"].map((h) => (
-              <th key={h} className="px-3 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+              <th key={h} className="px-3 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                 {h}
               </th>
             ))}
@@ -173,7 +173,7 @@ export default function CouponsAdminPage() {
             </AField>
             <AToggle label="Active" checked={Boolean(doc.active)} onChange={(v) => set({ active: v })} />
             {doc.timesRedeemed ? (
-              <p className="font-body text-xs text-oj-ink/55">
+              <p className="font-body text-xs text-oj-ink/75">
                 Redeemed {doc.timesRedeemed} time{doc.timesRedeemed === 1 ? "" : "s"} so far — worth{" "}
                 <Money paise={doc.amountPaise ?? 0} /> each at most.
               </p>

@@ -58,7 +58,7 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
   return (
     <div ref={rootRef} className="relative mx-auto w-full max-w-xl">
       <div className="flex items-center gap-3 border border-oj-forest/25 bg-white/60 px-5 py-4 focus-within:border-oj-gold">
-        <SearchIcon className="h-5 w-5 shrink-0 text-oj-forest/60" />
+        <SearchIcon className="h-5 w-5 shrink-0 text-oj-forest/80" />
         <label htmlFor="site-search" className="sr-only">
           Search rituals, ingredients and articles
         </label>
@@ -86,7 +86,7 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
                     className="flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-oj-sand/40"
                   >
                     <span className="font-body text-sm text-oj-forest">{p.name}</span>
-                    <span className="font-body text-xs text-oj-ink/60">
+                    <span className="font-body text-xs text-oj-ink/75">
                       {formatPaise(p.minPricePaise)}
                     </span>
                   </Link>

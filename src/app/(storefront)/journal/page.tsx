@@ -47,7 +47,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
                   {post.excerpt}
                 </p>
               ) : null}
-              <p className="mt-4 font-body text-xs text-oj-ink/50">By {post.author.name}</p>
+              <p className="mt-4 font-body text-xs text-oj-ink/75">By {post.author.name}</p>
             </article>
           </Reveal>
         ))}

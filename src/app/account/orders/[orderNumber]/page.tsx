@@ -45,7 +45,7 @@ export default async function AccountOrderDetailPage({ params }: PageProps) {
     <main className="min-h-screen bg-oj-cream px-6 py-16">
       <div className="mx-auto flex max-w-2xl flex-col gap-8">
         <header>
-          <Link href="/account/orders" className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/50 underline-offset-4 hover:text-oj-gold hover:underline">
+          <Link href="/account/orders" className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/75 underline-offset-4 hover:text-oj-gold hover:underline">
             ← All orders
           </Link>
           <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
@@ -54,7 +54,7 @@ export default async function AccountOrderDetailPage({ params }: PageProps) {
               {STATUS_LABELS[order.status] ?? order.status}
             </span>
           </div>
-          <p className="mt-2 font-body text-xs text-oj-ink/60">
+          <p className="mt-2 font-body text-xs text-oj-ink/75">
             Placed {new Date(order.createdAt).toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" })}
             {" · "}
             {order.payment.provider === "cod" ? "Cash on delivery" : `Paid via ${order.payment.provider}`}
@@ -66,7 +66,7 @@ export default async function AccountOrderDetailPage({ params }: PageProps) {
             {order.items.map((item) => (
               <li key={item.variantSku} className="flex justify-between gap-4 font-body text-sm text-oj-ink">
                 <span className="text-oj-ink/80">
-                  {item.productName} <span className="text-oj-ink/50">· {item.variantLabel} × {item.quantity}</span>
+                  {item.productName} <span className="text-oj-ink/75">· {item.variantLabel} × {item.quantity}</span>
                 </span>
                 <span>{formatPaise(item.lineTotalPaise)}</span>
               </li>
@@ -78,7 +78,7 @@ export default async function AccountOrderDetailPage({ params }: PageProps) {
               <div className="flex justify-between text-oj-gold"><dt>Discount</dt><dd>− {formatPaise(a.discountPaise)}</dd></div>
             ) : null}
             <div className="flex justify-between"><dt>Shipping</dt><dd>{a.shippingPaise === 0 ? "Complimentary" : formatPaise(a.shippingPaise)}</dd></div>
-            <div className="flex justify-between text-oj-ink/50"><dt>Includes GST</dt><dd>{formatPaise(a.taxPaise)}</dd></div>
+            <div className="flex justify-between text-oj-ink/75"><dt>Includes GST</dt><dd>{formatPaise(a.taxPaise)}</dd></div>
           </dl>
           <div className="flex justify-between border-t border-oj-forest/10 pt-4">
             <span className="font-body text-[11px] font-700 uppercase tracking-[0.22em] text-oj-forest">Total</span>
@@ -100,13 +100,13 @@ export default async function AccountOrderDetailPage({ params }: PageProps) {
             {order.shippingMethod?.name ? (
               <>
                 <br />
-                <span className="text-oj-ink/55">{order.shippingMethod.name} shipping</span>
+                <span className="text-oj-ink/75">{order.shippingMethod.name} shipping</span>
               </>
             ) : null}
             {order.tracking?.number ? (
               <>
                 <br />
-                <span className="text-oj-ink/55">
+                <span className="text-oj-ink/75">
                   Courier reference:{" "}
                   {order.tracking.url ? (
                     <a href={order.tracking.url} target="_blank" rel="noopener noreferrer" className="text-oj-gold underline underline-offset-4">
@@ -132,7 +132,7 @@ export default async function AccountOrderDetailPage({ params }: PageProps) {
                 <p className="font-body text-sm font-600 text-oj-forest">
                   {STATUS_LABELS[h.status] ?? h.status}
                 </p>
-                <p className="font-body text-xs text-oj-ink/55">
+                <p className="font-body text-xs text-oj-ink/75">
                   {new Date(h.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                   {h.note ? ` — ${h.note}` : ""}
                 </p>

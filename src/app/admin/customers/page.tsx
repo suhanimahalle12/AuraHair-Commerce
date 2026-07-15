@@ -63,7 +63,7 @@ export default function CustomersAdminPage() {
           <thead>
             <tr className="border-b border-oj-forest/15">
               {["Customer", "Joined", "Segments", "Orders", "Lifetime value"].map((h) => (
-                <th key={h} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+                <th key={h} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                   {h}
                 </th>
               ))}
@@ -76,7 +76,7 @@ export default function CustomersAdminPage() {
                   <Link href={`/admin/customers/${c.id}`} className="font-body text-sm font-600 text-oj-forest underline-offset-4 hover:text-oj-gold hover:underline">
                     {c.name}
                   </Link>
-                  <p className="font-body text-xs text-oj-ink/60">{c.email}</p>
+                  <p className="font-body text-xs text-oj-ink/75">{c.email}</p>
                 </td>
                 <td className="px-4 py-3 font-body text-xs text-oj-ink/70">
                   {new Date(c.createdAt).toLocaleDateString("en-IN", { dateStyle: "medium" })}
@@ -90,7 +90,7 @@ export default function CustomersAdminPage() {
             ))}
             {items.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center font-body text-sm text-oj-ink/50">
+                <td colSpan={5} className="px-4 py-10 text-center font-body text-sm text-oj-ink/75">
                   No customers match.
                 </td>
               </tr>

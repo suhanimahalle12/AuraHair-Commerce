@@ -26,7 +26,7 @@ export function AField({
         {label}
       </span>
       {children}
-      {hint && !error ? <span className="font-body text-[11px] text-oj-ink/50">{hint}</span> : null}
+      {hint && !error ? <span className="font-body text-[11px] text-oj-ink/75">{hint}</span> : null}
       {error ? <span role="alert" className="font-body text-[11px] text-red-800">{error}</span> : null}
     </label>
   );
@@ -107,7 +107,7 @@ export function TagInput({
       {values.map((tag) => (
         <span key={tag} className="flex items-center gap-1.5 border border-oj-gold/40 bg-oj-gold/10 px-2 py-1 font-body text-xs text-oj-forest">
           {tag}
-          <button type="button" aria-label={`Remove ${tag}`} onClick={() => onChange(values.filter((t) => t !== tag))} className="text-oj-ink/50 hover:text-red-800">
+          <button type="button" aria-label={`Remove ${tag}`} onClick={() => onChange(values.filter((t) => t !== tag))} className="text-oj-ink/75 hover:text-red-800">
             ×
           </button>
         </span>
@@ -170,7 +170,7 @@ export function StatusChip({ value }: { value: string }) {
       ? "border-oj-forest/40 text-oj-forest"
       : ["pending", "draft", "new"].includes(value)
         ? "border-oj-gold/50 text-oj-gold"
-        : "border-oj-ink/25 text-oj-ink/50";
+        : "border-oj-ink/25 text-oj-ink/75";
   return (
     <span className={`inline-block border px-2 py-0.5 font-body text-[10px] font-600 uppercase tracking-[0.12em] ${tone}`}>
       {value.replace(/_/g, " ")}

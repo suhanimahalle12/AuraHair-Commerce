@@ -21,7 +21,7 @@ export function AeoBlock({ seo }: { seo: Partial<SeoAeoGeo> | null | undefined }
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border border-oj-forest/10 bg-white/30 p-5 sm:grid-cols-4">
           {keyFacts.map((fact) => (
             <div key={fact.label}>
-              <dt className="font-body text-[10px] font-700 uppercase tracking-[0.16em] text-oj-forest/60">
+              <dt className="font-body text-[10px] font-700 uppercase tracking-[0.16em] text-oj-forest/80">
                 {fact.label}
               </dt>
               <dd className="mt-0.5 font-body text-xs leading-relaxed text-oj-ink">{fact.value}</dd>

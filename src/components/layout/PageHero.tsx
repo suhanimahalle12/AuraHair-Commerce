@@ -16,7 +16,7 @@ export function PageHero({
   return (
     <header className="mb-14 flex flex-col items-center gap-4 text-center">
       <Reveal className="flex flex-col items-center gap-4">
-        <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold">
+        <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold-text">
           {eyebrow}
         </p>
         <h1 className="max-w-2xl font-display text-4xl font-500 leading-tight text-oj-forest sm:text-5xl">

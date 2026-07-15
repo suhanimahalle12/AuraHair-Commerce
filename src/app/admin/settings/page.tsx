@@ -34,7 +34,7 @@ function StoreSettings() {
 
   const set = useCallback((patch: Doc) => setDoc((d) => ({ ...(d ?? {}), ...patch })), []);
 
-  if (!doc) return <p className="font-body text-sm text-oj-ink/50" aria-busy="true">Loading settings…</p>;
+  if (!doc) return <p className="font-body text-sm text-oj-ink/75" aria-busy="true">Loading settings…</p>;
 
   async function save() {
     setSaving(true);
@@ -105,7 +105,7 @@ function StoreSettings() {
             />
           </AField>
         </div>
-        <p className="font-body text-xs text-oj-ink/55">
+        <p className="font-body text-xs text-oj-ink/75">
           Redemption: {formatPaise(doc.loyalty?.redeemPaisePerPoint ?? 100)} per point · tiers:{" "}
           {(doc.loyalty?.tiers ?? []).map((t: Doc) => t.name).join(", ") || "none"}
         </p>
@@ -113,7 +113,7 @@ function StoreSettings() {
 
       <section className={section} aria-label="Payment keys">
         <h2 className={h2}>Payment gateway keys</h2>
-        <p className="font-body text-xs text-oj-ink/60">
+        <p className="font-body text-xs text-oj-ink/75">
           Stored encrypted (AES-256-GCM). Leave a field blank to keep the existing value. Env vars are
           the fallback when nothing is stored here.
         </p>
@@ -251,7 +251,7 @@ function AdminUsers() {
           <thead>
             <tr className="border-b border-oj-forest/15">
               {["Name", "Email", "Role", "Status", ""].map((h, i) => (
-                <th key={i} className="px-3 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">{h}</th>
+                <th key={i} className="px-3 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">{h}</th>
               ))}
             </tr>
           </thead>
@@ -363,7 +363,7 @@ export default function SettingsAdminPage() {
             type="button"
             onClick={() => setTab(t.key)}
             className={`border px-5 py-2.5 font-body text-[11px] font-600 uppercase tracking-[0.16em] transition-colors ${
-              tab === t.key ? "border-oj-gold bg-oj-gold/10 text-oj-forest" : "border-oj-forest/20 text-oj-ink/60 hover:text-oj-gold"
+              tab === t.key ? "border-oj-gold bg-oj-gold/10 text-oj-forest" : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"
             }`}
           >
             {t.label}

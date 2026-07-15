@@ -62,7 +62,7 @@ export default async function RewardsPage() {
               { label: "Your tier", value: currentTier?.name ?? "Initiate" },
             ].map((stat) => (
               <div key={stat.label} className="bg-oj-cream p-8 text-center">
-                <p className="font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest/60">
+                <p className="font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest/80">
                   {stat.label}
                 </p>
                 <p className="mt-2 font-display text-4xl font-500 text-oj-forest">{stat.value}</p>

@@ -51,7 +51,7 @@ export default async function ContactPage() {
                 {address.city}, {address.state} {address.postalCode}
               </address>
             ) : null}
-            <p className="text-xs text-oj-ink/55">
+            <p className="text-xs text-oj-ink/75">
               Replies within one business day, Monday to Saturday, 10:00–18:00 IST.
             </p>
           </div>

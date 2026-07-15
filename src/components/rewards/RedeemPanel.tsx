@@ -56,7 +56,7 @@ export function RedeemPanel({
           <p className="mt-2 select-all font-display text-3xl tracking-[0.14em] text-oj-forest">
             {result.code}
           </p>
-          <p className="mt-2 font-body text-xs text-oj-ink/60">
+          <p className="mt-2 font-body text-xs text-oj-ink/75">
             Apply it in the promo field at checkout. Single use, yours alone.
           </p>
         </div>
@@ -74,7 +74,7 @@ export function RedeemPanel({
           </button>
         ))}
       </div>
-      <p className="font-body text-xs text-oj-ink/50">
+      <p className="font-body text-xs text-oj-ink/75">
         Balance after redemptions: {remaining} points.
       </p>
     </div>

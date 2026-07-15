@@ -47,7 +47,7 @@ export function SubmitButton(props: { children: React.ReactNode; pending: boolea
     <button
       type="submit"
       disabled={props.pending}
-      className="group relative w-full overflow-hidden border border-oj-forest bg-oj-forest px-6 py-3.5 font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep disabled:cursor-not-allowed disabled:opacity-60"
+      className="oj-wipe group relative w-full overflow-hidden border border-oj-forest bg-oj-forest px-6 py-3.5 font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-sand disabled:cursor-not-allowed disabled:opacity-60"
     >
       {props.pending ? "One moment…" : props.children}
     </button>

@@ -96,7 +96,7 @@ export function RitualQuiz({ concerns }: QuizProps) {
               <p className="font-body text-[11px] font-700 uppercase tracking-[0.22em] text-oj-forest">
                 {i + 1} · {s.role}
               </p>
-              <p className="min-h-10 font-body text-xs font-300 leading-relaxed text-oj-ink/60">
+              <p className="min-h-10 font-body text-xs font-300 leading-relaxed text-oj-ink/75">
                 {s.why}
               </p>
               <ProductCard product={s.product} />
@@ -121,7 +121,7 @@ export function RitualQuiz({ concerns }: QuizProps) {
               setHairType("");
               setScalpState("");
             }}
-            className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/50 underline-offset-4 hover:text-oj-gold hover:underline"
+            className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/75 underline-offset-4 hover:text-oj-gold hover:underline"
           >
             Start over
           </button>
@@ -185,7 +185,7 @@ export function RitualQuiz({ concerns }: QuizProps) {
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(0)} className="mx-auto font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/50 hover:text-oj-gold">
+          <button type="button" onClick={() => setStep(0)} className="mx-auto font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/75 hover:text-oj-gold">
             ← Back
           </button>
         </fieldset>
@@ -211,15 +211,15 @@ export function RitualQuiz({ concerns }: QuizProps) {
               }}
             >
               <span className="font-body text-sm font-600 text-oj-forest">{s.label}</span>
-              <span className="font-body text-xs font-300 text-oj-ink/60">{s.hint}</span>
+              <span className="font-body text-xs font-300 text-oj-ink/75">{s.hint}</span>
             </button>
           ))}
           {loading ? (
-            <p aria-live="polite" className="text-center font-body text-xs text-oj-ink/60">
+            <p aria-live="polite" className="text-center font-body text-xs text-oj-ink/75">
               Composing your ritual…
             </p>
           ) : null}
-          <button type="button" onClick={() => setStep(1)} className="mx-auto font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/50 hover:text-oj-gold">
+          <button type="button" onClick={() => setStep(1)} className="mx-auto font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/75 hover:text-oj-gold">
             ← Back
           </button>
         </fieldset>

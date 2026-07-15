@@ -43,7 +43,7 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-px overflow-hidden border border-oj-forest/15 bg-oj-forest/10 sm:grid-cols-2 lg:grid-cols-5">
         {stats.map((s) => (
           <div key={s.label} className="bg-oj-cream p-6 text-center">
-            <p className="font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">{s.label}</p>
+            <p className="font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">{s.label}</p>
             <p className="mt-1.5 font-display text-2xl text-oj-forest">{s.value}</p>
           </div>
         ))}
@@ -60,7 +60,7 @@ export default async function AdminDashboardPage() {
         <section aria-label="Recent orders" className="border border-oj-forest/15 bg-white/40 p-6">
           <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Recent orders</h2>
           {recentOrders.length === 0 ? (
-            <p className="font-body text-sm text-oj-ink/60">No orders yet.</p>
+            <p className="font-body text-sm text-oj-ink/75">No orders yet.</p>
           ) : (
             <ul className="flex flex-col gap-2.5">
               {recentOrders.map((o) => (
@@ -68,7 +68,7 @@ export default async function AdminDashboardPage() {
                   <Link href={`/admin/orders/${o.orderNumber}`} className="font-body text-sm font-600 text-oj-forest hover:text-oj-gold">
                     {o.orderNumber}
                   </Link>
-                  <span className="font-body text-xs text-oj-ink/60">{o.email}</span>
+                  <span className="font-body text-xs text-oj-ink/75">{o.email}</span>
                   <span className="font-body text-xs uppercase tracking-[0.1em] text-oj-gold">{o.status.replace("_", " ")}</span>
                   <span className="font-body text-sm">{formatPaise(o.amounts.totalPaise)}</span>
                 </li>
@@ -80,13 +80,13 @@ export default async function AdminDashboardPage() {
         <section aria-label="Low stock" className="border border-oj-forest/15 bg-white/40 p-6">
           <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Low stock alerts</h2>
           {lowStock.length === 0 ? (
-            <p className="font-body text-sm text-oj-ink/60">All variants healthy (≥ {LOW_STOCK_THRESHOLD} sellable).</p>
+            <p className="font-body text-sm text-oj-ink/75">All variants healthy (≥ {LOW_STOCK_THRESHOLD} sellable).</p>
           ) : (
             <ul className="flex flex-col gap-2.5">
               {lowStock.map((row) => (
                 <li key={row.sku} className="flex items-center justify-between border-b border-oj-forest/10 pb-2.5 font-body text-sm last:border-0">
                   <span className="text-oj-ink/85">
-                    {row.name} <span className="text-oj-ink/50">({row.sku})</span>
+                    {row.name} <span className="text-oj-ink/75">({row.sku})</span>
                   </span>
                   <span className="font-700 text-red-900">{row.sellable} left</span>
                 </li>

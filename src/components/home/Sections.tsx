@@ -40,7 +40,7 @@ function CtaLink({ cta, dark = false }: { cta?: { label?: string; href?: string 
       className={`inline-block border px-8 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.28em] transition-colors duration-500 ${
         dark
           ? "border-oj-sand/40 text-oj-sand hover:border-oj-gold-light hover:text-oj-gold-light"
-          : "border-oj-forest bg-oj-forest text-oj-sand hover:bg-oj-forest-deep"
+          : "oj-wipe border-oj-forest bg-oj-forest text-oj-sand"
       }`}
     >
       {cta.label}
@@ -51,11 +51,20 @@ function CtaLink({ cta, dark = false }: { cta?: { label?: string; href?: string 
 function HeroSection({ section }: { section: HomepageSection }) {
   return (
     <section className="relative overflow-hidden bg-oj-forest-deep px-6 py-28 text-center sm:py-40">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.07]">
-        <div className="absolute -left-24 top-10 h-96 w-96 rounded-full bg-oj-gold blur-3xl" />
-        <div className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-oj-gold-light blur-3xl" />
+      {/* Radial gradients, not blur filters — same soft glow at a fraction of
+          the raster cost (blur-3xl over ~400px layers is a CWV tax). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.14]">
+        <div
+          className="oj-float absolute -left-24 top-10 h-96 w-96"
+          style={{ background: "radial-gradient(circle, var(--oj-gold) 0%, transparent 65%)" }}
+        />
+        <div
+          className="oj-float-slow absolute -right-16 bottom-0 h-80 w-80"
+          style={{ background: "radial-gradient(circle, var(--oj-gold-light) 0%, transparent 65%)" }}
+        />
       </div>
-      <Reveal className="relative mx-auto flex max-w-3xl flex-col items-center gap-8">
+      {/* CSS-only entrance: the LCP text paints in the first frame (§7 CWV). */}
+      <div className="oj-hero-enter relative mx-auto flex max-w-3xl flex-col items-center gap-8">
         <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold-light">
           Ayurvedic Atelier
         </p>
@@ -68,7 +77,7 @@ function HeroSection({ section }: { section: HomepageSection }) {
           </p>
         ) : null}
         <CtaLink cta={section.cta} dark />
-      </Reveal>
+      </div>
     </section>
   );
 }

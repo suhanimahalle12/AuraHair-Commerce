@@ -85,7 +85,7 @@ export function TrackOrderView() {
               {STATUS_LABELS[result.status] ?? result.status}
             </span>
           </div>
-          <p className="mt-2 font-body text-xs text-oj-ink/60">
+          <p className="mt-2 font-body text-xs text-oj-ink/75">
             Placed {new Date(result.placedAt).toLocaleDateString("en-IN", { dateStyle: "long" })}
             {result.shippingMethod ? ` · ${result.shippingMethod} shipping` : ""}
             {result.etaDaysMin !== null ? ` · ${result.etaDaysMin}–${result.etaDaysMax} days in transit` : ""}
@@ -121,7 +121,7 @@ export function TrackOrderView() {
                 <p className="font-body text-sm font-600 text-oj-forest">
                   {STATUS_LABELS[h.status] ?? h.status}
                 </p>
-                <p className="font-body text-xs text-oj-ink/55">
+                <p className="font-body text-xs text-oj-ink/75">
                   {new Date(h.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                   {h.note ? ` — ${h.note}` : ""}
                 </p>

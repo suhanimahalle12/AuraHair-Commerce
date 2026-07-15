@@ -54,7 +54,7 @@ export default function AdminOrderDetailPage() {
   }
 
   if (!order) {
-    return <p className="font-body text-sm text-oj-ink/50" aria-busy="true">Loading order…</p>;
+    return <p className="font-body text-sm text-oj-ink/75" aria-busy="true">Loading order…</p>;
   }
 
   const a = order.amounts ?? {};
@@ -65,14 +65,14 @@ export default function AdminOrderDetailPage() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link href="/admin/orders" className="font-body text-[11px] font-600 uppercase tracking-[0.16em] text-oj-ink/50 hover:text-oj-gold">
+          <Link href="/admin/orders" className="font-body text-[11px] font-600 uppercase tracking-[0.16em] text-oj-ink/75 hover:text-oj-gold">
             ← Orders
           </Link>
           <div className="mt-1 flex items-center gap-4">
             <h1 className="font-display text-3xl font-500 text-oj-forest">{order.orderNumber}</h1>
             <StatusChip value={order.status} />
           </div>
-          <p className="mt-1 font-body text-xs text-oj-ink/60">
+          <p className="mt-1 font-body text-xs text-oj-ink/75">
             {new Date(order.createdAt).toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" })} ·{" "}
             {order.payment?.provider} ({order.payment?.status})
           </p>
@@ -94,7 +94,7 @@ export default function AdminOrderDetailPage() {
             {order.items?.map((item: Doc) => (
               <li key={item.variantSku} className="flex justify-between font-body text-sm text-oj-ink">
                 <span>
-                  {item.productName} <span className="text-oj-ink/50">· {item.variantLabel} × {item.quantity}</span>
+                  {item.productName} <span className="text-oj-ink/75">· {item.variantLabel} × {item.quantity}</span>
                 </span>
                 <span>{formatPaise(item.lineTotalPaise)}</span>
               </li>
@@ -109,7 +109,7 @@ export default function AdminOrderDetailPage() {
               </div>
             ) : null}
             <div className="flex justify-between"><dt>Shipping</dt><dd>{a.shippingPaise === 0 ? "Free" : formatPaise(a.shippingPaise ?? 0)}</dd></div>
-            <div className="flex justify-between text-oj-ink/50"><dt>Includes GST</dt><dd>{formatPaise(a.taxPaise ?? 0)}</dd></div>
+            <div className="flex justify-between text-oj-ink/75"><dt>Includes GST</dt><dd>{formatPaise(a.taxPaise ?? 0)}</dd></div>
             <div className="mt-2 flex justify-between border-t border-oj-forest/10 pt-2 font-600 text-oj-forest">
               <dt>Total</dt><dd>{formatPaise(a.totalPaise ?? 0)}</dd>
             </div>
@@ -129,7 +129,7 @@ export default function AdminOrderDetailPage() {
             {addr.city}, {addr.state} {addr.postalCode}
           </p>
           {order.tracking?.number ? (
-            <p className="mt-4 font-body text-xs text-oj-ink/60">
+            <p className="mt-4 font-body text-xs text-oj-ink/75">
               Tracking: {order.tracking.carrier} {order.tracking.number}
             </p>
           ) : null}
@@ -169,7 +169,7 @@ export default function AdminOrderDetailPage() {
             <li key={i} className="relative">
               <span aria-hidden="true" className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full border border-oj-gold bg-oj-cream" />
               <p className="font-body text-sm font-600 text-oj-forest">{String(h.status).replace("_", " ")}</p>
-              <p className="font-body text-xs text-oj-ink/55">
+              <p className="font-body text-xs text-oj-ink/75">
                 {new Date(h.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                 {h.note ? ` — ${h.note}` : ""}
               </p>

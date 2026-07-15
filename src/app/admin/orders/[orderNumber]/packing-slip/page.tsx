@@ -33,12 +33,12 @@ export default async function PackingSlipPage({ params }: PageProps) {
         </p>
         <div className="text-right">
           <p className="font-display text-xl text-oj-forest">Packing slip</p>
-          <p className="mt-1 text-xs text-oj-ink/60">{order.orderNumber}</p>
+          <p className="mt-1 text-xs text-oj-ink/75">{order.orderNumber}</p>
         </div>
       </header>
 
       <section className="mt-6">
-        <p className="text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/50">Deliver to</p>
+        <p className="text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/75">Deliver to</p>
         <p className="mt-1 text-base leading-relaxed">
           <strong>{addr.fullName}</strong>
           <br />
@@ -54,10 +54,10 @@ export default async function PackingSlipPage({ params }: PageProps) {
       <table className="mt-8 w-full text-left">
         <thead>
           <tr className="border-b border-oj-forest/20">
-            <th className="py-2 text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/50">SKU</th>
-            <th className="py-2 text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/50">Item</th>
-            <th className="py-2 text-right text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/50">Qty</th>
-            <th className="py-2 text-right text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/50">Packed</th>
+            <th className="py-2 text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/75">SKU</th>
+            <th className="py-2 text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/75">Item</th>
+            <th className="py-2 text-right text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/75">Qty</th>
+            <th className="py-2 text-right text-[10px] font-700 uppercase tracking-[0.2em] text-oj-ink/75">Packed</th>
           </tr>
         </thead>
         <tbody>
@@ -74,11 +74,11 @@ export default async function PackingSlipPage({ params }: PageProps) {
         </tbody>
       </table>
 
-      <p className="mt-8 text-xs text-oj-ink/60">
+      <p className="mt-8 text-xs text-oj-ink/75">
         {order.payment.provider === "cod" ? "⚠ CASH ON DELIVERY — collect payment." : "Prepaid order."}
         {order.shippingMethod?.name ? ` · ${order.shippingMethod.name} shipping` : ""}
       </p>
-      <p className="mt-10 border-t border-oj-forest/10 pt-4 text-center text-[11px] text-oj-ink/50">
+      <p className="mt-10 border-t border-oj-forest/10 pt-4 text-center text-[11px] text-oj-ink/75">
         Packed with intention. Check every seal twice.
       </p>
     </div>

@@ -67,7 +67,7 @@ export function CartDrawer() {
                       {formatPaise(cart.subtotalPaise)}
                     </span>
                   </div>
-                  <p className="mb-4 font-body text-xs text-oj-ink/50">
+                  <p className="mb-4 font-body text-xs text-oj-ink/75">
                     Shipping and taxes are settled at checkout.
                   </p>
                   <Link
@@ -82,7 +82,7 @@ export function CartDrawer() {
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
                 <p className="font-display text-2xl text-oj-forest">Your cart is quiet.</p>
-                <p className="font-body text-sm font-300 text-oj-ink/60">
+                <p className="font-body text-sm font-300 text-oj-ink/75">
                   A ritual begins with a single formula.
                 </p>
                 <Link

@@ -31,7 +31,7 @@ export default function AnalyticsAdminPage() {
     })();
   }, [api, days]);
 
-  if (!data) return <p className="font-body text-sm text-oj-ink/50" aria-busy="true">Aggregating…</p>;
+  if (!data) return <p className="font-body text-sm text-oj-ink/75" aria-busy="true">Aggregating…</p>;
 
   const chartData = data.revenueByDay.map((d) => ({
     date: d.date.slice(5),
@@ -65,7 +65,7 @@ export default function AnalyticsAdminPage() {
           { label: `New (${days}d)`, value: String(data.totals.newCustomers) },
         ].map((s) => (
           <div key={s.label} className="bg-oj-cream p-6 text-center">
-            <p className="font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">{s.label}</p>
+            <p className="font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">{s.label}</p>
             <p className="mt-1.5 font-display text-2xl text-oj-forest">{s.value}</p>
           </div>
         ))}
@@ -126,13 +126,13 @@ export default function AnalyticsAdminPage() {
         <section aria-label="Coupon performance" className="border border-oj-forest/15 bg-white/40 p-6">
           <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Coupon performance</h2>
           {data.couponReport.length === 0 ? (
-            <p className="font-body text-sm text-oj-ink/60">No coupon redemptions yet.</p>
+            <p className="font-body text-sm text-oj-ink/75">No coupon redemptions yet.</p>
           ) : (
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-oj-forest/15">
                   {["Code", "Orders", "Discount", "Revenue"].map((h) => (
-                    <th key={h} className="px-2 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">{h}</th>
+                    <th key={h} className="px-2 py-2 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">{h}</th>
                   ))}
                 </tr>
               </thead>

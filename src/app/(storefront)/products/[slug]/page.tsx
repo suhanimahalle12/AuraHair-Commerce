@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: PageProps) {
       <JsonLd graphs={graphs} />
       <RecentlyViewedRecorder slug={product.slug} />
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-8 font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/50">
+      <nav aria-label="Breadcrumb" className="mb-8 font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/70">
         <ol className="flex flex-wrap gap-2">
           <li>
             <Link href="/" className="transition-colors hover:text-oj-gold">Home</Link>
@@ -110,7 +110,7 @@ export default async function ProductPage({ params }: PageProps) {
 
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            <p className="font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-gold">
+            <p className="font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-gold-text">
               {FORMAT_LABELS[product.format] ?? product.format}
             </p>
             <div className="flex items-start justify-between gap-4">
@@ -141,14 +141,14 @@ export default async function ProductPage({ params }: PageProps) {
           ) : null}
 
           {concerns.length > 0 ? (
-            <p className="font-body text-xs text-oj-ink/60">
+            <p className="font-body text-xs text-oj-ink/75">
               Part of the ritual for{" "}
               {concerns.map((c, i) => (
                 <span key={c.slug}>
                   {i > 0 ? ", " : ""}
                   <Link
                     href={`/concerns/${c.slug}`}
-                    className="text-oj-gold underline-offset-4 hover:underline"
+                    className="text-oj-gold-text underline underline-offset-4"
                   >
                     {c.title.toLowerCase()}
                   </Link>
@@ -200,7 +200,7 @@ export default async function ProductPage({ params }: PageProps) {
             </div>
           ) : null}
           {product.fullIngredientsList ? (
-            <p className="mt-4 font-body text-xs font-300 leading-relaxed text-oj-ink/55">
+            <p className="mt-4 font-body text-xs font-300 leading-relaxed text-oj-ink/75">
               {product.fullIngredientsList}
             </p>
           ) : null}
@@ -214,7 +214,7 @@ export default async function ProductPage({ params }: PageProps) {
             <h2 id="reviews-heading" className="font-display text-3xl font-500 text-oj-forest">
               Kept rituals
             </h2>
-            <p className="mt-2 font-body text-sm font-300 text-oj-ink/60">
+            <p className="mt-2 font-body text-sm font-300 text-oj-ink/75">
               {product.ratingCount > 0
                 ? `${product.ratingAvg.toFixed(1)} out of 5 across ${product.ratingCount} reviews.`
                 : "No reviews yet — this formula is waiting for its first keeper."}
@@ -240,7 +240,7 @@ export default async function ProductPage({ params }: PageProps) {
                   <p className="font-body text-sm font-300 leading-relaxed text-oj-ink/80">
                     {review.body}
                   </p>
-                  <p className="mt-auto font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-ink/50">
+                  <p className="mt-auto font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-ink/75">
                     {review.authorName}
                   </p>
                 </article>
@@ -275,7 +275,7 @@ export default async function ProductPage({ params }: PageProps) {
               ))}
             </dl>
           ) : (
-            <p className="font-body text-sm font-300 text-oj-ink/60">
+            <p className="font-body text-sm font-300 text-oj-ink/75">
               No questions yet — ask the first.
             </p>
           )}

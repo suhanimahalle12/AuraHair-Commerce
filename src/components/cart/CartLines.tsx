@@ -32,7 +32,7 @@ export function CartLine({ item, compact = false }: { item: CartViewItem; compac
           </Link>
           <span className="font-body text-sm text-oj-ink">{formatPaise(item.lineTotalPaise)}</span>
         </div>
-        <p className="font-body text-xs text-oj-ink/60">{item.variantLabel}</p>
+        <p className="font-body text-xs text-oj-ink/75">{item.variantLabel}</p>
 
         <div className="mt-auto flex items-center justify-between">
           <div className="flex items-center border border-oj-forest/20">
@@ -62,7 +62,7 @@ export function CartLine({ item, compact = false }: { item: CartViewItem; compac
             type="button"
             disabled={pending}
             onClick={() => removeItem(item.variantSku)}
-            className="font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/50 underline-offset-4 transition-colors hover:text-oj-gold hover:underline disabled:opacity-40"
+            className="font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/75 underline-offset-4 transition-colors hover:text-oj-gold hover:underline disabled:opacity-40"
           >
             Remove
           </button>

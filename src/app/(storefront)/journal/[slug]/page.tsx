@@ -6,6 +6,7 @@ import { seoToMetadata } from "@/lib/seo";
 import { articleJsonLd, composePageJsonLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
+import { ShareRail } from "@/components/layout/ShareRail";
 import { CommentForm } from "@/components/journal/CommentForm";
 
 export const revalidate = 300;
@@ -59,6 +60,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
   return (
     <div className="mx-auto max-w-5xl px-6 py-14">
       <JsonLd graphs={graphs} />
+      <ShareRail title={post.title} path={`/journal/${post.slug}`} />
       <article>
         <header className="mb-12 text-center">
           <Reveal className="flex flex-col items-center gap-4">
@@ -155,7 +157,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
                   {r.title}
                 </h3>
                 {r.excerpt ? (
-                  <p className="mt-2 font-body text-xs font-300 leading-relaxed text-oj-ink/60 line-clamp-3">
+                  <p className="mt-2 font-body text-xs font-300 leading-relaxed text-oj-ink/75 line-clamp-3">
                     {r.excerpt}
                   </p>
                 ) : null}
@@ -176,7 +178,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
                 <p className="font-body text-sm font-300 leading-relaxed text-oj-ink/85">
                   {comment.body}
                 </p>
-                <p className="mt-2 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/50">
+                <p className="mt-2 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/75">
                   {comment.authorName} ·{" "}
                   {new Date(comment.createdAt).toLocaleDateString("en-IN", { dateStyle: "medium" })}
                 </p>
@@ -184,7 +186,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
             ))}
           </ul>
         ) : (
-          <p className="mb-8 font-body text-sm font-300 text-oj-ink/60">
+          <p className="mb-8 font-body text-sm font-300 text-oj-ink/75">
             No comments yet — begin the conversation.
           </p>
         )}

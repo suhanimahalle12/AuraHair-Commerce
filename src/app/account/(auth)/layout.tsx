@@ -13,7 +13,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="w-full max-w-md border border-oj-forest/15 bg-white/40 p-8 sm:p-10">
         {children}
       </div>
-      <p className="mt-8 max-w-md text-center font-body text-xs font-300 leading-relaxed text-oj-ink/60">
+      <p className="mt-8 max-w-md text-center font-body text-xs font-300 leading-relaxed text-oj-ink/75">
         Slow-crafted Ayurvedic haircare. Your details stay between us — see our privacy policy.
       </p>
     </main>

@@ -45,7 +45,7 @@ export function GlobalTab({
     void load();
   }, [load]);
 
-  if (!doc) return <p className="font-body text-sm text-oj-ink/50" aria-busy="true">Loading…</p>;
+  if (!doc) return <p className="font-body text-sm text-oj-ink/75" aria-busy="true">Loading…</p>;
 
   const set = (patch: Doc) => setDoc((d: Doc | null) => ({ ...(d ?? {}), ...patch }));
   const crawlers: { bot: string; allow: boolean }[] =
@@ -155,7 +155,7 @@ export function GlobalTab({
             ))}
           </div>
         </div>
-        <p className="font-body text-xs text-oj-ink/55">
+        <p className="font-body text-xs text-oj-ink/75">
           Live at <a href="/robots.txt" target="_blank" rel="noopener noreferrer" className="text-oj-gold underline">/robots.txt</a>
         </p>
       </section>
@@ -165,7 +165,7 @@ export function GlobalTab({
         <AField label="Content" hint="Leave blank to auto-draft from brand facts — it never drifts out of sync.">
           <ATextArea rows={8} value={doc.llmsTxt ?? ""} onChange={(e) => set({ llmsTxt: e.target.value })} />
         </AField>
-        <p className="font-body text-xs text-oj-ink/55">
+        <p className="font-body text-xs text-oj-ink/75">
           Live at <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="text-oj-gold underline">/llms.txt</a>
         </p>
       </section>
@@ -182,7 +182,7 @@ export function GlobalTab({
           <AButton onClick={() => void regenerateSitemap()} disabled={regenerating}>
             {regenerating ? "Regenerating…" : "Regenerate now"}
           </AButton>
-          <p className="font-body text-xs text-oj-ink/55">
+          <p className="font-body text-xs text-oj-ink/75">
             Generated live from the database on every request · last regenerated{" "}
             {doc.sitemapLastGeneratedAt
               ? new Date(doc.sitemapLastGeneratedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
@@ -252,14 +252,14 @@ export function GlobalTab({
       <section className={section} aria-label="Site health">
         <h2 className={h2}>Page checklist ({problems.length} pages need attention)</h2>
         {problems.length === 0 ? (
-          <p className="font-body text-sm text-oj-ink/60">Every page is green. Quietly impressive.</p>
+          <p className="font-body text-sm text-oj-ink/75">Every page is green. Quietly impressive.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {problems.slice(0, 20).map((p) => (
               <li key={`${p.type}-${p.id}`} className="flex flex-wrap items-center gap-3 border-b border-oj-forest/10 pb-2 last:border-0">
                 <span className={`h-2 w-2 shrink-0 rounded-full ${p.status === "red" ? "bg-red-700" : "bg-oj-gold"}`} />
                 <span className="font-body text-sm font-600 text-oj-forest">{p.label}</span>
-                <span className="font-body text-xs text-oj-ink/60">
+                <span className="font-body text-xs text-oj-ink/75">
                   {p.flags.map((f) => f.message).join(" · ")}
                 </span>
               </li>

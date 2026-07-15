@@ -43,7 +43,7 @@ function ReviewsTab() {
         <option value="rejected">Rejected</option>
       </ASelect>
       {items.length === 0 ? (
-        <p className="py-8 text-center font-body text-sm text-oj-ink/50">Nothing to moderate.</p>
+        <p className="py-8 text-center font-body text-sm text-oj-ink/75">Nothing to moderate.</p>
       ) : (
         items.map((r) => (
           <article key={r._id} className="border border-oj-forest/15 bg-white/40 p-5">
@@ -54,7 +54,7 @@ function ReviewsTab() {
               <StatusChip value={r.status} />
             </div>
             <p className="mt-2 font-body text-sm text-oj-ink/85">{r.body}</p>
-            <p className="mt-2 font-body text-xs text-oj-ink/55">
+            <p className="mt-2 font-body text-xs text-oj-ink/75">
               {r.authorName} on <span className="text-oj-forest">{r.product?.name ?? "deleted product"}</span>
               {r.verifiedPurchase ? " · verified purchase" : ""}
             </p>
@@ -106,7 +106,7 @@ function QATab() {
         <option value="rejected">Rejected</option>
       </ASelect>
       {items.length === 0 ? (
-        <p className="py-8 text-center font-body text-sm text-oj-ink/50">No questions here.</p>
+        <p className="py-8 text-center font-body text-sm text-oj-ink/75">No questions here.</p>
       ) : (
         items.map((t) => (
           <article key={t._id} className="border border-oj-forest/15 bg-white/40 p-5">
@@ -114,7 +114,7 @@ function QATab() {
               <p className="font-body text-sm font-600 text-oj-forest">Q · {t.question?.body}</p>
               <StatusChip value={t.status} />
             </div>
-            <p className="mt-1 font-body text-xs text-oj-ink/55">
+            <p className="mt-1 font-body text-xs text-oj-ink/75">
               {t.question?.authorName} on <span className="text-oj-forest">{t.product?.name ?? "deleted product"}</span>
             </p>
             {(t.answers ?? []).map((a: Doc, i: number) => (
@@ -164,7 +164,7 @@ export default function ReviewsAdminPage() {
             type="button"
             onClick={() => setTab(t)}
             className={`border px-5 py-2.5 font-body text-[11px] font-600 uppercase tracking-[0.16em] transition-colors ${
-              tab === t ? "border-oj-gold bg-oj-gold/10 text-oj-forest" : "border-oj-forest/20 text-oj-ink/60 hover:text-oj-gold"
+              tab === t ? "border-oj-gold bg-oj-gold/10 text-oj-forest" : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"
             }`}
           >
             {t === "reviews" ? "Reviews" : "Questions"}

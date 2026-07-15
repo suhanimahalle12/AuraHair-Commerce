@@ -68,7 +68,7 @@ export default function InventoryAdminPage() {
           <thead>
             <tr className="border-b border-oj-forest/15">
               {["Product", "SKU", "On hand", "Reserved", "Sellable", ""].map((h, i) => (
-                <th key={i} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
+                <th key={i} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/80">
                   {h}
                 </th>
               ))}
@@ -78,11 +78,11 @@ export default function InventoryAdminPage() {
             {items.map((row) => (
               <tr key={row.sku} className={`border-b border-oj-forest/10 last:border-0 ${row.low ? "bg-red-50/50" : ""}`}>
                 <td className="px-4 py-3 font-body text-sm font-600 text-oj-forest">
-                  {row.productName} <span className="font-300 text-oj-ink/50">({row.label})</span>
+                  {row.productName} <span className="font-300 text-oj-ink/75">({row.label})</span>
                 </td>
                 <td className="px-4 py-3 font-body text-xs">{row.sku}</td>
                 <td className="px-4 py-3 font-body text-sm">{row.stockOnHand}</td>
-                <td className="px-4 py-3 font-body text-sm text-oj-ink/60">{row.stockReserved}</td>
+                <td className="px-4 py-3 font-body text-sm text-oj-ink/75">{row.stockReserved}</td>
                 <td className={`px-4 py-3 font-body text-sm ${row.low ? "font-700 text-red-900" : ""}`}>
                   {row.sellable}
                 </td>
@@ -103,7 +103,7 @@ export default function InventoryAdminPage() {
             <h2 className="font-display text-xl font-500 text-oj-forest">
               Adjust {adjusting.sku}
             </h2>
-            <p className="mt-1 font-body text-xs text-oj-ink/60">
+            <p className="mt-1 font-body text-xs text-oj-ink/75">
               Currently {adjusting.stockOnHand} on hand ({adjusting.stockReserved} reserved).
             </p>
             <div className="mt-4 flex flex-col gap-4">
@@ -113,7 +113,7 @@ export default function InventoryAdminPage() {
               <AField label="Reason (required, audited)">
                 <AInput value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. July batch received" />
               </AField>
-              <p className="font-body text-xs text-oj-ink/60">
+              <p className="font-body text-xs text-oj-ink/75">
                 Result: <strong className="text-oj-forest">{adjusting.stockOnHand + delta}</strong> on hand
               </p>
             </div>

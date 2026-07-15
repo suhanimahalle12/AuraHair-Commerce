@@ -13,6 +13,10 @@
   --color-oj-gold: #b0894f;
   --color-oj-gold-light: #c6a667;
   --color-oj-sand: #e8dfc8;
+  /* Derived text-safe gold: same hue, darkened to pass WCAG AA (4.5:1) for
+     small text on cream. Borders/accents/large display text keep --oj-gold
+     (DECISIONS.md — §2 tokens + §3 contrast AA both bind). */
+  --color-oj-gold-text: #82633a;
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
   --font-body: var(--font-manrope), "Manrope", sans-serif;
@@ -48,6 +52,59 @@ body {
 ::selection {
   background-color: var(--oj-gold-light);
   color: var(--oj-forest-deep);
+}
+
+/* Ambient float for hero/product imagery (CLAUDE.md §2): slow translateY +
+   slight rotate, ~7s ease-in-out loop. Neutralised by the reduced-motion
+   kill-switch below. transform-only → zero layout shift. */
+@keyframes oj-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.4deg);
+  }
+}
+
+.oj-float {
+  animation: oj-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.oj-float-slow {
+  animation: oj-float 9s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+/* Above-the-fold entrance (hero): transform-only rise so the LCP element
+   paints at full opacity in the first frame — no hydration dependency,
+   no fade-induced LCP delay (CLAUDE.md §7 Core Web Vitals). */
+@keyframes oj-rise {
+  from {
+    transform: translateY(28px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.oj-hero-enter {
+  animation: oj-rise 0.9s cubic-bezier(0.16, 0.84, 0.44, 1) both;
+}
+
+/* Button fill-wipe (CLAUDE.md §2): a deeper tone sweeps in from the left on
+   hover. Pure background-position transition — no layout, no repaint storms. */
+.oj-wipe {
+  background-image: linear-gradient(to right, var(--oj-forest-deep) 50%, rgba(0, 0, 0, 0) 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.55s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+
+.oj-wipe:hover,
+.oj-wipe:focus-visible {
+  background-position: 0 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

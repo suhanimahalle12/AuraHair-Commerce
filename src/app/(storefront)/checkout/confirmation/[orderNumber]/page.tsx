@@ -69,7 +69,7 @@ export default async function ConfirmationPage({ params, searchParams }: PagePro
             <li key={item.variantSku} className="flex justify-between gap-4 font-body text-sm text-oj-ink">
               <span className="text-oj-ink/80">
                 {item.productName}{" "}
-                <span className="text-oj-ink/50">· {item.variantLabel} × {item.quantity}</span>
+                <span className="text-oj-ink/75">· {item.variantLabel} × {item.quantity}</span>
               </span>
               <span>{formatPaise(item.lineTotalPaise)}</span>
             </li>
@@ -84,7 +84,7 @@ export default async function ConfirmationPage({ params, searchParams }: PagePro
             <dt>Shipping</dt>
             <dd>{a.shippingPaise === 0 ? "Complimentary" : formatPaise(a.shippingPaise)}</dd>
           </div>
-          <div className="flex justify-between text-oj-ink/50">
+          <div className="flex justify-between text-oj-ink/75">
             <dt>Includes GST</dt>
             <dd>{formatPaise(a.taxPaise)}</dd>
           </div>
@@ -95,7 +95,7 @@ export default async function ConfirmationPage({ params, searchParams }: PagePro
           </span>
           <span className="font-display text-2xl text-oj-forest">{formatPaise(a.totalPaise)}</span>
         </div>
-        <p className="mt-6 font-body text-xs leading-relaxed text-oj-ink/60">
+        <p className="mt-6 font-body text-xs leading-relaxed text-oj-ink/75">
           Delivering to {order.shippingAddress.fullName}, {order.shippingAddress.line1}
           {order.shippingAddress.line2 ? `, ${order.shippingAddress.line2}` : ""},{" "}
           {order.shippingAddress.city}, {order.shippingAddress.state}{" "}
