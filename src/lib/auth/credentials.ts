@@ -25,6 +25,7 @@ export async function verifyCredentials(
     .select("+passwordHash")
     .lean();
   if (!user?.passwordHash) return null;
+  if (user.active === false) return null; // deactivated by an owner
 
   const valid = await verifyPassword(password, user.passwordHash);
   if (!valid) return null;

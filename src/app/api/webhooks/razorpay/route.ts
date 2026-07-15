@@ -30,7 +30,7 @@ export const POST = withErrorHandling("webhooks/razorpay", async (request: Reque
   const rawBody = await request.text();
   const signature = request.headers.get("x-razorpay-signature") ?? "";
 
-  if (!verifyRazorpayWebhookSignature({ rawBody, signature })) {
+  if (!(await verifyRazorpayWebhookSignature({ rawBody, signature }))) {
     logger.warn("razorpay webhook signature rejected");
     return jsonError(400, "invalid_signature", "Signature verification failed");
   }

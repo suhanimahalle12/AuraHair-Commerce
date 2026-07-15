@@ -83,6 +83,22 @@ export async function commitInventory(lines: Line[]): Promise<void> {
   }
 }
 
+/** Returns committed stock after a cancellation/refund of a settled order. */
+export async function restockInventory(lines: Line[]): Promise<void> {
+  await connectDb();
+  for (const line of lines) {
+    await ProductModel.updateOne(
+      { _id: line.product, "variants.sku": line.variantSku },
+      {
+        $inc: {
+          "variants.$.stockOnHand": line.quantity,
+          soldCount: -line.quantity,
+        },
+      },
+    );
+  }
+}
+
 const PAYMENT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
 /**

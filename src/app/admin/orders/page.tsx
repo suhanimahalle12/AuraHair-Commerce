@@ -1,35 +1,52 @@
-import { connectDb } from "@/lib/db";
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { AInput, ASelect, StatusChip, useAdminApi } from "@/components/admin/kit";
 import { formatPaise } from "@/lib/money";
-import { OrderModel } from "@/models";
 
-export const dynamic = "force-dynamic";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- admin document listing
+type Doc = Record<string, any>;
 
-const STATUS_STYLES: Record<string, string> = {
-  pending: "text-oj-ink/60 border-oj-ink/20",
-  payment_failed: "text-red-900 border-red-900/30",
-  paid: "text-oj-forest border-oj-forest/40",
-  processing: "text-oj-gold border-oj-gold/40",
-  shipped: "text-oj-forest border-oj-forest/40",
-  delivered: "text-oj-forest border-oj-forest/40",
-  cancelled: "text-oj-ink/40 border-oj-ink/15",
-  refunded: "text-oj-ink/60 border-oj-ink/20",
-};
+const STATUSES = ["pending", "payment_failed", "paid", "processing", "shipped", "delivered", "cancelled", "refunded"];
 
-/**
- * Phase 3 admin orders list (newest first). Filters, search, order detail,
- * fulfilment actions and invoices arrive with the full module in Phase 5.
- */
-export default async function AdminOrdersPage() {
-  await connectDb();
-  const orders = await OrderModel.find({}).sort({ createdAt: -1 }).limit(50).lean();
+export default function OrdersAdminPage() {
+  const api = useAdminApi();
+  const [items, setItems] = useState<Doc[]>([]);
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("");
+
+  const load = useCallback(async () => {
+    const params = new URLSearchParams();
+    if (query) params.set("q", query);
+    if (status) params.set("status", status);
+    const data = await api<{ items: Doc[] }>(`/api/admin/orders?${params}`);
+    if (data) setItems(data.items);
+  }, [api, query, status]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <div>
         <h1 className="font-display text-3xl font-500 text-oj-forest">Orders</h1>
         <p className="mt-1 font-body text-sm font-300 text-oj-ink/70">
-          The {orders.length} most recent orders.
+          Search by order number or email; click through for fulfilment.
         </p>
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        <div className="max-w-xs flex-1">
+          <AInput type="search" placeholder="OJ-2026-000123 or email…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </div>
+        <ASelect value={status} onChange={(e) => setStatus(e.target.value)} style={{ maxWidth: 200 }}>
+          <option value="">All statuses</option>
+          {STATUSES.map((s) => (
+            <option key={s} value={s}>{s.replace("_", " ")}</option>
+          ))}
+        </ASelect>
       </div>
 
       <div className="overflow-x-auto border border-oj-forest/15 bg-white/40">
@@ -37,51 +54,38 @@ export default async function AdminOrdersPage() {
           <thead>
             <tr className="border-b border-oj-forest/15">
               {["Order", "Placed", "Customer", "Items", "Total", "Payment", "Status"].map((h) => (
-                <th
-                  key={h}
-                  scope="col"
-                  className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.22em] text-oj-forest/60"
-                >
+                <th key={h} className="px-4 py-3 font-body text-[10px] font-700 uppercase tracking-[0.2em] text-oj-forest/60">
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {orders.map((order) => (
+            {items.map((order) => (
               <tr key={order.orderNumber} className="border-b border-oj-forest/10 last:border-0">
-                <td className="px-4 py-3 font-body text-sm font-600 text-oj-forest">
-                  {order.orderNumber}
+                <td className="px-4 py-3">
+                  <Link href={`/admin/orders/${order.orderNumber}`} className="font-body text-sm font-700 text-oj-forest underline-offset-4 hover:text-oj-gold hover:underline">
+                    {order.orderNumber}
+                  </Link>
                 </td>
                 <td className="px-4 py-3 font-body text-xs text-oj-ink/70">
-                  {new Date(order.createdAt).toLocaleString("en-IN", {
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                  })}
+                  {new Date(order.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                 </td>
                 <td className="px-4 py-3 font-body text-xs text-oj-ink/80">{order.email}</td>
+                <td className="px-4 py-3 font-body text-xs">{order.items?.reduce((n: number, i: Doc) => n + i.quantity, 0)}</td>
+                <td className="px-4 py-3 font-body text-sm">{formatPaise(order.amounts?.totalPaise ?? 0)}</td>
                 <td className="px-4 py-3 font-body text-xs text-oj-ink/70">
-                  {order.items.reduce((n, i) => n + i.quantity, 0)}
-                </td>
-                <td className="px-4 py-3 font-body text-sm text-oj-ink">
-                  {formatPaise(order.amounts.totalPaise)}
-                </td>
-                <td className="px-4 py-3 font-body text-xs text-oj-ink/70">
-                  {order.payment.provider} · {order.payment.status}
+                  {order.payment?.provider} · {order.payment?.status}
                 </td>
                 <td className="px-4 py-3">
-                  <span
-                    className={`inline-block border px-2.5 py-1 font-body text-[10px] font-600 uppercase tracking-[0.14em] ${STATUS_STYLES[order.status] ?? STATUS_STYLES.pending}`}
-                  >
-                    {order.status.replace("_", " ")}
-                  </span>
+                  <StatusChip value={order.status} />
                 </td>
               </tr>
             ))}
-            {orders.length === 0 ? (
+            {items.length === 0 ? (
               <tr>
                 <td colSpan={7} className="px-4 py-10 text-center font-body text-sm text-oj-ink/50">
-                  No orders yet.
+                  No orders match.
                 </td>
               </tr>
             ) : null}

@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { env } from "@/lib/env";
 import { logger } from "@/lib/logger";
+import { getStripeKeys } from "@/lib/payments/keys";
 
 /**
  * Stripe integration (secondary gateway per spec §6) via Checkout Sessions —
@@ -10,10 +10,10 @@ import { logger } from "@/lib/logger";
 
 const API_BASE = "https://api.stripe.com/v1";
 
-function authHeader(): string {
-  const { STRIPE_SECRET_KEY } = env();
-  if (!STRIPE_SECRET_KEY) throw new Error("Stripe is not configured (STRIPE_SECRET_KEY)");
-  return `Bearer ${STRIPE_SECRET_KEY}`;
+async function authHeader(): Promise<string> {
+  const { secretKey } = await getStripeKeys();
+  if (!secretKey) throw new Error("Stripe is not configured (Settings → Payments, or env)");
+  return `Bearer ${secretKey}`;
 }
 
 export async function createStripeCheckoutSession(params: {
@@ -37,7 +37,7 @@ export async function createStripeCheckoutSession(params: {
 
   const response = await fetch(`${API_BASE}/checkout/sessions`, {
     method: "POST",
-    headers: { Authorization: authHeader(), "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: await authHeader(), "Content-Type": "application/x-www-form-urlencoded" },
     body,
   });
   if (!response.ok) {
@@ -50,13 +50,13 @@ export async function createStripeCheckoutSession(params: {
 }
 
 /** Stripe-Signature: t=<ts>,v1=<hmac sha256 of `${t}.${rawBody}`>. */
-export function verifyStripeWebhookSignature(params: {
+export async function verifyStripeWebhookSignature(params: {
   rawBody: string;
   signatureHeader: string;
   webhookSecret?: string;
   toleranceSeconds?: number;
-}): boolean {
-  const secret = params.webhookSecret ?? env().STRIPE_WEBHOOK_SECRET;
+}): Promise<boolean> {
+  const secret = params.webhookSecret ?? (await getStripeKeys()).webhookSecret;
   if (!secret) return false;
 
   const parts = new Map(

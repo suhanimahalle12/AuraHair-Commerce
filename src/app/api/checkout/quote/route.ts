@@ -6,7 +6,7 @@ import { resolveCartIdentity } from "@/lib/cartIdentity";
 import { getCartView } from "@/lib/cartService";
 import { buildQuote } from "@/lib/checkout/pricing";
 import { quoteRequestSchema } from "@/lib/validation/checkout";
-import { activeGateway, env } from "@/lib/env";
+import { getRazorpayKeys, resolveActiveGateway } from "@/lib/payments/keys";
 import { connectDb } from "@/lib/db";
 import { SettingsModel } from "@/models";
 
@@ -33,14 +33,14 @@ export const POST = withErrorHandling("checkout/quote", async (request: Request)
 
   await connectDb();
   const settings = await SettingsModel.findOne({ key: "store" }).select("codEnabled").lean();
-  const gateway = activeGateway();
+  const gateway = await resolveActiveGateway();
 
   return NextResponse.json({
     cart,
     quote,
     payment: {
       gateway,
-      razorpayKeyId: gateway === "razorpay" ? env().RAZORPAY_KEY_ID : undefined,
+      razorpayKeyId: gateway === "razorpay" ? (await getRazorpayKeys()).keyId : undefined,
       codEnabled: settings?.codEnabled ?? false,
     },
   });

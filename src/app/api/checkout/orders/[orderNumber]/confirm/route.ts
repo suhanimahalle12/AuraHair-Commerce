@@ -29,7 +29,7 @@ export const POST = withErrorHandling(
       return jsonError(400, "verification_failed", "Payment verification failed");
     }
 
-    const verified = verifyRazorpayPaymentSignature({
+    const verified = await verifyRazorpayPaymentSignature({
       razorpayOrderId: data.razorpay_order_id,
       razorpayPaymentId: data.razorpay_payment_id,
       signature: data.razorpay_signature,

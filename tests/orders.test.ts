@@ -109,7 +109,7 @@ describe("payment signature verification", () => {
     const signature = crypto.createHmac("sha256", secret).update("order_1|pay_1").digest("hex");
 
     expect(
-      verifyRazorpayPaymentSignature({
+      await verifyRazorpayPaymentSignature({
         razorpayOrderId: "order_1",
         razorpayPaymentId: "pay_1",
         signature,
@@ -117,7 +117,7 @@ describe("payment signature verification", () => {
       }),
     ).toBe(true);
     expect(
-      verifyRazorpayPaymentSignature({
+      await verifyRazorpayPaymentSignature({
         razorpayOrderId: "order_1",
         razorpayPaymentId: "pay_TAMPERED",
         signature,
@@ -134,7 +134,7 @@ describe("payment signature verification", () => {
     const v1 = crypto.createHmac("sha256", secret).update(`${t}.${body}`).digest("hex");
 
     expect(
-      verifyStripeWebhookSignature({
+      await verifyStripeWebhookSignature({
         rawBody: body,
         signatureHeader: `t=${t},v1=${v1}`,
         webhookSecret: secret,
@@ -144,7 +144,7 @@ describe("payment signature verification", () => {
     const stale = t - 3600;
     const staleSig = crypto.createHmac("sha256", secret).update(`${stale}.${body}`).digest("hex");
     expect(
-      verifyStripeWebhookSignature({
+      await verifyStripeWebhookSignature({
         rawBody: body,
         signatureHeader: `t=${stale},v1=${staleSig}`,
         webhookSecret: secret,

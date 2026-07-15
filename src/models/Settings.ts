@@ -69,6 +69,22 @@ export interface Settings {
     redeemPaisePerPoint: number;
     tiers: LoyaltyTier[];
   };
+  /** Transactional email voice (used by the branded email builders). */
+  email: {
+    fromName?: string;
+    confirmationIntro?: string;
+  };
+  /**
+   * Gateway keys entered via admin Settings — encrypted at rest (AES-256-GCM,
+   * see src/lib/crypto.ts). Resolution order: Settings → env vars.
+   */
+  paymentKeys: {
+    razorpayKeyId?: string;
+    razorpayKeySecretEnc?: string;
+    razorpayWebhookSecretEnc?: string;
+    stripeSecretKeyEnc?: string;
+    stripeWebhookSecretEnc?: string;
+  };
   // SEO / AEO / GEO global controls (Control Center → Global tab)
   aiCrawlerPolicy: AiCrawlerPolicy[];
   /** Raw admin-editable robots.txt body; AI-crawler toggles are appended on render. */
@@ -138,6 +154,20 @@ SettingsSchema.add({
     pointsPer100Rupees: { type: Number, default: 5, validate: intValidator, min: 0 },
     redeemPaisePerPoint: { type: Number, default: 100, validate: intValidator, min: 0 },
     tiers: { type: [LoyaltyTierSchema], default: [] },
+  },
+});
+
+SettingsSchema.add({
+  email: {
+    fromName: { type: String, trim: true },
+    confirmationIntro: { type: String, trim: true },
+  },
+  paymentKeys: {
+    razorpayKeyId: { type: String, trim: true },
+    razorpayKeySecretEnc: { type: String },
+    razorpayWebhookSecretEnc: { type: String },
+    stripeSecretKeyEnc: { type: String },
+    stripeWebhookSecretEnc: { type: String },
   },
 });
 

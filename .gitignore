@@ -31,3 +31,6 @@ E-commerce Platform UI/
 
 # local Claude Code permissions (machine-specific)
 .claude/settings.local.json
+
+# dev image uploads (S3 in production)
+/public/uploads/

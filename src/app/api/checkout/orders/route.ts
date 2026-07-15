@@ -14,7 +14,8 @@ import {
 import { createRazorpayOrder } from "@/lib/payments/razorpay";
 import { createStripeCheckoutSession } from "@/lib/payments/stripe";
 import { placeOrderSchema } from "@/lib/validation/checkout";
-import { activeGateway, env } from "@/lib/env";
+import { env } from "@/lib/env";
+import { getRazorpayKeys, resolveActiveGateway } from "@/lib/payments/keys";
 import { connectDb } from "@/lib/db";
 import { logger } from "@/lib/logger";
 import { OrderModel, PaymentModel } from "@/models";
@@ -40,7 +41,7 @@ export const POST = withErrorHandling("checkout/orders", async (request: Request
   if (response) return response;
 
   // Guard: the chosen online gateway must actually be configured.
-  if (data.paymentMethod !== "cod" && data.paymentMethod !== activeGateway()) {
+  if (data.paymentMethod !== "cod" && data.paymentMethod !== (await resolveActiveGateway())) {
     return jsonError(400, "gateway_unavailable", "That payment method isn't available right now.");
   }
 
@@ -121,7 +122,7 @@ export const POST = withErrorHandling("checkout/orders", async (request: Request
             orderNumber: order.orderNumber,
             redirect: confirmationPath,
             razorpay: {
-              keyId: env().RAZORPAY_KEY_ID,
+              keyId: (await getRazorpayKeys()).keyId,
               orderId: rzpOrder.id,
               amountPaise: order.amounts.totalPaise,
               name: "OJAS — Ayurvedic Atelier",

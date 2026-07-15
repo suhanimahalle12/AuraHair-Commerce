@@ -16,6 +16,10 @@ export interface User {
   birthday?: Date; // powers the loyalty birthday perk
   emailVerifiedAt?: Date;
   marketingOptIn: boolean;
+  /** Admin-managed customer segment tags (e.g. "vip", "salon-partner"). */
+  segments: string[];
+  /** Deactivated users cannot sign in (admin-user management). */
+  active: boolean;
   addresses: Address[];
   passwordResetTokenHash?: string;
   passwordResetExpiresAt?: Date;
@@ -46,6 +50,8 @@ const UserSchema = new Schema<User>(
 UserSchema.add({
   emailVerifiedAt: { type: Date },
   marketingOptIn: { type: Boolean, default: false },
+  segments: { type: [String], default: [], index: true },
+  active: { type: Boolean, default: true },
   addresses: {
     type: [AddressSchema],
     default: [],

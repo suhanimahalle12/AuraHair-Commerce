@@ -23,7 +23,7 @@ export const POST = withErrorHandling("webhooks/stripe", async (request: Request
   const rawBody = await request.text();
   const signatureHeader = request.headers.get("stripe-signature") ?? "";
 
-  if (!verifyStripeWebhookSignature({ rawBody, signatureHeader })) {
+  if (!(await verifyStripeWebhookSignature({ rawBody, signatureHeader }))) {
     logger.warn("stripe webhook signature rejected");
     return jsonError(400, "invalid_signature", "Signature verification failed");
   }
