@@ -14,6 +14,8 @@ import { PurchasePanel, type VariantOption } from "@/components/product/Purchase
 import { RatingStars } from "@/components/product/RatingStars";
 import { ProductCard } from "@/components/product/ProductCard";
 import { AskQuestionForm } from "@/components/product/AskQuestionForm";
+import { RecentlyViewedRecorder } from "@/components/product/RecentlyViewedRecorder";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 
 export const revalidate = 300;
 
@@ -68,6 +70,7 @@ export default async function ProductPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
+      <RecentlyViewedRecorder slug={product.slug} />
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-8 font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/50">
         <ol className="flex flex-wrap gap-2">
@@ -94,9 +97,12 @@ export default async function ProductPage({ params }: PageProps) {
             <p className="font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-gold">
               {FORMAT_LABELS[product.format] ?? product.format}
             </p>
-            <h1 className="font-display text-4xl font-500 leading-tight text-oj-forest">
-              {product.name}
-            </h1>
+            <div className="flex items-start justify-between gap-4">
+              <h1 className="font-display text-4xl font-500 leading-tight text-oj-forest">
+                {product.name}
+              </h1>
+              <WishlistButton slug={product.slug} />
+            </div>
             <RatingStars rating={product.ratingAvg} count={product.ratingCount} />
             {product.shortDescription ? (
               <p className="font-body text-base font-300 leading-relaxed text-oj-ink/75">

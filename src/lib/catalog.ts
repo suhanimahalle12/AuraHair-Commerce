@@ -3,10 +3,13 @@ import { Types, type FilterQuery, type SortOrder } from "mongoose";
 import { connectDb } from "@/lib/db";
 import {
   AnnouncementModel,
+  BlogPostModel,
   CollectionModel,
   ConcernModel,
+  FaqModel,
   HomepageSectionModel,
   IngredientModel,
+  PolicyPageModel,
   ProductModel,
   QAThreadModel,
   ReviewModel,
@@ -300,4 +303,92 @@ export const getProductQA = cache(async (productId: string, limit = 10) => {
     .sort({ createdAt: -1 })
     .limit(limit)
     .lean();
+});
+
+/* ----------------------- content pages (Phase 4) --------------------------- */
+
+export const getCollections = cache(async () => {
+  await connectDb();
+  return CollectionModel.find({ status: "published" }).sort({ order: 1 }).lean();
+});
+
+export const getConcerns = cache(async () => {
+  await connectDb();
+  return ConcernModel.find({ status: "published" }).sort({ order: 1 }).lean();
+});
+
+export const getConcernWithProducts = cache(async (slug: string) => {
+  await connectDb();
+  return ConcernModel.findOne({ slug, status: "published" })
+    .populate({
+      path: "products",
+      match: { status: "active", deletedAt: null },
+      select: CARD_FIELDS,
+    })
+    .lean();
+});
+
+export const getIngredients = cache(async () => {
+  await connectDb();
+  return IngredientModel.find({ status: "published" }).sort({ name: 1 }).lean();
+});
+
+export const getIngredientWithProducts = cache(async (slug: string) => {
+  await connectDb();
+  const ingredient = await IngredientModel.findOne({ slug, status: "published" }).lean();
+  if (!ingredient) return null;
+  // Products that feature this ingredient (the authoritative direction).
+  const products = await ProductModel.find({
+    ingredients: ingredient._id,
+    status: "active",
+    deletedAt: null,
+  })
+    .sort({ soldCount: -1 })
+    .select(CARD_FIELDS)
+    .lean();
+  return { ingredient, products };
+});
+
+export const JOURNAL_PAGE_SIZE = 9;
+
+export const getJournalPage = cache(async (page: number) => {
+  await connectDb();
+  const filter = { status: "published", deletedAt: null } as const;
+  const [posts, total] = await Promise.all([
+    BlogPostModel.find(filter)
+      .sort({ publishedAt: -1 })
+      .skip((page - 1) * JOURNAL_PAGE_SIZE)
+      .limit(JOURNAL_PAGE_SIZE)
+      .select("title slug excerpt featuredImage author tags publishedAt")
+      .lean(),
+    BlogPostModel.countDocuments(filter),
+  ]);
+  return { posts, total, pageCount: Math.max(1, Math.ceil(total / JOURNAL_PAGE_SIZE)) };
+});
+
+export const getJournalPost = cache(async (slug: string) => {
+  await connectDb();
+  const post = await BlogPostModel.findOne({ slug, status: "published", deletedAt: null }).lean();
+  if (!post) return null;
+  const related = await BlogPostModel.find({
+    _id: { $ne: post._id },
+    status: "published",
+    deletedAt: null,
+    ...(post.tags.length ? { tags: { $in: post.tags } } : {}),
+  })
+    .sort({ publishedAt: -1 })
+    .limit(3)
+    .select("title slug excerpt publishedAt")
+    .lean();
+  return { post, related };
+});
+
+export const getFaqs = cache(async () => {
+  await connectDb();
+  return FaqModel.find({ status: "published" }).sort({ category: 1, order: 1 }).lean();
+});
+
+export const getPolicy = cache(async (slug: string) => {
+  await connectDb();
+  return PolicyPageModel.findOne({ slug }).lean();
 });

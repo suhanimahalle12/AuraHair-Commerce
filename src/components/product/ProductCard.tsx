@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
 import { RatingStars } from "@/components/product/RatingStars";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { formatPaise } from "@/lib/money";
 import type { ProductCardData } from "@/lib/catalog";
 
@@ -20,7 +21,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   const multiVariant = product.variantCount > 1;
 
   return (
-    <article className="group flex flex-col">
+    <article className="group relative flex flex-col">
       <Link
         href={`/products/${product.slug}`}
         className="relative block aspect-[4/5] overflow-hidden bg-oj-sand/40"
@@ -35,6 +36,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           />
         ) : null}
       </Link>
+      <div className="absolute right-3 top-3">
+        <WishlistButton slug={product.slug} />
+      </div>
 
       <div className="flex flex-1 flex-col gap-1.5 pt-4">
         <p className="font-body text-[10px] font-600 uppercase tracking-[0.22em] text-oj-gold">

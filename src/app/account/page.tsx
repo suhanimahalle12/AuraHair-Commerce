@@ -48,6 +48,27 @@ export default async function AccountPage() {
           </div>
         </section>
 
+        <div className="flex flex-wrap gap-4">
+          <Link
+            href="/account/orders"
+            className="border border-oj-forest/30 px-6 py-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest transition-colors hover:border-oj-gold hover:text-oj-gold"
+          >
+            Order history
+          </Link>
+          <Link
+            href="/wishlist"
+            className="border border-oj-forest/30 px-6 py-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest transition-colors hover:border-oj-gold hover:text-oj-gold"
+          >
+            Wishlist
+          </Link>
+          <Link
+            href="/rewards"
+            className="border border-oj-forest/30 px-6 py-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest transition-colors hover:border-oj-gold hover:text-oj-gold"
+          >
+            Rewards
+          </Link>
+        </div>
+
         {isAdminRole(user.role) ? (
           <Link
             href="/admin"
