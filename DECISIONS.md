@@ -105,4 +105,11 @@ Every judgment call, default choice, and deviation from the master spec, with ra
 84. **Lighthouse status (local, contended dev machine)**: a11y 100/100/100, SEO 100/100/100, CLS 0, perf 83/83/85 on Home/PLP/PDP. Observed unthrottled LCP equals first paint — no code-level defect remains; the throttled-score gap tracks background load (IDE + browsers) that Lighthouse's 4× CPU multiplier amplifies. **Production validation step**: after deploy, run PageSpeed Insights on Home/PLP/PDP — expected ≥90; this lands in the Phase 9 README/ship checklist.
 85. **Windows tooling rule**: never bulk-edit source files with PowerShell 5.1 `Get-Content`/`Set-Content` — BOM-less UTF-8 is misread as ANSI and re-encoded (mojibake). One sweep did exactly this to 35 files; recovered via `git checkout` + rewriting the two files that carried uncommitted work, then re-ran the sweep as a Node script with explicit `utf8`. Bulk text transforms go through Node (or the Edit tool), never PS5 cmdlets.
 
-<!-- Phase 8+ decisions are appended below as they are made. -->
+## Phase 8 — Test & harden (2026-07-15)
+
+90. **Playwright runs against the production build with a real database** (`npm start` via webServer + `seed:reset` in global setup), single worker — the three §6 critical flows share one DB and represent real user journeys, not mocked ones. Locally requires Mongo up and a prior build; CI runs a dedicated `e2e` job with a Mongo service and uploads traces on failure.
+91. **The E2E suite immediately caught a real production bug**: creating any sluggable document without an explicit slug 500'd — `attachSlugSync` synced but never generated slugs, and the seed always supplied them, so nothing had exercised the admin-create path. Fixed with `slugify()` in the pre-validate hook (name/title → slug when absent) + a unit regression. This is exactly why the spec demands UI-driven E2E over API-only tests.
+92. **Selector discipline for E2E**: accessible-name lookups must account for hints rendered inside `AField` labels (name includes hint text → use `getByRole("textbox", { name: /…/ })`) and for global chrome (footer newsletter matches `getByLabel("Email")` → `exact: true`).
+93. **Vitest capped at 4 workers** — each suite boots its own mongodb-memory-server; uncapped spawns flaked rarely under machine load. Playwright report artifacts gitignored.
+
+<!-- Phase 9 decisions are appended below as they are made. -->

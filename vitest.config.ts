@@ -7,6 +7,10 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
     hookTimeout: 120_000,
     testTimeout: 60_000,
+    // Each suite boots its own mongodb-memory-server; capping parallelism
+    // prevents spawn-storms on loaded machines (observed rare flakes).
+    maxWorkers: 4,
+    minWorkers: 1,
   },
   resolve: {
     alias: {

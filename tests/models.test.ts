@@ -22,6 +22,21 @@ afterAll(async () => {
   await mongod.stop();
 });
 
+describe("slug generation (regression: admin creates omit slugs)", () => {
+  it("auto-generates a slug from the name when absent", async () => {
+    const { ProductModel } = await import("@/models/Product");
+    const product = await ProductModel.create({
+      name: "E2E Test Elixir & Co.",
+      status: "active",
+      format: "oil",
+      variants: [{ sku: "OJ-SLUG-1", label: "100 ml", pricePaise: 200_000, stockOnHand: 1 }],
+    });
+    expect(product.slug).toBe("e2e-test-elixir-co");
+    expect(product.seo.slug).toBe("e2e-test-elixir-co");
+    await product.deleteOne();
+  });
+});
+
 describe("Mongoose schemas (Phase 0 smoke, real in-memory MongoDB)", () => {
   it("registers every model from the barrel", () => {
     const registered = mongoose.modelNames().sort();

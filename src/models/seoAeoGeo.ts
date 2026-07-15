@@ -122,13 +122,33 @@ SeoAeoGeoSchema.add({
  * in sync (single effective source of truth). A Control Center edit to
  * seo.slug wins; otherwise the parent slug is mirrored into seo.slug.
  */
+/** URL-safe slug from a human title: "Brahmi & Bhringraj Oil" → "brahmi-bhringraj-oil". */
+export function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "") // strip diacritics
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-+|-+$)/g, "")
+    .slice(0, 120);
+}
+
 export function attachSlugSync(schema: Schema): void {
   schema.pre("validate", function (next) {
     const doc = this as unknown as {
       slug?: string;
+      name?: string;
+      title?: string;
       seo?: { slug?: string };
       isModified: (path: string) => boolean;
     };
+
+    // Auto-generate when absent (admin creates rarely type slugs by hand).
+    if (!doc.slug) {
+      const source = doc.seo?.slug || doc.name || doc.title;
+      if (source) doc.slug = doc.seo?.slug || slugify(source);
+    }
+
     if (doc.seo) {
       if (doc.seo.slug && doc.isModified("seo.slug") && doc.seo.slug !== doc.slug) {
         doc.slug = doc.seo.slug;

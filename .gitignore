@@ -34,3 +34,7 @@ E-commerce Platform UI/
 
 # dev image uploads (S3 in production)
 /public/uploads/
+
+# Playwright
+test-results/
+playwright-report/
