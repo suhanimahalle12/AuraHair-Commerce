@@ -40,8 +40,8 @@ const NAV_GROUPS: { label: string; items: { href: string; label: string }[] }[] 
   {
     label: "System",
     items: [
+      { href: "/admin/seo", label: "SEO / AEO / GEO" },
       { href: "/admin/settings", label: "Settings" },
-      // SEO / AEO / GEO Control Center joins here in Phase 6.
     ],
   },
 ];

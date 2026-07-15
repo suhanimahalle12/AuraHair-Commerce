@@ -5,9 +5,13 @@ import {
   getProductBySlug,
   getProductQA,
   getProductReviews,
+  getSettings,
   toProductCard,
 } from "@/lib/catalog";
 import { seoToMetadata } from "@/lib/seo";
+import { composePageJsonLd, productJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { AeoBlock } from "@/components/seo/AeoBlock";
 import { Reveal } from "@/components/ui/Reveal";
 import { Gallery } from "@/components/product/Gallery";
 import { PurchasePanel, type VariantOption } from "@/components/product/PurchasePanel";
@@ -48,10 +52,21 @@ export default async function ProductPage({ params }: PageProps) {
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const [reviews, qaThreads] = await Promise.all([
+  const [reviews, qaThreads, settings] = await Promise.all([
     getProductReviews(String(product._id)),
     getProductQA(String(product._id)),
+    getSettings(),
   ]);
+
+  const graphs = composePageJsonLd({
+    primary: productJsonLd(product, product.seo, settings),
+    seo: product.seo,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Shop", path: "/shop" },
+      { name: product.name, path: `/products/${product.slug}` },
+    ],
+  });
 
   const variants: VariantOption[] = product.variants.map((v) => ({
     sku: v.sku,
@@ -70,6 +85,7 @@ export default async function ProductPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12">
+      <JsonLd graphs={graphs} />
       <RecentlyViewedRecorder slug={product.slug} />
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-8 font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/50">
@@ -142,6 +158,11 @@ export default async function ProductPage({ params }: PageProps) {
             </p>
           ) : null}
         </div>
+      </div>
+
+      {/* AEO: quick answer + key facts, server-rendered plain text (§7) */}
+      <div className="mt-14">
+        <AeoBlock seo={product.seo} />
       </div>
 
       {/* Story / how to / ingredients */}

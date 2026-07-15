@@ -58,6 +58,12 @@ const settingsSchema = z
       })
       .partial(),
     email: z.object({ fromName: z.string().max(80), confirmationIntro: z.string().max(300) }).partial(),
+    // SEO/AEO/GEO Control Center — Global tab (§7A)
+    robotsTxt: z.string().max(10_000),
+    llmsTxt: z.string().max(20_000),
+    aiCrawlerPolicy: z
+      .array(z.object({ bot: z.string().min(1).max(60), allow: z.boolean() }))
+      .max(20),
     // Plaintext keys arrive here ONLY over this authed route and are
     // encrypted before touching the database. Empty string = leave unchanged.
     paymentSecrets: z

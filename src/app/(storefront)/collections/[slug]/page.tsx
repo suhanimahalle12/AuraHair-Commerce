@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCollectionWithProducts, toProductCard } from "@/lib/catalog";
 import { seoToMetadata } from "@/lib/seo";
+import { composePageJsonLd, webPageJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -32,8 +34,24 @@ export default async function CollectionPage({ params }: PageProps) {
     toProductCard,
   );
 
+  const graphs = composePageJsonLd({
+    primary: webPageJsonLd({
+      name: collection.seo?.metaTitle || collection.title,
+      path: `/collections/${collection.slug}`,
+      description: collection.seo?.metaDescription || collection.description,
+      schemaType: collection.seo?.schemaType || "CollectionPage",
+    }),
+    seo: collection.seo,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Collections", path: "/collections" },
+      { name: collection.title, path: `/collections/${collection.slug}` },
+    ],
+  });
+
   return (
     <div className="mx-auto max-w-7xl px-6 py-14">
+      <JsonLd graphs={graphs} />
       <PageHero
         eyebrow="The collection"
         title={collection.title}

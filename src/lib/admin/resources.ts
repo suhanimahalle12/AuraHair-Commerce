@@ -11,6 +11,7 @@ import {
   HomepageSectionModel,
   IngredientModel,
   PolicyPageModel,
+  RedirectModel,
   ShippingMethodModel,
   TaxRuleModel,
   HOMEPAGE_SECTION_TYPES,
@@ -183,6 +184,23 @@ const shippingMethodCreate = z.object({
   order: z.number().int().optional(),
 });
 
+const redirectCreate = z.object({
+  fromPath: z
+    .string()
+    .min(1)
+    .max(300)
+    .transform((p) => (p.startsWith("/") ? p : `/${p}`))
+    .transform((p) => p.toLowerCase().replace(/\/+$/, "") || "/"),
+  toPath: z
+    .string()
+    .min(1)
+    .max(500)
+    .refine((p) => p.startsWith("/") || /^https?:\/\//.test(p), "Must be a path or absolute URL"),
+  statusCode: z.union([z.literal(301), z.literal(302)]).optional(),
+  active: z.boolean().optional(),
+  note: z.string().max(300).optional(),
+});
+
 const taxRuleCreate = z.object({
   name: z.string().min(2).max(80),
   rateBps: z.number().int().min(0).max(10_000),
@@ -293,6 +311,14 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
     listSelect: "name ratePaise freeAbovePaise etaDaysMin etaDaysMax active order updatedAt",
     listSort: { order: 1 },
     searchFields: ["name"],
+  }),
+  redirects: resource({
+    model: RedirectModel,
+    entityType: "Redirect",
+    createSchema: redirectCreate,
+    listSelect: "fromPath toPath statusCode active note updatedAt",
+    listSort: { updatedAt: -1 },
+    searchFields: ["fromPath", "toPath"],
   }),
   "tax-rules": resource({
     model: TaxRuleModel,

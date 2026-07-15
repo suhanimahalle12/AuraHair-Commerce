@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getJournalPost } from "@/lib/catalog";
 import { seoToMetadata } from "@/lib/seo";
+import { articleJsonLd, composePageJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { CommentForm } from "@/components/journal/CommentForm";
 
@@ -44,8 +46,19 @@ export default async function JournalArticlePage({ params }: PageProps) {
   const { html, toc } = buildToc(post.content ?? "");
   const approvedComments = post.comments.filter((c) => c.status === "approved");
 
+  const graphs = composePageJsonLd({
+    primary: articleJsonLd(post),
+    seo: post.seo,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Journal", path: "/journal" },
+      { name: post.title, path: `/journal/${post.slug}` },
+    ],
+  });
+
   return (
     <div className="mx-auto max-w-5xl px-6 py-14">
+      <JsonLd graphs={graphs} />
       <article>
         <header className="mb-12 text-center">
           <Reveal className="flex flex-col items-center gap-4">

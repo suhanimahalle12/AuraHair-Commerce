@@ -88,4 +88,12 @@ Every judgment call, default choice, and deviation from the master spec, with ra
 68. **Homepage band `config` edits as JSON** in the CMS (with invalid JSON silently keeping the previous value) — the band renderers already validate defensively, so malformed config hides a band rather than breaking the page. A friendlier per-type form is a Phase 7 polish candidate.
 69. **Recharts 3 + TS**: Tooltip formatter parameters must stay contextually typed (`ValueType` includes `undefined`); explicit `number | string` annotations fail the build.
 
-<!-- Phase 6+ decisions are appended below as they are made. -->
+## Phase 6 — SEO/AEO/GEO Control Center (2026-07-15)
+
+70. **One JSON-LD composer for storefront AND admin preview** (`src/lib/jsonld.ts`): pages render graphs through `composePageJsonLd`, and the Control Center's Structured Data tab previews via the same functions — preview is reality by construction. `customJsonLd` replaces only the PRIMARY graph; BreadcrumbList and FAQPage are always kept so an override can't silently drop them.
+71. **Redirects resolve in a lowest-priority catch-all page** (`app/[...notFound]/page.tsx`), not middleware — Mongoose can't run on the edge. Defined routes always win, so the catch-all only sees would-be 404s. Next.js emits 308/307 for permanent/temporary (method-preserving successors of 301/302 — Google treats 308 as 301). The stored intent stays 301/302 in the admin UI.
+72. **robots.txt = owner's raw body + appended per-AI-crawler blocks + sitemap line**, generated live per request (as are llms.txt and both sitemaps — "Regenerate Now" eagerly rebuilds, stamps `sitemapLastGeneratedAt`, and purges caches; there is no stale build artifact by design).
+73. **Publish gate**: flipping a page live through the Control Center requires `seo.lastFactCheckedAt` (422 `fact_check_required` otherwise) — freshness signals are enforced, not suggested. SEO saves merge into the existing sub-document (partial saves never clobber other tabs' fields) and stamp `updatedBy/updatedAt` for the accountability line.
+74. **Checklist thresholds**: red = missing meta title/description or never fact-checked; amber = >70/160 char overflows, missing quick answer/citation summary, missing hero alt, fact-check older than 180 days. Page status = worst flag.
+
+<!-- Phase 7+ decisions are appended below as they are made. -->

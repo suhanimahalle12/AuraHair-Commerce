@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getIngredientWithProducts, toProductCard } from "@/lib/catalog";
 import { seoToMetadata } from "@/lib/seo";
+import { composePageJsonLd, webPageJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -30,8 +32,24 @@ export default async function IngredientPage({ params }: PageProps) {
   const { ingredient, products } = data;
   const keyFacts = ingredient.seo?.keyFacts ?? [];
 
+  const graphs = composePageJsonLd({
+    primary: webPageJsonLd({
+      name: ingredient.seo?.metaTitle || `${ingredient.name} for hair`,
+      path: `/ingredients/${ingredient.slug}`,
+      description: ingredient.seo?.metaDescription || ingredient.story?.slice(0, 200),
+      schemaType: ingredient.seo?.schemaType,
+    }),
+    seo: ingredient.seo,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Ingredients", path: "/ingredients" },
+      { name: ingredient.name, path: `/ingredients/${ingredient.slug}` },
+    ],
+  });
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-14">
+      <JsonLd graphs={graphs} />
       <PageHero
         eyebrow={ingredient.botanicalName ?? "The herb"}
         title={ingredient.name}

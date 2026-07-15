@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getConcernWithProducts, toProductCard } from "@/lib/catalog";
 import { seoToMetadata } from "@/lib/seo";
+import { composePageJsonLd, webPageJsonLd } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -33,8 +35,24 @@ export default async function ConcernPage({ params }: PageProps) {
   );
   const keyFacts = concern.seo?.keyFacts ?? [];
 
+  const graphs = composePageJsonLd({
+    primary: webPageJsonLd({
+      name: concern.seo?.metaTitle || concern.title,
+      path: `/concerns/${concern.slug}`,
+      description: concern.seo?.metaDescription || concern.intro,
+      schemaType: concern.seo?.schemaType,
+    }),
+    seo: concern.seo,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Concerns", path: "/concerns" },
+      { name: concern.title, path: `/concerns/${concern.slug}` },
+    ],
+  });
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-14">
+      <JsonLd graphs={graphs} />
       <PageHero
         eyebrow="The concern"
         title={concern.title}

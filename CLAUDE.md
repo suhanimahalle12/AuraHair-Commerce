@@ -17,7 +17,7 @@
 | 3 — Checkout & Orders | ✅ Complete (2026-07-14) — guest+member COD purchases verified live (coupon, GST, loyalty 145pts, stock 120→118), Razorpay/Stripe behind PaymentProvider iface, idempotent webhooks, reservation sweeper, confirmation email, admin orders list |
 | 4 — Remaining storefront pages | ✅ Complete (2026-07-15) — all 18 storefront routes verified live (collections/concerns/ingredients/ritual/journal/search/wishlist/recently-viewed/rewards/track/faq/contact/policies + account orders), ritual quiz composes verified regimens, rewards redeem→coupon loop closed live |
 | 5 — Admin panel | ✅ Complete (2026-07-15) — all §4 modules live (products/orders/customers/inventory/coupons/CMS×8/reviews+QA/analytics/settings+admin-users), registry-driven CRUD engine, role-gated APIs, AES-encrypted payment keys, verified live: announcement/hero/price/Q&A edits hit storefront with no deploy |
-| 6 — SEO/AEO/GEO Control Center | ⬜ Not started |
+| 6 — SEO/AEO/GEO Control Center | ✅ Complete (2026-07-15) — full 7A module (page tree w/ green/amber/red checklist, 5-tab editor w/ SERP+share+quick-answer previews, publish gate on lastFactCheckedAt, Global tab), JSON-LD engine (Product/Article/Org/Breadcrumb/FAQ + custom override), live robots.txt w/ AI toggles + llms.txt + dynamic sitemaps, redirect manager — live-verified: all fields for product/post/home in view-source w/o redeploy, 3/3 JSON-LD blocks valid, 308 redirect live |
 | 7 — Polish & motion | ⬜ Not started |
 | 8 — Test & harden | ⬜ Not started |
 | 9 — Ship package | ⬜ Not started |
