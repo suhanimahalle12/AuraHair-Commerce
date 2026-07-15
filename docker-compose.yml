@@ -15,5 +15,27 @@ services:
       timeout: 5s
       retries: 5
 
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ojas-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    # Reads every other variable (NEXTAUTH_SECRET, payment keys, email, S3…)
+    # from your .env.local; the three below are overridden for the container
+    # network regardless of what .env.local says (env_file values yield to
+    # explicit `environment` entries for the same key).
+    env_file:
+      - .env.local
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/ojas
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NEXTAUTH_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
 volumes:
   mongo-data:

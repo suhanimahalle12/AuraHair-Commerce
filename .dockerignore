@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.mongo-data
+test-results
+playwright-report
+E-commerce Platform UI
+*.log
+.env
+.env.local
+.env.*.local

@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Lean, self-contained server bundle for the production Docker image
+  // (Dockerfile copies .next/standalone instead of node_modules + source).
+  output: "standalone",
   images: {
     formats: ["image/avif", "image/webp"],
     // Product placeholder art is first-party SVG (public/images/products);
