@@ -139,9 +139,27 @@ describe("sitemap builder", () => {
   it("includes live content, excludes drafts and noindexed pages", async () => {
     const models = await import("@/models");
     await models.ProductModel.create(testProduct());
-    await models.ProductModel.create(testProduct({ name: "Draft", slug: "draft-oil", status: "draft" }));
     await models.ProductModel.create(
-      testProduct({ name: "Hidden", slug: "hidden-oil", seo: { noindex: true } }),
+      testProduct({
+        name: "Draft",
+        slug: "draft-oil",
+        status: "draft",
+        variants: [
+          { sku: "OJ-3", label: "100 ml", pricePaise: 245_000, stockOnHand: 5, isDefault: true },
+          { sku: "OJ-4", label: "200 ml", pricePaise: 420_000, stockOnHand: 0 },
+        ],
+      }),
+    );
+    await models.ProductModel.create(
+      testProduct({
+        name: "Hidden",
+        slug: "hidden-oil",
+        seo: { noindex: true },
+        variants: [
+          { sku: "OJ-5", label: "100 ml", pricePaise: 245_000, stockOnHand: 5, isDefault: true },
+          { sku: "OJ-6", label: "200 ml", pricePaise: 420_000, stockOnHand: 0 },
+        ],
+      }),
     );
     await models.BlogPostModel.create({
       title: "Post",

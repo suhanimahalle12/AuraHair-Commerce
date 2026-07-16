@@ -8,6 +8,8 @@ See [`CLAUDE.md`](./CLAUDE.md) for the full product spec and phase-by-phase buil
 
 ## 1. Quick start (local development)
 
+> Need more detail — Windows/PowerShell commands, troubleshooting stale locks or port conflicts, running tests? See [`LOCAL_SETUP.md`](./LOCAL_SETUP.md).
+
 ```bash
 # 1. Install dependencies (Node 22+)
 npm install
