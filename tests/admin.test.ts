@@ -31,7 +31,7 @@ beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
   process.env.MONGODB_URI = mongod.getUri("ojas-admin-test");
   process.env.NEXTAUTH_SECRET = "test-secret-at-least-16-chars";
-  const { connectDb } = await import("@/lib/db");
+  const { connectDb } = await import("@backend/lib/db");
   await connectDb();
 });
 
@@ -42,7 +42,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
   sessionUser.current = null;
-  const models = await import("@/models");
+  const models = await import("@backend/models");
   await Promise.all([
     models.AnnouncementModel.deleteMany({}),
     models.ProductModel.deleteMany({}),
@@ -71,7 +71,7 @@ describe("crypto (payment keys at rest)", () => {
 });
 
 describe("admin API guard", () => {
-  it("rejects anonymous, customer and under-privileged roles", async () => {
+  it("rejects anonymous and client roles, allows admin", async () => {
     const { GET, POST } = await import("@/app/api/admin/resources/[resource]/route");
     const ctx = { params: Promise.resolve({ resource: "announcements" }) };
 
@@ -79,29 +79,24 @@ describe("admin API guard", () => {
     let res = await GET(jsonRequest("http://x/api/admin/resources/announcements", "GET"), ctx);
     expect(res.status).toBe(401);
 
-    // Customer → 403
-    asRole("customer");
+    // Client → 403
+    asRole("client");
     res = await GET(jsonRequest("http://x/api/admin/resources/announcements", "GET"), ctx);
     expect(res.status).toBe(403);
 
-    // Support can read…
-    asRole("support");
+    // Admin can read and write
+    asRole("admin");
     res = await GET(jsonRequest("http://x/api/admin/resources/announcements", "GET"), ctx);
     expect(res.status).toBe(200);
-    // …but not write.
-    res = await POST(jsonRequest("http://x/api/admin/resources/announcements", "POST", { message: "hi there" }), ctx);
-    expect(res.status).toBe(403);
 
-    // Manager can write.
-    asRole("manager");
-    res = await POST(jsonRequest("http://x/api/admin/resources/announcements", "POST", { message: "hi there" }), ctx);
+    res = await POST(jsonRequest("http://x/api/admin/resources/announcements", "POST", { message: "hi there", order: 1, active: true }), ctx);
     expect(res.status).toBe(201);
   });
 });
 
 describe("resource registry CRUD", () => {
   it("creates, updates and deletes an announcement with audit entries", async () => {
-    asRole("manager");
+    asRole("admin");
     const list = await import("@/app/api/admin/resources/[resource]/route");
     const item = await import("@/app/api/admin/resources/[resource]/[id]/route");
     const listCtx = { params: Promise.resolve({ resource: "announcements" }) };
@@ -117,7 +112,7 @@ describe("resource registry CRUD", () => {
     const updated = await item.PATCH(jsonRequest("http://x", "PATCH", { message: "August batch is live" }), itemCtx);
     expect(updated.status).toBe(200);
 
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     const fresh = await models.AnnouncementModel.findById(doc._id).lean();
     expect(fresh?.message).toBe("August batch is live");
 
@@ -134,7 +129,7 @@ describe("resource registry CRUD", () => {
   });
 
   it("validates payloads per resource schema", async () => {
-    asRole("manager");
+    asRole("admin");
     const { POST } = await import("@/app/api/admin/resources/[resource]/route");
     const res = await POST(
       jsonRequest("http://x", "POST", { code: "X", type: "percent" }), // too short + no percent
@@ -146,8 +141,8 @@ describe("resource registry CRUD", () => {
 
 describe("inventory adjustment", () => {
   it("adjusts stock with an audit trail and blocks negative results", async () => {
-    asRole("manager");
-    const models = await import("@/models");
+    asRole("admin");
+    const models = await import("@backend/models");
     const product = await models.ProductModel.create({
       name: "Audit Oil",
       slug: "audit-oil",
@@ -189,8 +184,8 @@ describe("inventory adjustment", () => {
 
 describe("review moderation", () => {
   it("recomputes product rating aggregates on status change", async () => {
-    asRole("support");
-    const models = await import("@/models");
+    asRole("admin");
+    const models = await import("@backend/models");
     const product = await models.ProductModel.create({
       name: "Rated Oil",
       slug: "rated-oil",
@@ -227,7 +222,7 @@ describe("review moderation", () => {
 
 describe("analytics aggregation", () => {
   it("aggregates revenue, AOV and coupon report from real orders", async () => {
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     const base = {
       email: "a@example.com",
       items: [

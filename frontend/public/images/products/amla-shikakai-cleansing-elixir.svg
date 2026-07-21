@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBF8F1" />
+      <stop offset="100%" stop-color="#EDE4D2" />
+    </linearGradient>
+
+    <!-- Glass Gradients -->
+    <linearGradient id="amber-glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4d2f14" />
+      <stop offset="10%" stop-color="#7a4b20" />
+      <stop offset="50%" stop-color="#a86d37" stop-opacity="0.9" />
+      <stop offset="90%" stop-color="#7a4b20" />
+      <stop offset="100%" stop-color="#3d240d" />
+    </linearGradient>
+
+    <linearGradient id="green-glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#142e1d" />
+      <stop offset="10%" stop-color="#214a30" />
+      <stop offset="50%" stop-color="#327049" stop-opacity="0.9" />
+      <stop offset="90%" stop-color="#214a30" />
+      <stop offset="100%" stop-color="#0f2115" />
+    </linearGradient>
+
+    <linearGradient id="clear-glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cfc7b8" />
+      <stop offset="10%" stop-color="#e8e2d5" />
+      <stop offset="50%" stop-color="#fdfcf7" stop-opacity="0.75" />
+      <stop offset="90%" stop-color="#e8e2d5" />
+      <stop offset="100%" stop-color="#bdae99" />
+    </linearGradient>
+
+    <linearGradient id="dark-glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#121a15" />
+      <stop offset="10%" stop-color="#1b2920" />
+      <stop offset="50%" stop-color="#273d30" stop-opacity="0.95" />
+      <stop offset="90%" stop-color="#1b2920" />
+      <stop offset="100%" stop-color="#0b120e" />
+    </linearGradient>
+
+    <!-- Highlight Reflection -->
+    <linearGradient id="highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#16281F" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="500" fill="url(#bg-grad)" />
+
+  <!-- Bottle Illustration Group -->
+  <g filter="url(#shadow)" transform="translate(200, 240)">
+    <!-- Soft Base Shadow -->
+    <ellipse cx="0" cy="180" rx="60" ry="10" fill="#16281F" opacity="0.1" />
+
+    <!-- Cap -->
+    <rect x="-24" y="-170" width="48" height="40" rx="3" fill="#5C6E5A" />
+    <line x1="-24" y1="-150" x2="24" y2="-150" stroke="#000" stroke-opacity="0.15" stroke-width="2" />
+    
+    <!-- Neck -->
+    <rect x="-14" y="-130" width="28" height="24" fill="#a89d87" opacity="0.4" />
+    
+    <!-- Bottle Shoulder/Body -->
+    <path d="M -16 -106 L 16 -106 Q 60 -106 64 -60 L 64 140 Q 64 170 34 170 L -34 170 Q -64 170 -64 140 L -64 -60 Q -60 -106 -16 -106 Z" fill="url(#green-glass)" />
+    
+    <!-- Highlights on Glass Body -->
+    <path d="M -54 -50 L -54 130" stroke="url(#highlight)" stroke-width="6" stroke-linecap="round" opacity="0.3" />
+    
+    <!-- Label -->
+    <rect x="-44" y="-40" width="88" height="120" rx="2" fill="#F6F1E7" stroke="#EDE4D2" stroke-width="1" />
+    <!-- Label Accent Stripe -->
+    <rect x="-32" y="-30" width="64" height="2" fill="#5C6E5A" />
+    
+    <!-- Label Text -->
+    <!-- Brand Wordmark -->
+    <text x="0" y="-12" font-family="'Manrope', sans-serif" font-size="7" font-weight="700" letter-spacing="3" fill="#1F3B2E" text-anchor="middle">OJAS</text>
+    
+    <!-- Product Name -->
+    <text x="0" y="20" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="12" font-weight="600" fill="#1F3B2E" text-anchor="middle">Amla & Shikakai</text>
+    
+    <!-- Product Format -->
+    <text x="0" y="45" font-family="'Manrope', sans-serif" font-size="5" font-weight="600" letter-spacing="1.5" fill="#8a887e" text-anchor="middle">CLEANSING ELIXIR</text>
+    
+    <!-- Gold Leaf Ornament Icon -->
+    <path d="M 0 54 Q -4 58 0 64 Q 4 58 0 54 Z" fill="#B0894F" />
+    <path d="M -5 59 Q 0 58 5 59" stroke="#B0894F" stroke-width="0.5" fill="none" />
+    
+    <!-- Quantity/Size -->
+    <text x="0" y="72" font-family="'Manrope', sans-serif" font-size="5" fill="#8a887e" text-anchor="middle">100 ml e 3.4 fl. oz.</text>
+  </g>
+</svg>

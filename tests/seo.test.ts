@@ -9,7 +9,7 @@ beforeAll(async () => {
   process.env.MONGODB_URI = mongod.getUri("ojas-seo-test");
   process.env.NEXTAUTH_SECRET = "test-secret-at-least-16-chars";
   process.env.NEXT_PUBLIC_SITE_URL = "http://localhost:3000";
-  const { connectDb } = await import("@/lib/db");
+  const { connectDb } = await import("@backend/lib/db");
   await connectDb();
 });
 
@@ -19,7 +19,7 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
-  const models = await import("@/models");
+  const models = await import("@backend/models");
   await Promise.all([
     models.ProductModel.deleteMany({}),
     models.BlogPostModel.deleteMany({}),
@@ -137,7 +137,7 @@ describe("robots.txt builder", () => {
 
 describe("sitemap builder", () => {
   it("includes live content, excludes drafts and noindexed pages", async () => {
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     await models.ProductModel.create(testProduct());
     await models.ProductModel.create(
       testProduct({
@@ -186,7 +186,7 @@ describe("sitemap builder", () => {
 
 describe("redirect resolution", () => {
   it("normalizes paths and resolves only active redirects", async () => {
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     await models.RedirectModel.create({ fromPath: "/old-oil", toPath: "/products/ritual-oil", statusCode: 301 });
     await models.RedirectModel.create({ fromPath: "/dead", toPath: "/", statusCode: 302, active: false });
 
@@ -227,7 +227,7 @@ describe("SEO Center", () => {
   });
 
   it("saves SEO onto a product and blocks publish without a fact-check date", async () => {
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     const product = await models.ProductModel.create(testProduct({ status: "draft" }));
     const { saveSeoPage, PublishGateError } = await import("@/lib/admin/seoCenter");
     const actorId = new Types.ObjectId().toString();
@@ -282,7 +282,7 @@ describe("SEO Center", () => {
       seo: { quickAnswer: "OJAS is a premium Ayurvedic haircare atelier." },
       actorId,
     });
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     const doc = await models.SystemPageSeoModel.findOne({ pageKey: "home" }).lean();
     expect(doc?.seo.quickAnswer).toContain("Ayurvedic haircare atelier");
   });

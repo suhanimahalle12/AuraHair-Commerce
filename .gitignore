@@ -1,9 +1,15 @@
 # dependencies
 node_modules/
 
-# next.js
+# next.js — build output (monolith + split frontend/backend apps)
 .next/
+.next-backend/
+.next-frontend/
+frontend/.next/
+backend/.next/
 out/
+.turbo/
+.vercel/
 
 # production
 build/

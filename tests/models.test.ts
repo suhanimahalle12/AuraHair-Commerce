@@ -8,7 +8,7 @@ import {
   SettingsModel,
   SystemPageSeoModel,
   UserModel,
-} from "@/models";
+} from "@backend/models";
 
 let mongod: MongoMemoryServer;
 
@@ -24,7 +24,7 @@ afterAll(async () => {
 
 describe("slug generation (regression: admin creates omit slugs)", () => {
   it("auto-generates a slug from the name when absent", async () => {
-    const { ProductModel } = await import("@/models/Product");
+    const { ProductModel } = await import("@backend/models/Product");
     const product = await ProductModel.create({
       name: "E2E Test Elixir & Co.",
       status: "active",

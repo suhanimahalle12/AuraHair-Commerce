@@ -8,7 +8,7 @@ beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
   process.env.MONGODB_URI = mongod.getUri("ojas-cart-test");
   process.env.NEXTAUTH_SECRET = "test-secret-at-least-16-chars";
-  const { connectDb } = await import("@/lib/db");
+  const { connectDb } = await import("@backend/lib/db");
   await connectDb();
 });
 
@@ -18,7 +18,7 @@ afterAll(async () => {
 });
 
 async function seedProduct(overrides: Record<string, unknown> = {}) {
-  const { ProductModel } = await import("@/models/Product");
+  const { ProductModel } = await import("@backend/models/Product");
   return ProductModel.create({
     name: "Test Ritual Oil",
     slug: "test-ritual-oil",
@@ -33,9 +33,9 @@ async function seedProduct(overrides: Record<string, unknown> = {}) {
 }
 
 beforeEach(async () => {
-  const { ProductModel } = await import("@/models/Product");
-  const { CartModel } = await import("@/models/Cart");
-  const { SettingsModel } = await import("@/models/Settings");
+  const { ProductModel } = await import("@backend/models/Product");
+  const { CartModel } = await import("@backend/models/Cart");
+  const { SettingsModel } = await import("@backend/models/Settings");
   await Promise.all([
     ProductModel.deleteMany({}),
     CartModel.deleteMany({}),
@@ -107,7 +107,7 @@ describe("cart service", () => {
   it("merges a guest cart into the user cart on login", async () => {
     await seedProduct();
     const { addToCart, getCartView, mergeGuestCartIntoUser } = await import("@/lib/cartService");
-    const { CartModel } = await import("@/models/Cart");
+    const { CartModel } = await import("@backend/models/Cart");
 
     const userId = new Types.ObjectId().toString();
     await addToCart({ userId }, "test-ritual-oil", "OJ-T-100", 1);
@@ -123,8 +123,8 @@ describe("cart service", () => {
   it("drops archived products from the view and persists the cleanup", async () => {
     const product = await seedProduct();
     const { addToCart, getCartView } = await import("@/lib/cartService");
-    const { ProductModel } = await import("@/models/Product");
-    const { CartModel } = await import("@/models/Cart");
+    const { ProductModel } = await import("@backend/models/Product");
+    const { CartModel } = await import("@backend/models/Cart");
 
     await addToCart(guest, "test-ritual-oil", "OJ-T-100", 1);
     await ProductModel.updateOne({ _id: product._id }, { $set: { status: "archived" } });
@@ -139,7 +139,7 @@ describe("cart service", () => {
   it("refreshes stale prices from the live product", async () => {
     const product = await seedProduct();
     const { addToCart, getCartView } = await import("@/lib/cartService");
-    const { ProductModel } = await import("@/models/Product");
+    const { ProductModel } = await import("@backend/models/Product");
 
     await addToCart(guest, "test-ritual-oil", "OJ-T-100", 1);
     await ProductModel.updateOne(

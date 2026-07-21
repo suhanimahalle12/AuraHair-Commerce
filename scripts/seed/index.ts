@@ -12,6 +12,7 @@
  * SEO/AEO/GEO Control Center is never empty on first run.
  */
 import { existsSync } from "node:fs";
+import { setServers } from "node:dns";
 import path from "node:path";
 import mongoose, { type Model } from "mongoose";
 import { hashPassword } from "@/lib/auth/passwords";
@@ -34,7 +35,7 @@ import {
   TaxRuleModel,
   UserModel,
   type HomepageSectionType,
-} from "@/models";
+} from "@backend/models";
 import { ingredients } from "./data/ingredients";
 import { concerns } from "./data/concerns";
 import { products } from "./data/products";
@@ -58,6 +59,9 @@ async function upsert<T>(model: Model<T>, filter: Record<string, unknown>, data:
 }
 
 async function main() {
+  try {
+    setServers(["8.8.8.8", "8.8.4.4"]);
+  } catch {}
   loadEnv();
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI is not set — see .env.example");
@@ -84,7 +88,7 @@ async function main() {
     { email: "admin@ojas.in" },
     {
       name: "Meera Iyer",
-      role: "owner",
+      role: "admin",
       passwordHash: await hashPassword(adminPassword),
       emailVerifiedAt: new Date(),
     },
@@ -94,7 +98,7 @@ async function main() {
     { email: "customer@ojas.in" },
     {
       name: "Asha Rao",
-      role: "customer",
+      role: "client",
       passwordHash: await hashPassword(customerPassword),
       emailVerifiedAt: new Date(),
       marketingOptIn: true,
@@ -107,7 +111,7 @@ async function main() {
       { upsert: true },
     );
   }
-  console.log("[seed] users: owner admin@ojas.in, customer customer@ojas.in");
+  console.log("[seed] users: admin admin@ojas.in, client customer@ojas.in");
 
   // --- Ingredients ----------------------------------------------------------
   const ingredientIds = new Map<string, mongoose.Types.ObjectId>();

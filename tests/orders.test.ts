@@ -9,7 +9,7 @@ beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
   process.env.MONGODB_URI = mongod.getUri("ojas-orders-test");
   process.env.NEXTAUTH_SECRET = "test-secret-at-least-16-chars";
-  const { connectDb } = await import("@/lib/db");
+  const { connectDb } = await import("@backend/lib/db");
   await connectDb();
 });
 
@@ -19,7 +19,7 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
-  const models = await import("@/models");
+  const models = await import("@backend/models");
   await Promise.all([
     models.ProductModel.deleteMany({}),
     models.CartModel.deleteMany({}),
@@ -38,7 +38,7 @@ beforeEach(async () => {
 });
 
 async function seedCheckoutWorld() {
-  const models = await import("@/models");
+  const models = await import("@backend/models");
   await models.SettingsModel.create({
     codEnabled: true,
     freeShippingThresholdPaise: 300_000,
@@ -157,7 +157,7 @@ describe("inventory reservation", () => {
   it("reserves all-or-nothing and prevents overselling", async () => {
     const { product } = await seedCheckoutWorld();
     const { reserveInventory, InventoryError } = await import("@/lib/checkout/inventory");
-    const { ProductModel } = await import("@/models");
+    const { ProductModel } = await import("@backend/models");
 
     await reserveInventory([{ product: product._id, variantSku: "OJ-X-100", quantity: 8 }]);
     let fresh = await ProductModel.findById(product._id).lean();
@@ -176,7 +176,7 @@ describe("inventory reservation", () => {
     const { commitInventory, releaseInventory, reserveInventory } = await import(
       "@/lib/checkout/inventory"
     );
-    const { ProductModel } = await import("@/models");
+    const { ProductModel } = await import("@backend/models");
     const line = { product: product._id, variantSku: "OJ-X-100", quantity: 2 };
 
     await reserveInventory([line]);
@@ -197,7 +197,7 @@ describe("inventory reservation", () => {
 describe("order creation + COD flow (end to end)", () => {
   it("creates the order, clears the cart, confirms COD, commits stock, earns loyalty, redeems coupon", async () => {
     const { method, product } = await seedCheckoutWorld();
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     await models.CouponModel.create({
       code: "FIRSTRITUAL",
       type: "percent",
@@ -264,7 +264,7 @@ describe("order creation + COD flow (end to end)", () => {
 
   it("rememberAddress copies fields from a hydrated order subdocument (regression)", async () => {
     const { method } = await seedCheckoutWorld();
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     const user = await models.UserModel.create({ name: "Asha", email: "asha2@example.com" });
 
     const { addToCart } = await import("@/lib/cartService");
@@ -292,7 +292,7 @@ describe("order creation + COD flow (end to end)", () => {
 
   it("rejects checkout beyond available stock", async () => {
     const { method } = await seedCheckoutWorld();
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     // Someone else holds 9 of 10 units.
     await models.ProductModel.updateOne(
       { slug: "test-oil" },
@@ -341,7 +341,7 @@ describe("online payment lifecycle", () => {
 
   it("markOrderPaid is idempotent across webhook replays and race with client confirm", async () => {
     const order = await makePendingOnlineOrder();
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     const { markOrderPaid } = await import("@/lib/orders/orderService");
 
     const first = await markOrderPaid({
@@ -373,7 +373,7 @@ describe("online payment lifecycle", () => {
 
   it("payment failure releases the reservation", async () => {
     const order = await makePendingOnlineOrder();
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     const { markOrderPaymentFailed } = await import("@/lib/orders/orderService");
 
     await markOrderPaymentFailed({ orderNumber: order.orderNumber, reason: "card declined" });
@@ -387,7 +387,7 @@ describe("online payment lifecycle", () => {
 
   it("sweeps expired pending orders and releases their stock", async () => {
     const order = await makePendingOnlineOrder();
-    const models = await import("@/models");
+    const models = await import("@backend/models");
 
     // Backdate past the payment window (native update bypasses immutable createdAt).
     await models.OrderModel.collection.updateOne(

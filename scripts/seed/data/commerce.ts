@@ -1,5 +1,5 @@
 import { FACT_CHECKED } from "../types";
-import type { SystemPageKey } from "@/models/SystemPageSeo";
+import type { SystemPageKey } from "@backend/models/SystemPageSeo";
 
 export const shippingMethods = [
   {

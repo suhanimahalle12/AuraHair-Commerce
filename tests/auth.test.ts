@@ -10,7 +10,7 @@ beforeAll(async () => {
   process.env.MONGODB_URI = mongod.getUri("ojas-auth-test");
   process.env.NEXTAUTH_SECRET = "test-secret-at-least-16-chars";
   process.env.NEXT_PUBLIC_SITE_URL = "http://localhost:3000";
-  const { connectDb } = await import("@/lib/db");
+  const { connectDb } = await import("@backend/lib/db");
   await connectDb();
 });
 
@@ -20,10 +20,10 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
-  const { resetRateLimits } = await import("@/lib/rateLimit");
+  const { resetRateLimits } = await import("@backend/lib/rateLimit");
   resetRateLimits();
-  const { UserModel } = await import("@/models/User");
-  const { LoyaltyAccountModel } = await import("@/models/LoyaltyAccount");
+  const { UserModel } = await import("@backend/models/User");
+  const { LoyaltyAccountModel } = await import("@backend/models/LoyaltyAccount");
   await UserModel.deleteMany({});
   await LoyaltyAccountModel.deleteMany({});
 });
@@ -48,7 +48,7 @@ describe("password hashing", () => {
 
 describe("rate limiter", () => {
   it("allows within the window and blocks beyond it", async () => {
-    const { rateLimit } = await import("@/lib/rateLimit");
+    const { rateLimit } = await import("@backend/lib/rateLimit");
     for (let i = 0; i < 3; i++) expect(rateLimit("k", 3, 60_000).ok).toBe(true);
     const blocked = rateLimit("k", 3, 60_000);
     expect(blocked.ok).toBe(false);
@@ -60,8 +60,8 @@ describe("rate limiter", () => {
 describe("POST /api/auth/register", () => {
   it("creates a customer with a loyalty account", async () => {
     const { POST } = await import("@/app/api/auth/register/route");
-    const { UserModel } = await import("@/models/User");
-    const { LoyaltyAccountModel } = await import("@/models/LoyaltyAccount");
+    const { UserModel } = await import("@backend/models/User");
+    const { LoyaltyAccountModel } = await import("@backend/models/LoyaltyAccount");
 
     const res = await POST(
       jsonRequest("http://localhost/api/auth/register", {
@@ -74,7 +74,7 @@ describe("POST /api/auth/register", () => {
 
     const user = await UserModel.findOne({ email: "asha@example.com" }).select("+passwordHash");
     expect(user).not.toBeNull();
-    expect(user?.role).toBe("customer");
+    expect(user?.role).toBe("client");
     expect(user?.passwordHash).toBeTruthy();
     expect(await LoyaltyAccountModel.findOne({ user: user?._id })).not.toBeNull();
   });
@@ -119,7 +119,7 @@ describe("credentials verification", () => {
 
     const ok = await verifyCredentials("ASHA@example.com", "Ritual2026x");
     expect(ok?.email).toBe("asha@example.com");
-    expect(ok?.role).toBe("customer");
+    expect(ok?.role).toBe("client");
 
     expect(await verifyCredentials("asha@example.com", "wrong-pass1")).toBeNull();
     expect(await verifyCredentials("ghost@example.com", "Ritual2026x")).toBeNull();
@@ -142,7 +142,7 @@ describe("password reset flow", () => {
     const { POST: forgot } = await import("@/app/api/auth/forgot-password/route");
     expect((await forgot(jsonRequest("http://localhost/x", { email: "asha@example.com" }))).status).toBe(200);
 
-    const { UserModel } = await import("@/models/User");
+    const { UserModel } = await import("@backend/models/User");
     const withToken = await UserModel.findOne({ email: "asha@example.com" }).select(
       "+passwordResetTokenHash +passwordResetExpiresAt",
     );

@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased}
+  body{font-family:'Manrope',sans-serif}
+  ::selection{background:#C6A667;color:#16281F}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#b7ac93;border-radius:8px}
+  @keyframes aFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .aFade{animation:aFade .5s cubic-bezier(.16,.84,.44,1) both}
+  input,select,textarea{font-family:'Manrope',sans-serif}
+</style>
+</helmet>
+
+<div style="display:flex;min-height:100vh;background:{{ t.bg }};color:{{ t.text }};transition:background .4s,color .4s">
+
+  <!-- SIDEBAR -->
+  <aside style="--aoff:{{ sidebarLeft }};width:248px;flex:0 0 auto;background:{{ t.side }};border-right:1px solid {{ t.line }};display:flex;flex-direction:column;position:sticky;top:0;height:100vh;transition:.4s" class="aSidebar">
+    <div style="padding:24px 24px 20px;border-bottom:1px solid {{ t.line }}">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;letter-spacing:.28em;color:{{ t.gold }};padding-left:.28em">OJAS</div>
+      <div style="font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:{{ t.dim }};margin-top:3px;padding-left:.32em">Atelier · Admin</div>
+    </div>
+    <nav style="flex:1;padding:16px 12px;overflow-y:auto">
+      <sc-for list="{{ navGroups }}" as="grp" hint-placeholder-count="3">
+        <div style="margin-bottom:18px">
+          <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:{{ t.dim }};padding:0 12px 8px;font-weight:600">{{ grp.label }}</div>
+          <sc-for list="{{ grp.items }}" as="it" hint-placeholder-count="4">
+            <div onClick="{{ it.go }}" style="cursor:pointer;display:flex;align-items:center;gap:12px;padding:{{ it.pad }};border-radius:8px;font-size:{{ it.fontSize }};font-weight:500;margin-bottom:2px;margin-left:{{ it.indent }};background:{{ it.bg }};color:{{ it.fg }};transition:.2s" style-hover="background:{{ it.hover }}">
+              <span style="width:18px;text-align:center;font-size:14px">{{ it.icon }}</span>
+              <span style="flex:1">{{ it.label }}</span>
+              <sc-if value="{{ it.badgeShow }}" hint-placeholder-val="{{ false }}"><span style="background:{{ t.gold }};color:#16281F;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px">{{ it.badge }}</span></sc-if>
+              <sc-if value="{{ it.hasKids }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;color:{{ t.dim }}">{{ it.caret }}</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="padding:14px;border-top:1px solid {{ t.line }};display:flex;align-items:center;gap:12px">
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(150deg,#2E4034,#C6A667);flex:0 0 auto"></div>
+      <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dr. Meera Nair</div><div style="font-size:11px;color:{{ t.dim }}">Super Admin</div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <!-- TOPBAR -->
+    <header style="height:64px;flex:0 0 auto;background:{{ t.card }};border-bottom:1px solid {{ t.line }};display:flex;align-items:center;gap:18px;padding:0 clamp(16px,3vw,32px);position:sticky;top:0;z-index:20;transition:.4s">
+      <span onClick="{{ toggleSidebar }}" style="cursor:pointer;display:none;font-size:20px;color:{{ t.text }}" class="aBurger">☰</span>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;color:{{ t.text }}">{{ pageTitle }}</div>
+      <div style="flex:1;max-width:380px;margin-left:auto;display:flex;align-items:center;gap:10px;background:{{ t.bg }};border:1px solid {{ t.line }};border-radius:8px;padding:9px 14px" class="aSearch">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ t.dim }}" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input placeholder="Search products, orders, customers…" style="flex:1;border:none;background:none;outline:none;font-size:13px;color:{{ t.text }}"/>
+      </div>
+      <span onClick="{{ toggleTheme }}" title="Toggle theme" style="cursor:pointer;width:38px;height:38px;border-radius:8px;border:1px solid {{ t.line }};display:flex;align-items:center;justify-content:center;font-size:15px;color:{{ t.text }}">{{ t.themeIcon }}</span>
+      <span style="cursor:pointer;width:38px;height:38px;border-radius:8px;border:1px solid {{ t.line }};display:flex;align-items:center;justify-content:center;position:relative;color:{{ t.text }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span style="position:absolute;top:6px;right:7px;width:7px;height:7px;background:#C6A667;border-radius:50%"></span></span>
+    </header>
+
+    <main style="flex:1;padding:clamp(16px,3vw,32px);overflow-x:hidden">
+
+    <!-- ===== OVERVIEW ===== -->
+    <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+        <div><div style="font-size:14px;color:{{ t.dim }}">Good morning, Meera. Here is today's atelier.</div></div>
+        <div style="display:flex;gap:8px">
+          <button style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Last 30 days ▾</button>
+          <button style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700">Export report</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px" class="aKpi">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:{{ t.dim }};letter-spacing:.02em">{{ k.label }}</span><span style="font-size:11px;font-weight:700;color:{{ k.trendColor }};background:{{ k.trendBg }};padding:3px 8px;border-radius:20px">{{ k.trend }}</span></div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:38px;color:{{ t.text }};margin-top:12px;line-height:1">{{ k.value }}</div>
+            <div style="font-size:11px;color:{{ t.dim }};margin-top:4px">{{ k.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px" class="aCols">
+        <!-- Sales chart -->
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+            <div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }}">Revenue</div><div style="font-size:12px;color:{{ t.dim }}">Gross · last 12 weeks</div></div>
+            <div style="text-align:right"><div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:{{ t.text }}">₹1.84 Cr</div><div style="font-size:11px;color:#6E7B3D;font-weight:600">▲ 18.4% vs prior</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:clamp(4px,1vw,12px);height:200px;margin-top:20px;padding-top:10px">
+            <sc-for list="{{ chartBars }}" as="b" hint-placeholder-count="12">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">
+                <div style="width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:{{ b.color }};height:{{ b.h }};transition:height .6s cubic-bezier(.16,.84,.44,1)"></div>
+                <span style="font-size:9px;color:{{ t.dim }}">{{ b.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <!-- Traffic sources -->
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }};margin-bottom:18px">Traffic sources</div>
+          <sc-for list="{{ traffic }}" as="tr" hint-placeholder-count="4">
+            <div style="margin-bottom:16px">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span style="color:{{ t.text }};font-weight:500">{{ tr.name }}</span><span style="color:{{ t.dim }}">{{ tr.pct }}</span></div>
+              <div style="height:7px;border-radius:6px;background:{{ t.track }};overflow:hidden"><div style="height:100%;border-radius:6px;width:{{ tr.pct }};background:{{ tr.color }}"></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px" class="aCols">
+        <!-- recent orders -->
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }}">Recent orders</div><a onClick="{{ goOrders }}" style="cursor:pointer;font-size:12px;color:{{ t.gold }};font-weight:600">View all →</a></div>
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:440px">
+              <thead><tr style="text-align:left;color:{{ t.dim }};font-size:11px;letter-spacing:.06em;text-transform:uppercase"><th style="padding:8px 8px 12px 0;font-weight:600">Order</th><th style="padding:8px;font-weight:600">Customer</th><th style="padding:8px;font-weight:600">Total</th><th style="padding:8px;font-weight:600">Status</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ orders }}" as="o" hint-placeholder-count="5">
+                  <tr style="border-top:1px solid {{ t.line }}"><td style="padding:12px 8px 12px 0;font-weight:600;color:{{ t.text }}">{{ o.id }}</td><td style="padding:12px 8px;color:{{ t.dim }}">{{ o.customer }}</td><td style="padding:12px 8px;color:{{ t.text }}">{{ o.total }}</td><td style="padding:12px 8px"><span style="font-size:11px;font-weight:600;color:{{ o.color }};background:{{ o.bg }};padding:4px 10px;border-radius:20px">{{ o.status }}</span></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- side widgets -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:14px">Low stock alerts</div>
+            <sc-for list="{{ lowStock }}" as="l" hint-placeholder-count="3">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid {{ t.line }}"><span style="font-size:13px;color:{{ t.text }}">{{ l.name }}</span><span style="font-size:12px;font-weight:700;color:{{ l.color }}">{{ l.qty }} left</span></div>
+            </sc-for>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:14px">Quick actions</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <button onClick="{{ goProducts }}" style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px;border-radius:8px;font-size:12px;font-weight:600">+ New product</button>
+              <button onClick="{{ goOrders }}" style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px;border-radius:8px;font-size:12px;font-weight:600">Fulfil orders</button>
+              <button onClick="{{ goMarketing }}" style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px;border-radius:8px;font-size:12px;font-weight:600">New discount</button>
+              <button onClick="{{ goContent }}" style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px;border-radius:8px;font-size:12px;font-weight:600">Edit homepage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== PRODUCTS ===== -->
+    <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+        <div style="display:flex;gap:8px">
+          <button style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">All · 8</button>
+          <button style="cursor:pointer;background:transparent;border:1px solid {{ t.line }};color:{{ t.dim }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Active</button>
+          <button style="cursor:pointer;background:transparent;border:1px solid {{ t.line }};color:{{ t.dim }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Draft</button>
+        </div>
+        <div style="display:flex;gap:8px"><button style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Bulk edit</button><button style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">+ Add product</button></div>
+      </div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:720px">
+          <thead><tr style="text-align:left;color:{{ t.dim }};font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:{{ t.bg }}"><th style="padding:14px 16px;font-weight:600">Product</th><th style="padding:14px;font-weight:600">Status</th><th style="padding:14px;font-weight:600">Inventory</th><th style="padding:14px;font-weight:600">Price</th><th style="padding:14px;font-weight:600">Sales</th><th style="padding:14px;font-weight:600"></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ adminProducts }}" as="p" hint-placeholder-count="8">
+              <tr style="border-top:1px solid {{ t.line }}" style-hover="background:{{ t.bg }}">
+                <td style="padding:12px 16px"><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:48px;border-radius:6px;background:linear-gradient(150deg,#FBF8F1,#EDE4D2);flex:0 0 auto;position:relative;overflow:hidden"><div style="position:absolute;top:6px;left:50%;transform:translateX(-50%);width:12px;height:6px;border-radius:2px;background:{{ p.accent }}"></div></div><div><div style="font-weight:600;color:{{ t.text }}">{{ p.name }}</div><div style="font-size:11px;color:{{ t.dim }}">{{ p.sku }}</div></div></div></td>
+                <td style="padding:12px 14px"><span style="font-size:11px;font-weight:600;color:{{ p.statusColor }};background:{{ p.statusBg }};padding:4px 10px;border-radius:20px">{{ p.status }}</span></td>
+                <td style="padding:12px 14px;color:{{ p.stockColor }}">{{ p.stock }} in stock</td>
+                <td style="padding:12px 14px;color:{{ t.text }};font-weight:600">{{ p.price }}</td>
+                <td style="padding:12px 14px;color:{{ t.dim }}">{{ p.sales }}</td>
+                <td style="padding:12px 14px;text-align:right;color:{{ t.dim }}">···</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== ORDERS ===== -->
+    <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px" class="aKpi">
+        <sc-for list="{{ orderStats }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:18px"><div style="font-size:12px;color:{{ t.dim }}">{{ k.label }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:{{ t.text }};margin-top:6px">{{ k.value }}</div></div>
+        </sc-for>
+      </div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:680px">
+          <thead><tr style="text-align:left;color:{{ t.dim }};font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:{{ t.bg }}"><th style="padding:14px 16px;font-weight:600">Order</th><th style="padding:14px;font-weight:600">Customer</th><th style="padding:14px;font-weight:600">Date</th><th style="padding:14px;font-weight:600">Total</th><th style="padding:14px;font-weight:600">Payment</th><th style="padding:14px;font-weight:600">Status</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ ordersFull }}" as="o" hint-placeholder-count="8">
+              <tr style="border-top:1px solid {{ t.line }}" style-hover="background:{{ t.bg }}"><td style="padding:13px 16px;font-weight:600;color:{{ t.text }}">{{ o.id }}</td><td style="padding:13px 14px;color:{{ t.text }}">{{ o.customer }}</td><td style="padding:13px 14px;color:{{ t.dim }}">{{ o.date }}</td><td style="padding:13px 14px;color:{{ t.text }};font-weight:600">{{ o.total }}</td><td style="padding:13px 14px"><span style="font-size:11px;font-weight:600;color:{{ o.payColor }}">{{ o.pay }}</span></td><td style="padding:13px 14px"><span style="font-size:11px;font-weight:600;color:{{ o.color }};background:{{ o.bg }};padding:4px 10px;border-radius:20px">{{ o.status }}</span></td></tr>
+            </sc-for>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== CUSTOMERS ===== -->
+    <sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px" class="aKpi">
+        <sc-for list="{{ custStats }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:18px"><div style="font-size:12px;color:{{ t.dim }}">{{ k.label }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:{{ t.text }};margin-top:6px">{{ k.value }}</div></div>
+        </sc-for>
+      </div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+          <thead><tr style="text-align:left;color:{{ t.dim }};font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:{{ t.bg }}"><th style="padding:14px 16px;font-weight:600">Customer</th><th style="padding:14px;font-weight:600">Orders</th><th style="padding:14px;font-weight:600">Lifetime value</th><th style="padding:14px;font-weight:600">Segment</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ customers }}" as="c" hint-placeholder-count="6">
+              <tr style="border-top:1px solid {{ t.line }}" style-hover="background:{{ t.bg }}"><td style="padding:13px 16px"><div style="display:flex;align-items:center;gap:12px"><div style="width:34px;height:34px;border-radius:50%;background:{{ c.avatar }};flex:0 0 auto"></div><div><div style="font-weight:600;color:{{ t.text }}">{{ c.name }}</div><div style="font-size:11px;color:{{ t.dim }}">{{ c.email }}</div></div></div></td><td style="padding:13px 14px;color:{{ t.dim }}">{{ c.orders }}</td><td style="padding:13px 14px;color:{{ t.text }};font-weight:600">{{ c.ltv }}</td><td style="padding:13px 14px"><span style="font-size:11px;font-weight:600;color:{{ c.segColor }};background:{{ c.segBg }};padding:4px 10px;border-radius:20px">{{ c.segment }}</span></td></tr>
+            </sc-for>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== ANALYTICS ===== -->
+    <sc-if value="{{ isAnalytics }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px" class="aKpi">
+        <sc-for list="{{ anStats }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:20px"><div style="font-size:12px;color:{{ t.dim }}">{{ k.label }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:{{ t.text }};margin-top:6px">{{ k.value }}</div><div style="font-size:11px;color:{{ k.c }};margin-top:2px;font-weight:600">{{ k.d }}</div></div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }};margin-bottom:20px">Conversion funnel</div>
+          <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="4">
+            <div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:{{ t.text }};font-weight:500">{{ f.label }}</span><span style="color:{{ t.dim }}">{{ f.value }}</span></div><div style="height:26px;border-radius:6px;background:{{ t.track }};overflow:hidden"><div style="height:100%;width:{{ f.w }};background:linear-gradient(90deg,#2E4034,#C6A667);border-radius:6px"></div></div></div>
+          </sc-for>
+        </div>
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }};margin-bottom:20px">Revenue by category</div>
+          <div style="display:flex;align-items:flex-end;gap:14px;height:200px">
+            <sc-for list="{{ catBars }}" as="b" hint-placeholder-count="5">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end"><span style="font-size:11px;color:{{ t.text }};font-weight:600">{{ b.val }}</span><div style="width:100%;max-width:40px;border-radius:6px 6px 3px 3px;background:{{ b.color }};height:{{ b.h }}"></div><span style="font-size:9px;color:{{ t.dim }};text-align:center">{{ b.label }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px;margin-top:16px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }};margin-bottom:6px">Behaviour heatmap</div>
+        <div style="font-size:12px;color:{{ t.dim }};margin-bottom:18px">Add-to-cart density · homepage</div>
+        <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:5px">
+          <sc-for list="{{ heat }}" as="h" hint-placeholder-count="48">
+            <div style="aspect-ratio:1;border-radius:3px;background:{{ h.color }}"></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== MARKETING ===== -->
+    <sc-if value="{{ isMarketing }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px" class="aKpi">
+        <sc-for list="{{ mktStats }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:18px"><div style="font-size:12px;color:{{ t.dim }}">{{ k.label }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:{{ t.text }};margin-top:6px">{{ k.value }}</div></div>
+        </sc-for>
+      </div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid {{ t.line }}"><div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }}">Discounts & coupons</div><button style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">+ Create discount</button></div>
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+          <thead><tr style="text-align:left;color:{{ t.dim }};font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:{{ t.bg }}"><th style="padding:12px 20px;font-weight:600">Code</th><th style="padding:12px;font-weight:600">Type</th><th style="padding:12px;font-weight:600">Value</th><th style="padding:12px;font-weight:600">Used</th><th style="padding:12px;font-weight:600">Revenue</th><th style="padding:12px;font-weight:600">Status</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ discounts }}" as="d" hint-placeholder-count="5">
+              <tr style="border-top:1px solid {{ t.line }}" style-hover="background:{{ t.bg }}"><td style="padding:13px 20px;font-weight:700;color:{{ t.gold }};letter-spacing:.04em">{{ d.code }}</td><td style="padding:13px;color:{{ t.dim }}">{{ d.type }}</td><td style="padding:13px;color:{{ t.text }};font-weight:600">{{ d.value }}</td><td style="padding:13px;color:{{ t.dim }}">{{ d.used }}</td><td style="padding:13px;color:{{ t.text }}">{{ d.revenue }}</td><td style="padding:13px"><span style="font-size:11px;font-weight:600;color:{{ d.color }};background:{{ d.bg }};padding:4px 10px;border-radius:20px">{{ d.status }}</span></td></tr>
+            </sc-for>
+          </tbody>
+        </table></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px" class="aGen">
+        <sc-for list="{{ mktCards }}" as="g" hint-placeholder-count="3">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px"><div style="width:40px;height:40px;border-radius:10px;background:{{ t.bg }};border:1px solid {{ t.line }};display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:14px">{{ g.icon }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }}">{{ g.title }}</div><p style="font-size:13px;color:{{ t.dim }};margin-top:6px;line-height:1.6">{{ g.desc }}</p><div style="font-size:12px;color:{{ t.gold }};font-weight:600;margin-top:14px">{{ g.meta }}</div></div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== REVIEWS ===== -->
+    <sc-if value="{{ isReviews }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px" class="aKpi">
+        <sc-for list="{{ revStats }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:18px"><div style="font-size:12px;color:{{ t.dim }}">{{ k.label }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:{{ t.text }};margin-top:6px">{{ k.value }}</div></div>
+        </sc-for>
+      </div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+        <div style="padding:18px 20px;border-bottom:1px solid {{ t.line }};font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }}">Moderation queue</div>
+        <sc-for list="{{ modReviews }}" as="r" hint-placeholder-count="4">
+          <div style="padding:18px 20px;border-top:1px solid {{ t.line }};display:flex;gap:16px;align-items:flex-start" class="aRev">
+            <div style="width:40px;height:40px;border-radius:50%;background:{{ r.avatar }};flex:0 0 auto"></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-weight:600;color:{{ t.text }}">{{ r.name }}</span><span style="color:#C6A667;font-size:12px;letter-spacing:1px">{{ r.stars }}</span><span style="font-size:11px;color:{{ t.dim }}">on {{ r.product }} · {{ r.date }}</span></div>
+              <p style="font-size:13.5px;color:{{ t.dim }};margin-top:8px;line-height:1.6">{{ r.text }}</p>
+              <div style="margin-top:6px"><span style="font-size:11px;font-weight:600;color:{{ r.statusColor }};background:{{ r.statusBg }};padding:3px 9px;border-radius:20px">{{ r.statusLabel }}</span></div>
+            </div>
+            <div style="display:flex;gap:8px;flex:0 0 auto" class="aRevBtns">
+              <button onClick="{{ r.approve }}" style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:#6E7B3D;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600">Approve</button>
+              <button onClick="{{ r.reject }}" style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:#a8574a;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600">Reject</button>
+              <button onClick="{{ r.feature }}" style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.gold }};padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600">★</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== CONTENT / CMS ===== -->
+    <sc-if value="{{ isContent }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px;margin-bottom:16px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:12px">Announcement bar</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><input value="Complimentary luxury gift wrapping · Free express shipping across India" style="flex:1;min-width:240px;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px 14px;border-radius:8px;font-size:13px;outline:none"/><button style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:12px 20px;border-radius:8px;font-size:12px;font-weight:700">Save</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+          <div style="padding:18px 20px;border-bottom:1px solid {{ t.line }};display:flex;justify-content:space-between;align-items:center"><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }}">Homepage sections</div><span style="font-size:11px;color:{{ t.dim }}">Drag to reorder</span></div>
+          <sc-for list="{{ homeSections }}" as="h" hint-placeholder-count="6">
+            <div style="padding:13px 20px;border-top:1px solid {{ t.line }};display:flex;align-items:center;gap:12px"><span style="color:{{ t.dim }};cursor:grab">⠿</span><span style="flex:1;font-size:13.5px;color:{{ t.text }};font-weight:500">{{ h.name }}</span><span onClick="{{ h.toggle }}" style="cursor:pointer;font-size:11px;font-weight:600;color:{{ h.color }};background:{{ h.bg }};padding:4px 10px;border-radius:20px">{{ h.label }}</span><span style="color:{{ t.gold }};font-size:12px;font-weight:600;cursor:pointer">Edit</span></div>
+          </sc-for>
+        </div>
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+          <div style="padding:18px 20px;border-bottom:1px solid {{ t.line }};display:flex;justify-content:space-between;align-items:center"><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }}">Journal articles</div><button style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:7px 14px;border-radius:8px;font-size:11px;font-weight:700">+ New</button></div>
+          <sc-for list="{{ cmsBlog }}" as="b" hint-placeholder-count="4">
+            <div style="padding:13px 20px;border-top:1px solid {{ t.line }}"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><span style="font-size:13.5px;color:{{ t.text }};font-weight:500">{{ b.title }}</span><span style="font-size:11px;font-weight:600;color:{{ b.color }};background:{{ b.bg }};padding:3px 9px;border-radius:20px">{{ b.status }}</span></div><div style="font-size:11px;color:{{ t.dim }};margin-top:4px">{{ b.author }} · {{ b.date }}</div></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== MEDIA LIBRARY ===== -->
+    <sc-if value="{{ isMedia }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+        <div style="display:flex;gap:8px"><button style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">All folders</button><button style="cursor:pointer;background:transparent;border:1px solid {{ t.line }};color:{{ t.dim }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Products</button><button style="cursor:pointer;background:transparent;border:1px solid {{ t.line }};color:{{ t.dim }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Lifestyle</button></div>
+        <button style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">⬆ Bulk upload</button>
+      </div>
+      <div style="border:2px dashed {{ t.line }};border-radius:14px;padding:32px;text-align:center;margin-bottom:18px;color:{{ t.dim }};font-size:13px">Drag & drop images here — auto-optimised on upload</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px" class="aMedia">
+        <sc-for list="{{ mediaTiles }}" as="m" hint-placeholder-count="12">
+          <div style="cursor:pointer" style-hover="opacity:.85"><div style="aspect-ratio:1;border-radius:10px;background:{{ m.bg }};border:1px solid {{ t.line }}"></div><div style="font-size:11px;color:{{ t.text }};margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</div><div style="font-size:10px;color:{{ t.dim }}">{{ m.size }}</div></div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== REPORTS ===== -->
+    <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px" class="aGen">
+        <sc-for list="{{ reportCards }}" as="r" hint-placeholder-count="6">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+            <div style="width:40px;height:40px;border-radius:10px;background:{{ t.bg }};border:1px solid {{ t.line }};display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:14px">{{ r.icon }}</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }}">{{ r.title }}</div>
+            <p style="font-size:12.5px;color:{{ t.dim }};margin-top:6px;line-height:1.6">{{ r.desc }}</p>
+            <div style="display:flex;gap:6px;margin-top:16px"><button style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:7px 12px;border-radius:7px;font-size:11px;font-weight:600">CSV</button><button style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:7px 12px;border-radius:7px;font-size:11px;font-weight:600">Excel</button><button style="cursor:pointer;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:7px 12px;border-radius:7px;font-size:11px;font-weight:600">PDF</button></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== SETTINGS ===== -->
+    <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:220px 1fr;gap:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:10px;align-self:start">
+          <sc-for list="{{ settingsTabs }}" as="tab" hint-placeholder-count="7">
+            <div onClick="{{ tab.go }}" style="cursor:pointer;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:500;margin-bottom:2px;background:{{ tab.bg }};color:{{ tab.fg }}">{{ tab.label }}</div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }};margin-bottom:18px">{{ settingsTitle }}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="aGrid2">
+              <sc-for list="{{ settingsFields }}" as="fld" hint-placeholder-count="4">
+                <div style="grid-column:{{ fld.span }}"><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">{{ fld.label }}</label><input value="{{ fld.value }}" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+              </sc-for>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:10px"><button style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:11px 22px;border-radius:8px;font-size:12px;font-weight:700">Save changes</button><button style="cursor:pointer;background:transparent;border:1px solid {{ t.line }};color:{{ t.dim }};padding:11px 22px;border-radius:8px;font-size:12px;font-weight:600">Cancel</button></div>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:6px">Brand palette</div>
+            <div style="font-size:12px;color:{{ t.dim }};margin-bottom:16px">Storefront theme colours</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <sc-for list="{{ palette }}" as="c" hint-placeholder-count="5">
+                <div style="text-align:center"><div style="width:52px;height:52px;border-radius:10px;background:{{ c.hex }};border:1px solid {{ t.line }}"></div><div style="font-size:10px;color:{{ t.dim }};margin-top:6px">{{ c.name }}</div></div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== ANALYTICS VARIANT VIEW ===== -->
+    <sc-if value="{{ isAnalyticsView }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+        <div style="font-size:14px;color:{{ t.dim }}">{{ anData.title }} · last 30 days</div>
+        <div style="display:flex;gap:8px"><button style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Last 30 days ▾</button><button onClick="{{ showToastCreate }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700">Export report</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px" class="aKpi">
+        <sc-for list="{{ anData.kpis }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:20px"><div style="font-size:12px;color:{{ t.dim }}">{{ k.0 }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:{{ t.text }};margin-top:6px">{{ k.1 }}</div><div style="font-size:11px;color:{{ t.dim }};margin-top:2px;font-weight:600">{{ k.3 }}</div></div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }};margin-bottom:6px">{{ anData.chartTitle }}</div>
+          <div style="display:flex;align-items:flex-end;gap:clamp(4px,1vw,12px);height:220px;margin-top:20px">
+            <sc-for list="{{ anData.bars }}" as="b" hint-placeholder-count="12">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end"><div style="width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:{{ b.color }};height:{{ b.h }};transition:height .6s cubic-bezier(.16,.84,.44,1)"></div><span style="font-size:9px;color:{{ t.dim }}">{{ b.label }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }};margin-bottom:18px">{{ anData.listTitle }}</div>
+          <sc-for list="{{ anData.list }}" as="r" hint-placeholder-count="4">
+            <div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span style="color:{{ t.text }};font-weight:500">{{ r.0 }}</span><span style="color:{{ t.dim }}">{{ r.1 }}</span></div><div style="height:7px;border-radius:6px;background:{{ t.track }};overflow:hidden"><div style="height:100%;border-radius:6px;width:{{ r.1 }};background:{{ r.2 }}"></div></div></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== GENERIC TABLE ===== -->
+    <sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+        <div style="font-size:13px;color:{{ t.dim }}">{{ tableData.subtitle }}</div>
+        <button onClick="{{ showToastCreate }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">{{ tableData.primary }}</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ tableData.filterChips }}" as="f" hint-placeholder-count="3">
+            <button style="cursor:pointer;background:{{ f.active }};border:1px solid {{ t.line }};color:{{ t.text }};padding:8px 15px;border-radius:8px;font-size:12px;font-weight:600" style-hover="border-color:{{ t.gold }}">{{ f.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="display:flex;align-items:center;gap:8px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:8px;padding:8px 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{ t.dim }}" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="{{ tableData.search }}" style="border:none;background:none;outline:none;font-size:12.5px;color:{{ t.text }};width:150px"/></div>
+          <button style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 14px;border-radius:8px;font-size:12px;font-weight:600">Sort ▾</button>
+        </div>
+      </div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+        <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+          <thead><tr style="text-align:left;color:{{ t.dim }};font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:{{ t.bg }}">
+            <sc-for list="{{ tableData.columns }}" as="col" hint-placeholder-count="5"><th style="padding:14px 16px;font-weight:600">{{ col }}</th></sc-for>
+          </tr></thead>
+          <tbody>
+            <sc-for list="{{ tableData.rows }}" as="row" hint-placeholder-count="5">
+              <tr style="border-top:1px solid {{ t.line }}" style-hover="background:{{ t.bg }}">
+                <sc-for list="{{ row }}" as="c" hint-placeholder-count="5">
+                  <td style="padding:13px 16px;color:{{ t.text }}">
+                    <sc-if value="{{ c.pill }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:{{ c.color }};background:{{ c.bg }};padding:4px 10px;border-radius:20px">{{ c.v }}</span></sc-if>
+                    <sc-if value="{{ c.plain }}" hint-placeholder-val="{{ true }}"><span>{{ c.v }}</span></sc-if>
+                  </td>
+                </sc-for>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:12px">
+        <div style="font-size:12px;color:{{ t.dim }}">Showing {{ tableData.rows.length }} results</div>
+        <div style="display:flex;gap:6px"><span style="width:32px;height:32px;border:1px solid {{ t.line }};border-radius:7px;display:flex;align-items:center;justify-content:center;color:{{ t.dim }};font-size:13px">‹</span><span style="width:32px;height:32px;background:{{ t.accent }};color:#16281F;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">1</span><span style="width:32px;height:32px;border:1px solid {{ t.line }};border-radius:7px;display:flex;align-items:center;justify-content:center;color:{{ t.text }};font-size:13px">2</span><span style="width:32px;height:32px;border:1px solid {{ t.line }};border-radius:7px;display:flex;align-items:center;justify-content:center;color:{{ t.text }};font-size:13px">›</span></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== ORDER DETAIL ===== -->
+    <sc-if value="{{ isOrderDetail }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+        <div style="display:flex;align-items:center;gap:14px"><span onClick="{{ goOrders }}" style="cursor:pointer;color:{{ t.gold }};font-size:13px;font-weight:600">← Orders</span><span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:{{ t.text }}">{{ orderDetail.id }}</span><span style="font-size:11px;font-weight:600;color:{{ orderDetail.status.color }};background:{{ orderDetail.status.bg }};padding:4px 10px;border-radius:20px">{{ orderDetail.status.v }}</span></div>
+        <div style="display:flex;gap:8px"><button onClick="{{ showToastSave }}" style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Print invoice</button><button onClick="{{ showToastSave }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">Fulfil order</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px" class="aCols">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:16px">Items</div>
+            <sc-for list="{{ orderDetail.items }}" as="it" hint-placeholder-count="3">
+              <div style="display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid {{ t.line }}">
+                <div style="width:40px;height:48px;border-radius:6px;background:linear-gradient(150deg,#FBF8F1,#EDE4D2);flex:0 0 auto;position:relative;overflow:hidden"><div style="position:absolute;top:6px;left:50%;transform:translateX(-50%);width:12px;height:6px;border-radius:2px;background:{{ it.accent }}"></div></div>
+                <div style="flex:1"><div style="font-weight:600;color:{{ t.text }}">{{ it.name }}</div><div style="font-size:11px;color:{{ t.dim }}">{{ it.sku }} · Qty {{ it.qty }}</div></div>
+                <div style="font-weight:600;color:{{ t.text }}">{{ it.price }}</div>
+              </div>
+            </sc-for>
+            <div style="border-top:1px solid {{ t.line }};margin-top:8px;padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13px">
+              <div style="display:flex;justify-content:space-between;color:{{ t.dim }}"><span>Subtotal</span><span style="color:{{ t.text }}">{{ orderDetail.subtotal }}</span></div>
+              <div style="display:flex;justify-content:space-between;color:{{ t.dim }}"><span>Shipping</span><span style="color:#6E7B3D">{{ orderDetail.shipping }}</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:6px"><span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }}">Total</span><span style="font-family:'Cormorant Garamond',serif;font-size:24px;color:{{ t.text }}">{{ orderDetail.total }}</span></div>
+            </div>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:18px">Timeline</div>
+            <sc-for list="{{ orderDetail.timeline }}" as="st" hint-placeholder-count="4">
+              <div style="display:flex;gap:14px;align-items:flex-start"><div style="display:flex;flex-direction:column;align-items:center;flex:0 0 auto"><div style="width:14px;height:14px;border-radius:50%;background:{{ st.dot }};border:2px solid {{ st.ring }}"></div><div style="width:2px;flex:1;min-height:28px;background:{{ st.line }}"></div></div><div style="padding-bottom:16px"><div style="font-size:13.5px;font-weight:600;color:{{ st.textColor }}">{{ st.label }}</div><div style="font-size:11px;color:{{ t.dim }}">{{ st.time }}</div></div></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }};margin-bottom:12px">Customer</div>
+            <div style="font-weight:600;color:{{ t.text }};font-size:14px">{{ orderDetail.customer.name }}</div>
+            <div style="font-size:12.5px;color:{{ t.dim }};margin-top:4px">{{ orderDetail.customer.email }}</div>
+            <div style="font-size:12.5px;color:{{ t.dim }}">{{ orderDetail.customer.phone }}</div>
+            <a onClick="{{ goCustomerDetail }}" style="cursor:pointer;font-size:12px;color:{{ t.gold }};font-weight:600;display:inline-block;margin-top:10px">View profile →</a>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }};margin-bottom:12px">Shipping address</div>
+            <div style="font-size:13px;color:{{ t.dim }};line-height:1.7">{{ orderDetail.address }}</div>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }};margin-bottom:12px">Payment</div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:{{ t.dim }}">Status</span><span style="font-size:11px;font-weight:600;color:{{ orderDetail.payment.color }};background:{{ orderDetail.payment.bg }};padding:4px 10px;border-radius:20px">{{ orderDetail.payment.v }}</span></div>
+            <button onClick="{{ askDelete }}" style="cursor:pointer;width:100%;margin-top:16px;background:transparent;border:1px solid {{ t.line }};color:#a8574a;padding:11px;border-radius:8px;font-size:12px;font-weight:600">Refund order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== CUSTOMER DETAIL ===== -->
+    <sc-if value="{{ isCustomerDetail }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><span onClick="{{ goCustomers }}" style="cursor:pointer;color:{{ t.gold }};font-size:13px;font-weight:600">← Customers</span></div>
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(150deg,#2E4034,#C6A667);flex:0 0 auto"></div>
+        <div style="flex:1;min-width:200px"><div style="display:flex;gap:10px;align-items:center"><span style="font-family:'Cormorant Garamond',serif;font-size:26px;color:{{ t.text }}">{{ customerDetail.name }}</span><span style="font-size:11px;font-weight:600;color:{{ customerDetail.segment.color }};background:{{ customerDetail.segment.bg }};padding:4px 10px;border-radius:20px">{{ customerDetail.segment.v }}</span></div><div style="font-size:13px;color:{{ t.dim }};margin-top:4px">{{ customerDetail.email }} · {{ customerDetail.phone }}</div><div style="font-size:12px;color:{{ t.dim }};margin-top:2px">{{ customerDetail.joined }}</div></div>
+        <button onClick="{{ showToastSave }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:700">Email customer</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px" class="aKpi">
+        <sc-for list="{{ customerDetail.stats }}" as="k" hint-placeholder-count="4">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:18px"><div style="font-size:12px;color:{{ t.dim }}">{{ k.0 }}</div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:{{ t.text }};margin-top:6px">{{ k.1 }}</div></div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;overflow:hidden">
+          <div style="padding:18px 20px;border-bottom:1px solid {{ t.line }};font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }}">Order history</div>
+          <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;min-width:420px"><thead><tr style="text-align:left;color:{{ t.dim }};font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:{{ t.bg }}"><th style="padding:12px 20px;font-weight:600">Order</th><th style="padding:12px;font-weight:600">Date</th><th style="padding:12px;font-weight:600">Total</th><th style="padding:12px;font-weight:600">Status</th></tr></thead><tbody>
+            <sc-for list="{{ customerDetail.orders }}" as="row" hint-placeholder-count="3">
+              <tr onClick="{{ goOrderDetail }}" style="border-top:1px solid {{ t.line }};cursor:pointer" style-hover="background:{{ t.bg }}"><sc-for list="{{ row }}" as="c" hint-placeholder-count="4"><td style="padding:13px 20px;color:{{ t.text }}"><sc-if value="{{ c.pill }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:{{ c.color }};background:{{ c.bg }};padding:4px 10px;border-radius:20px">{{ c.v }}</span></sc-if><sc-if value="{{ c.plain }}" hint-placeholder-val="{{ true }}"><span>{{ c.v }}</span></sc-if></td></sc-for></tr>
+            </sc-for>
+          </tbody></table></div>
+        </div>
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:12px">Concierge notes</div>
+          <p style="font-size:13px;color:{{ t.dim }};line-height:1.7">{{ customerDetail.notes }}</p>
+          <textarea placeholder="Add a note…" rows="3" style="width:100%;margin-top:14px;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px;border-radius:8px;font-size:13px;outline:none;resize:vertical"></textarea>
+          <button onClick="{{ showToastSave }}" style="cursor:pointer;margin-top:10px;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Save note</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== PRODUCT FORM ===== -->
+    <sc-if value="{{ isProductForm }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+        <div style="display:flex;align-items:center;gap:14px"><span onClick="{{ goProducts }}" style="cursor:pointer;color:{{ t.gold }};font-size:13px;font-weight:600">← Products</span></div>
+        <div style="display:flex;gap:8px"><button onClick="{{ askDelete }}" style="cursor:pointer;background:transparent;border:1px solid {{ t.line }};color:#a8574a;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Discard</button><button onClick="{{ showToastCreate }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">Save product</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px" class="aCols">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:16px">Details</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="aGrid2"><sc-for list="{{ productForm.fields }}" as="f" hint-placeholder-count="4"><div style="grid-column:{{ f.2 }}"><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">{{ f.0 }}</label><input value="{{ f.1 }}" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px 14px;border-radius:8px;font-size:13px;outline:none"/></div></sc-for></div>
+            <label style="font-size:12px;color:{{ t.dim }};display:block;margin:16px 0 6px">Description</label><textarea rows="4" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px 14px;border-radius:8px;font-size:13px;outline:none;resize:vertical">A phyto-active elixir that works overnight for visibly denser, luminous hair by morning.</textarea>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:16px">Pricing</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px" class="aGrid2"><sc-for list="{{ productForm.pricing }}" as="f" hint-placeholder-count="4"><div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">{{ f.0 }}</label><input value="{{ f.1 }}" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px 14px;border-radius:8px;font-size:13px;outline:none"/></div></sc-for></div>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:16px">Variants</div>
+            <sc-for list="{{ productForm.variants }}" as="v" hint-placeholder-count="2"><div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid {{ t.line }};font-size:13px"><span style="flex:1;color:{{ t.text }};font-weight:500">{{ v.0 }}</span><span style="color:{{ t.text }}">{{ v.1 }}</span><span style="color:{{ t.dim }};min-width:90px;text-align:right">{{ v.2 }}</span></div></sc-for>
+            <button style="cursor:pointer;margin-top:12px;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">+ Add variant</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px"><div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }};margin-bottom:14px">Media</div><div style="border:2px dashed {{ t.line }};border-radius:12px;padding:28px;text-align:center;color:{{ t.dim }};font-size:12.5px">Drag &amp; drop product images</div></div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px"><div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }};margin-bottom:14px">Inventory</div><div style="display:flex;flex-direction:column;gap:12px"><sc-for list="{{ productForm.inventory }}" as="f" hint-placeholder-count="4"><div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">{{ f.0 }}</label><input value="{{ f.1 }}" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div></sc-for></div></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== BLOG FORM ===== -->
+    <sc-if value="{{ isBlogForm }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+        <span onClick="{{ goContent }}" style="cursor:pointer;color:{{ t.gold }};font-size:13px;font-weight:600">← Content</span>
+        <div style="display:flex;gap:8px"><button onClick="{{ showToastSave }}" style="cursor:pointer;background:{{ t.card }};border:1px solid {{ t.line }};color:{{ t.text }};padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600">Save draft</button><button onClick="{{ askConfirmSave }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">Publish</button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px" class="aCols">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="aGrid2"><sc-for list="{{ blogForm.fields }}" as="f" hint-placeholder-count="4"><div style="grid-column:{{ f.2 }}"><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">{{ f.0 }}</label><input value="{{ f.1 }}" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:12px 14px;border-radius:8px;font-size:13px;outline:none"/></div></sc-for></div>
+          </div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+            <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap"><span style="font-size:12px;color:{{ t.dim }};border:1px solid {{ t.line }};padding:6px 10px;border-radius:6px">B</span><span style="font-size:12px;color:{{ t.dim }};border:1px solid {{ t.line }};padding:6px 10px;border-radius:6px;font-style:italic">I</span><span style="font-size:12px;color:{{ t.dim }};border:1px solid {{ t.line }};padding:6px 10px;border-radius:6px">H2</span><span style="font-size:12px;color:{{ t.dim }};border:1px solid {{ t.line }};padding:6px 10px;border-radius:6px">Quote</span><span style="font-size:12px;color:{{ t.dim }};border:1px solid {{ t.line }};padding:6px 10px;border-radius:6px">List</span><span style="font-size:12px;color:{{ t.dim }};border:1px solid {{ t.line }};padding:6px 10px;border-radius:6px">Image</span></div>
+            <textarea rows="14" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:16px;border-radius:8px;font-size:14px;line-height:1.7;outline:none;resize:vertical">For five thousand years, Ayurvedic physicians have called Bhringraj the king of hair. It is a claim that sounds like folklore until you place the plant under a modern lens…</textarea>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px"><div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }};margin-bottom:14px">Cover image</div><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(150deg,#2E4034,#16281F)"></div><button style="cursor:pointer;width:100%;margin-top:12px;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:10px;border-radius:8px;font-size:12px;font-weight:600">Replace image</button></div>
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:22px"><div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:{{ t.text }};margin-bottom:14px">SEO</div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Meta title</label><input value="Why Bhringraj is called the king of hair" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/><label style="font-size:12px;color:{{ t.dim }};display:block;margin:12px 0 6px">Meta description</label><textarea rows="3" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none;resize:vertical">The Ayurvedic science behind our most potent botanical.</textarea></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== HERO BANNER MANAGER ===== -->
+    <sc-if value="{{ isHeroForm }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px"><span onClick="{{ goContent }}" style="cursor:pointer;color:{{ t.gold }};font-size:13px;font-weight:600">← Content</span><button onClick="{{ askConfirmSave }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">Publish hero</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }}">Hero content</div>
+          <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Eyebrow</label><input value="Ayurvedic Haircare, Perfected" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+          <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Headline</label><input value="The science of ancient roots." style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+          <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Primary CTA</label><input value="Explore the Collection" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+          <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Background image</label><div style="border:2px dashed {{ t.line }};border-radius:10px;padding:22px;text-align:center;color:{{ t.dim }};font-size:12.5px">Drag &amp; drop hero image</div></div>
+        </div>
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px"><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:14px">Live preview</div><div style="border-radius:12px;overflow:hidden;border:1px solid {{ t.line }};background:#F6F1E7;padding:36px 28px;text-align:center"><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#B0894F;font-weight:600">Ayurvedic Haircare, Perfected</div><div style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#1F3B2E;margin-top:14px;line-height:1">The science of ancient roots.</div><div style="display:inline-block;margin-top:20px;background:#1F3B2E;color:#F6F1E7;padding:12px 24px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-radius:2px">Explore the Collection</div></div></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== SEO MANAGER ===== -->
+    <sc-if value="{{ isSeoForm }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px"><div style="font-size:13px;color:{{ t.dim }}">Meta tags &amp; search appearance</div><button onClick="{{ showToastSave }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700">Save SEO</button></div>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }}">Homepage meta</div>
+          <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Meta title</label><input value="OJAS · Premium Ayurvedic Haircare Atelier" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+          <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Meta description</label><textarea rows="3" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none;resize:vertical">Cold-pressed botanicals and clinically-guided actives, composed in small batches in Kerala.</textarea></div>
+          <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">OG image</label><div style="border:2px dashed {{ t.line }};border-radius:10px;padding:22px;text-align:center;color:{{ t.dim }};font-size:12.5px">1200×630 social share image</div></div>
+        </div>
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px"><div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:14px">Search preview</div><div style="border:1px solid {{ t.line }};border-radius:10px;padding:16px"><div style="color:#3E6B8A;font-size:15px">OJAS · Premium Ayurvedic Haircare Atelier</div><div style="color:#6E7B3D;font-size:12px;margin-top:2px">https://ojas.in</div><div style="color:{{ t.dim }};font-size:12.5px;margin-top:6px;line-height:1.5">Cold-pressed botanicals and clinically-guided actives, composed in small batches in Kerala.</div></div></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===== PROFILE ===== -->
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+    <div class="aFade">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" class="aCols">
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="display:flex;gap:16px;align-items:center;margin-bottom:20px"><div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(150deg,#2E4034,#C6A667)"></div><div><div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:{{ t.text }}">Dr. Meera Nair</div><div style="font-size:12px;color:{{ t.dim }}">Super Admin</div></div></div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Full name</label><input value="Dr. Meera Nair" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+            <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Email</label><input value="meera@ojas.in" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+          </div>
+          <button onClick="{{ showToastSave }}" style="cursor:pointer;margin-top:18px;background:{{ t.accent }};border:none;color:#16281F;padding:11px 22px;border-radius:8px;font-size:12px;font-weight:700">Save profile</button>
+        </div>
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:14px;padding:24px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:{{ t.text }};margin-bottom:14px">Security</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">Current password</label><input type="password" value="password" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+            <div><label style="font-size:12px;color:{{ t.dim }};display:block;margin-bottom:6px">New password</label><input type="password" placeholder="••••••••" style="width:100%;background:{{ t.bg }};border:1px solid {{ t.line }};color:{{ t.text }};padding:11px 14px;border-radius:8px;font-size:13px;outline:none"/></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><span style="font-size:13px;color:{{ t.text }}">Two-factor authentication</span><span style="font-size:11px;font-weight:600;color:#6E7B3D;background:rgba(110,123,61,0.15);padding:4px 10px;border-radius:20px">Enabled</span></div>
+          </div>
+          <button onClick="{{ showToastSave }}" style="cursor:pointer;margin-top:8px;background:{{ t.accent }};border:none;color:#16281F;padding:11px 22px;border-radius:8px;font-size:12px;font-weight:700">Update password</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    </main>
+  </div>
+
+  <!-- CONFIRM DIALOG -->
+  <sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;z-index:90;background:rgba(22,40,31,0.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;animation:aFade .25s both">
+      <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;max-width:400px;width:100%;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,0.35)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:{{ t.text }}">{{ confirm.title }}</div>
+        <p style="font-size:13.5px;color:{{ t.dim }};margin-top:10px;line-height:1.6">{{ confirm.body }}</p>
+        <div style="display:flex;gap:10px;margin-top:22px;justify-content:flex-end"><button onClick="{{ closeConfirm }}" style="cursor:pointer;background:transparent;border:1px solid {{ t.line }};color:{{ t.text }};padding:10px 18px;border-radius:8px;font-size:12px;font-weight:600">Cancel</button><button onClick="{{ confirmProceed }}" style="cursor:pointer;background:{{ t.accent }};border:none;color:#16281F;padding:10px 20px;border-radius:8px;font-size:12px;font-weight:700">Confirm</button></div>
+      </div>
+    </div>
+  </sc-if>
+  <!-- TOAST -->
+  <sc-if value="{{ toast.show }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:95;background:#16281F;color:#EDE4D2;padding:14px 24px;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,0.35);font-size:13px;display:flex;align-items:center;gap:12px;border:1px solid rgba(198,166,103,0.4);animation:aFade .3s both"><span style="color:#C6A667">✦</span>{{ toast.msg }}</div>
+  </sc-if>
+
+  <style>
+    @media(max-width:1000px){
+      .aSidebar{position:fixed!important;left:var(--aoff,-260px);z-index:60;transition:left .3s}
+      .aBurger{display:block!important}
+      .aKpi{grid-template-columns:repeat(2,1fr)!important}
+      .aCols{grid-template-columns:1fr!important}
+      .aGen{grid-template-columns:1fr 1fr!important}
+      .aMedia{grid-template-columns:repeat(4,1fr)!important}
+    }
+    @media(max-width:640px){
+      .aSearch{display:none!important}
+      .aKpi{grid-template-columns:1fr!important}
+      .aGen{grid-template-columns:1fr!important}
+      .aMedia{grid-template-columns:repeat(3,1fr)!important}
+      .aGrid2{grid-template-columns:1fr!important}
+      .aRev{flex-wrap:wrap}
+      .aRevBtns{width:100%}
+    }
+  </style>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    route: 'overview', dark: false, sidebarOpen: false, settingsTab: 'general',
+    reviewStatus: { r1:'pending', r2:'pending', r3:'approved', r4:'pending' },
+    sectionVis: { s1:true, s2:true, s3:true, s4:true, s5:false, s6:true },
+    expanded: { analytics:false, products:false, orders:false, customers:false, marketing:false, content:false, settings:false, access:false, support:false },
+    toast: { show:false, msg:'' }, confirm: null, loading:false
+  };
+
+  THEMES = {
+    light: { bg:'#F1EBDD', side:'#FBF8F1', card:'#FBF8F1', line:'rgba(31,59,46,0.12)', text:'#22201C', dim:'#8a887e', gold:'#B0894F', accent:'#C6A667', track:'#e6ddca', themeIcon:'☾' },
+    dark: { bg:'#12211A', side:'#16281F', card:'#1B2F26', line:'rgba(198,166,103,0.16)', text:'#EDE4D2', dim:'#8fa396', gold:'#C6A667', accent:'#C6A667', track:'rgba(255,255,255,0.08)', themeIcon:'☀' }
+  };
+
+  NAV = [
+    { label:'Overview', items:[
+      { key:'overview', icon:'◆', label:'Dashboard' },
+      { key:'analytics', group:'analytics', icon:'◷', label:'Analytics', children:[
+        { key:'analytics', label:'Overview' },
+        { key:'an-revenue', label:'Revenue' },
+        { key:'an-traffic', label:'Traffic' },
+        { key:'an-sales', label:'Sales' },
+        { key:'an-product', label:'Products' },
+        { key:'an-customer', label:'Customers' },
+        { key:'an-marketing', label:'Marketing' },
+        { key:'an-funnel', label:'Conversion Funnel' }
+      ]},
+      { key:'reports', icon:'▤', label:'Reports' }
+    ]},
+    { label:'Catalog', items:[
+      { key:'products', group:'products', icon:'❖', label:'Products', children:[
+        { key:'products', label:'All Products' },
+        { key:'form-createproduct', label:'Create Product' },
+        { key:'list-categories', label:'Categories' },
+        { key:'list-collections', label:'Collections' },
+        { key:'list-inventory', label:'Inventory' },
+        { key:'list-variants', label:'Variants' },
+        { key:'media', label:'Bulk Upload' }
+      ]},
+      { key:'orders', group:'orders', icon:'❐', label:'Orders', badge:'12', children:[
+        { key:'orders', label:'All Orders' },
+        { key:'detail-order', label:'Order Detail' },
+        { key:'list-returns', label:'Returns' },
+        { key:'list-refunds', label:'Refunds' }
+      ]},
+      { key:'customers', group:'customers', icon:'☺', label:'Customers', children:[
+        { key:'customers', label:'All Customers' },
+        { key:'detail-customer', label:'Customer Detail' },
+        { key:'list-segments', label:'Segments' }
+      ]},
+      { key:'reviews', icon:'★', label:'Reviews', badge:'5' }
+    ]},
+    { label:'Growth', items:[
+      { key:'marketing', group:'marketing', icon:'✦', label:'Marketing', children:[
+        { key:'marketing', label:'Overview' },
+        { key:'list-coupons', label:'Coupons' },
+        { key:'list-giftcards', label:'Gift Cards' },
+        { key:'list-email', label:'Email Campaigns' },
+        { key:'list-push', label:'Push Notifications' }
+      ]},
+      { key:'content', group:'content', icon:'✎', label:'Content / CMS', children:[
+        { key:'content', label:'Overview' },
+        { key:'form-createblog', label:'Create Blog' },
+        { key:'form-hero', label:'Hero Banner' },
+        { key:'list-testimonials', label:'Testimonials' },
+        { key:'list-faqs', label:'FAQs' },
+        { key:'form-seo', label:'SEO Manager' },
+        { key:'list-redirects', label:'Redirects' }
+      ]}
+    ]},
+    { label:'System', items:[
+      { key:'media', icon:'▦', label:'Media Library' },
+      { key:'settings', group:'settings', icon:'⚙', label:'Settings', children:[
+        { key:'set-general', label:'General' },
+        { key:'set-branding', label:'Brand' },
+        { key:'set-navigation', label:'Navigation' },
+        { key:'set-payments', label:'Payments' },
+        { key:'set-shipping', label:'Shipping' },
+        { key:'set-taxes', label:'Taxes' },
+        { key:'set-notifications', label:'Notifications' },
+        { key:'set-roles', label:'Roles & Permissions' },
+        { key:'set-security', label:'Security & API' },
+        { key:'set-backup', label:'Backup & Restore' }
+      ]},
+      { key:'access', group:'access', icon:'☰', label:'Users & Access', children:[
+        { key:'list-adminusers', label:'Admin Users' },
+        { key:'list-activity', label:'Activity Logs' },
+        { key:'list-audit', label:'Audit Logs' }
+      ]},
+      { key:'support', group:'support', icon:'✉', label:'Support', children:[
+        { key:'list-tickets', label:'Support Tickets' },
+        { key:'list-contact', label:'Contact Submissions' },
+        { key:'list-subscribers', label:'Newsletter Subscribers' },
+        { key:'list-sysnotif', label:'System Notifications' }
+      ]},
+      { key:'form-profile', icon:'☺', label:'Profile' }
+    ]}
+  ];
+
+  TITLES = { overview:'Dashboard', analytics:'Analytics', products:'Products', orders:'Orders', customers:'Customers', reviews:'Reviews', marketing:'Marketing', content:'Content Management', reports:'Reports', media:'Media Library', settings:'Settings',
+    'detail-order':'Order Detail', 'detail-customer':'Customer Detail',
+    'form-createproduct':'Create Product', 'form-editproduct':'Edit Product', 'form-createblog':'Create Article', 'form-editblog':'Edit Article', 'form-hero':'Hero Banner Manager', 'form-seo':'SEO Manager', 'form-profile':'My Profile' };
+
+  SETTINGS_ROUTES = { 'set-general':'general','set-branding':'branding','set-navigation':'navigation','set-payments':'payments','set-shipping':'shipping','set-taxes':'taxes','set-notifications':'notifications','set-roles':'roles','set-security':'security','set-backup':'backup' };
+
+  go = (k) => {
+    if (this.SETTINGS_ROUTES[k]) { this.setState({ route:'settings', settingsTab:this.SETTINGS_ROUTES[k], sidebarOpen:false }); return; }
+    this.setState({ route: k, sidebarOpen: false });
+  };
+  toggleGroup = (g) => this.setState(s => ({ expanded: { ...s.expanded, [g]: !s.expanded[g] } }));
+  showToast = (msg) => { this.setState({ toast:{ show:true, msg } }); clearTimeout(this._t); this._t = setTimeout(() => this.setState(s => ({ toast:{ ...s.toast, show:false } })), 3000); };
+  askConfirm = (title, body, danger) => this.setState({ confirm: { title, body, danger } });
+  closeConfirm = () => this.setState({ confirm: null });
+
+  renderVals(){
+    const s = this.state;
+    const t = this.state.dark ? this.THEMES.dark : this.THEMES.light;
+    const gp = (a, b) => this.state.dark ? b : a;
+
+    const activeBg = this.state.dark ? 'rgba(198,166,103,0.14)' : '#1F3B2E';
+    const activeFg = this.state.dark ? '#C6A667' : '#F6F1E7';
+    const hoverBg = this.state.dark ? 'rgba(198,166,103,0.08)' : 'rgba(31,59,46,0.06)';
+    const childActive = (k) => s.route === k || (this.SETTINGS_ROUTES[k] && s.route === 'settings' && s.settingsTab === this.SETTINGS_ROUTES[k]);
+    const navGroups = this.NAV.map(g => {
+      const rows = [];
+      g.items.forEach(it => {
+        const hasKids = !!it.children;
+        const open = hasKids && !!s.expanded[it.group];
+        const selfActive = !hasKids && s.route === it.key;
+        const kidActive = hasKids && it.children.some(c => childActive(c.key));
+        rows.push({
+          isChild: false, icon: it.icon, label: it.label, badge: it.badge, badgeShow: !!it.badge,
+          pad:'10px 12px', fontSize:'13.5px', indent:'0px',
+          hasKids, caret: open ? '▾' : '▸',
+          bg: (selfActive || (kidActive && !open)) ? activeBg : 'transparent',
+          fg: (selfActive || kidActive) ? activeFg : t.text,
+          hover: hoverBg,
+          go: hasKids ? (() => this.toggleGroup(it.group)) : (() => this.go(it.key))
+        });
+        if (hasKids && open) it.children.forEach(c => {
+          rows.push({ isChild: true, icon:'', label: c.label, badge:'', badgeShow:false, hasKids:false, caret:'',
+            pad:'7px 12px', fontSize:'12.5px', indent:'26px',
+            bg:'transparent', fg: childActive(c.key) ? t.gold : t.dim, hover: hoverBg,
+            go: (k => () => this.go(k))(c.key) });
+        });
+      });
+      return { label: g.label, items: rows };
+    });
+
+    const kpis = [
+      { label:'Revenue', value:'₹1.84 Cr', sub:'This month', trend:'+18.4%', trendColor:'#6E7B3D', trendBg:gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)') },
+      { label:'Orders', value:'3,241', sub:'This month', trend:'+9.1%', trendColor:'#6E7B3D', trendBg:gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)') },
+      { label:'Avg. order value', value:'₹5,680', sub:'Per order', trend:'+4.2%', trendColor:'#6E7B3D', trendBg:gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)') },
+      { label:'Conversion', value:'3.9%', sub:'Storefront', trend:'−0.3%', trendColor:'#a8574a', trendBg:gp('rgba(168,87,74,0.1)','rgba(168,87,74,0.2)') }
+    ];
+
+    const heights = [40,52,48,64,58,72,68,80,74,88,82,95];
+    const chartBars = heights.map((h, i) => ({ h: h + '%', color: i === heights.length - 1 ? t.accent : (this.state.dark ? 'rgba(198,166,103,0.35)' : '#2E4034'), label: 'W' + (i + 1) }));
+
+    const traffic = [
+      { name:'Organic search', pct:'42%', color:'#2E4034' },
+      { name:'Direct', pct:'24%', color:'#6E7B3D' },
+      { name:'Social', pct:'21%', color:'#C6A667' },
+      { name:'Email', pct:'13%', color:'#8FA396' }
+    ];
+
+    const st = (status) => {
+      const m = {
+        'Fulfilled': ['#6E7B3D', gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)')],
+        'Processing': ['#B0894F', gp('rgba(176,137,79,0.14)','rgba(198,166,103,0.2)')],
+        'Pending': ['#a8574a', gp('rgba(168,87,74,0.1)','rgba(168,87,74,0.2)')],
+        'Shipped': ['#3E6B8A', gp('rgba(62,107,138,0.12)','rgba(120,170,200,0.2)')]
+      };
+      return m[status] || m['Pending'];
+    };
+    const mkOrder = (id, customer, total, status) => { const [c, b] = st(status); return { id, customer, total, status, color: c, bg: b }; };
+    const orders = [
+      mkOrder('#OJ-4821','Kavya Menon','₹8,000','Fulfilled'),
+      mkOrder('#OJ-4820','Rohan Desai','₹4,800','Shipped'),
+      mkOrder('#OJ-4819','Aisha Khan','₹5,600','Processing'),
+      mkOrder('#OJ-4818','Vikram Rao','₹2,400','Pending'),
+      mkOrder('#OJ-4817','Nisha Iyer','₹11,200','Fulfilled')
+    ];
+
+    const lowStock = [
+      { name:'Niśā Overnight Elixir', qty:8, color:'#a8574a' },
+      { name:'Mūla Growth Oil', qty:14, color:'#B0894F' },
+      { name:'Scalp Renewal Serum', qty:19, color:'#B0894F' }
+    ];
+
+    // products
+    const P = [
+      ['Mūla Growth Oil','OJ-OIL-100','#6E4B2A','Active','₹2,400',142,'1,842 sold'],
+      ['Keśa Hair Repair Serum','OJ-SER-050','#C6A667','Active','₹3,200',88,'1,120 sold'],
+      ['Scalp Renewal Serum','OJ-SER-051','#8FA396','Active','₹3,600',19,'964 sold'],
+      ['Deep Nourish Masque','OJ-MSQ-200','#7A5C3E','Active','₹2,800',210,'1,310 sold'],
+      ['Botanical Shampoo','OJ-CLN-250','#4A6B57','Active','₹2,000',340,'2,210 sold'],
+      ['Botanical Conditioner','OJ-CLN-251','#B08D57','Active','₹2,000',298,'1,890 sold'],
+      ['Niśā Overnight Elixir','OJ-OIL-075','#2E4034','Active','₹4,800',8,'742 sold'],
+      ['Vita Nutrition Capsules','OJ-SUP-060','#6E7B3D','Draft','₹2,600',0,'—']
+    ];
+    const adminProducts = P.map(p => {
+      const active = p[3] === 'Active';
+      const stockColor = p[5] === 0 ? '#a8574a' : p[5] < 20 ? '#B0894F' : t.dim;
+      return { name:p[0], sku:p[1], accent:p[2], status:p[3], price:p[4], stock:p[5], sales:p[6],
+        statusColor: active ? '#6E7B3D' : t.dim, statusBg: active ? gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)') : gp('rgba(0,0,0,0.05)','rgba(255,255,255,0.06)'),
+        stockColor };
+    });
+
+    const orderStats = [
+      { label:'Pending fulfilment', value:'12' },
+      { label:'Shipped today', value:'38' },
+      { label:'Returns open', value:'3' },
+      { label:'Revenue today', value:'₹6.2 L' }
+    ];
+    const mkOrderFull = (id, customer, date, total, pay, payOk, status) => { const [c, b] = st(status); return { id, customer, date, total, pay, payColor: payOk ? '#6E7B3D' : '#a8574a', status, color: c, bg: b }; };
+    const ordersFull = [
+      mkOrderFull('#OJ-4821','Kavya Menon','12 Jul, 09:14','₹8,000','Paid',true,'Fulfilled'),
+      mkOrderFull('#OJ-4820','Rohan Desai','12 Jul, 08:51','₹4,800','Paid',true,'Shipped'),
+      mkOrderFull('#OJ-4819','Aisha Khan','12 Jul, 08:02','₹5,600','Paid',true,'Processing'),
+      mkOrderFull('#OJ-4818','Vikram Rao','11 Jul, 22:40','₹2,400','Failed',false,'Pending'),
+      mkOrderFull('#OJ-4817','Nisha Iyer','11 Jul, 19:12','₹11,200','Paid',true,'Fulfilled'),
+      mkOrderFull('#OJ-4816','Arjun Nair','11 Jul, 16:33','₹3,600','Paid',true,'Shipped'),
+      mkOrderFull('#OJ-4815','Diya Shah','11 Jul, 14:20','₹9,400','Paid',true,'Fulfilled')
+    ];
+
+    const custStats = [
+      { label:'Total customers', value:'18,402' },
+      { label:'Returning rate', value:'41%' },
+      { label:'Avg. LTV', value:'₹14,300' },
+      { label:'Subscribers', value:'2,910' }
+    ];
+    const seg = (name) => {
+      const m = { 'VIP': ['#B0894F', gp('rgba(176,137,79,0.14)','rgba(198,166,103,0.2)')], 'Loyal': ['#6E7B3D', gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)')], 'New': ['#3E6B8A', gp('rgba(62,107,138,0.12)','rgba(120,170,200,0.2)')] };
+      return m[name];
+    };
+    const av = ['linear-gradient(150deg,#2E4034,#C6A667)','linear-gradient(150deg,#7A5C3E,#EDE4D2)','linear-gradient(150deg,#8FA396,#2E4034)','linear-gradient(150deg,#C6A667,#6E4B2A)','linear-gradient(150deg,#6E7B3D,#EDE4D2)','linear-gradient(150deg,#2E4034,#8FA396)'];
+    const C = [
+      ['Nisha Iyer','nisha.i@mail.com','14','₹1,84,200','VIP'],
+      ['Kavya Menon','kavya.m@mail.com','9','₹68,400','Loyal'],
+      ['Rohan Desai','rohan.d@mail.com','7','₹42,600','Loyal'],
+      ['Aisha Khan','aisha.k@mail.com','2','₹9,200','New'],
+      ['Vikram Rao','vikram.r@mail.com','11','₹96,800','VIP'],
+      ['Diya Shah','diya.s@mail.com','1','₹9,400','New']
+    ];
+    const customers = C.map((c, i) => { const [sc, sb] = seg(c[4]); return { name:c[0], email:c[1], orders:c[2], ltv:c[3], segment:c[4], segColor:sc, segBg:sb, avatar:av[i % av.length] }; });
+
+    const anStats = [
+      { label:'Sessions', value:'214k', c:'#6E7B3D', d:'▲ 12%' },
+      { label:'Bounce rate', value:'38%', c:'#6E7B3D', d:'▼ 4%' },
+      { label:'Avg. session', value:'4m 12s', c:'#6E7B3D', d:'▲ 22s' },
+      { label:'Cart abandonment', value:'61%', c:'#a8574a', d:'▲ 2%' }
+    ];
+    const funnel = [
+      { label:'Visited store', value:'214,000', w:'100%' },
+      { label:'Viewed product', value:'128,400', w:'60%' },
+      { label:'Added to cart', value:'41,200', w:'19%' },
+      { label:'Purchased', value:'8,340', w:'8%' }
+    ];
+    const catData = [['Oils','95%','₹64L'],['Serums','78%','₹52L'],['Cleanse','60%','₹40L'],['Masques','48%','₹32L'],['Supp.','30%','₹20L']];
+    const catBars = catData.map((c, i) => ({ label:c[0], h:c[1], val:c[2], color: i === 0 ? t.accent : (this.state.dark ? 'rgba(198,166,103,0.35)' : '#2E4034') }));
+
+    const heatColors = this.state.dark
+      ? ['rgba(198,166,103,0.08)','rgba(198,166,103,0.22)','rgba(198,166,103,0.4)','rgba(198,166,103,0.62)','rgba(198,166,103,0.85)']
+      : ['rgba(31,59,46,0.06)','rgba(31,59,46,0.18)','rgba(31,59,46,0.34)','rgba(46,64,52,0.55)','#2E4034'];
+    const heat = Array.from({ length: 48 }, (_, i) => ({ color: heatColors[[0,1,2,1,3,4,3,2,1,0,2,3,4,4,3,2,1,1,0,2,3,4,3,2,1,0,1,2,3,4,4,3,2,1,0,1,2,3,3,2,1,0,1,2,3,2,1,0][i]] }));
+
+    const genericMap = {
+      marketing: [
+        { icon:'%', title:'Discounts & Coupons', desc:'12 active campaigns. FESTIVE20 driving ₹8.4L this week.', meta:'Manage 12 codes →' },
+        { icon:'🎁', title:'Gift Cards', desc:'₹2.1L in outstanding gift-card balance across 340 cards.', meta:'View balances →' },
+        { icon:'✉', title:'Email Campaigns', desc:'Next: "The Niśā ritual" to 2,910 subscribers, Fri 6pm.', meta:'Edit campaign →' },
+        { icon:'↻', title:'Abandoned Cart', desc:'Recovery flow live · 18% recovery rate this month.', meta:'View flow →' },
+        { icon:'★', title:'Loyalty & Rewards', desc:'1,204 members in the Inner Circle. 41% redemption.', meta:'Configure tiers →' },
+        { icon:'↗', title:'Referral Program', desc:'Give ₹500, get ₹500. 208 referrals this month.', meta:'View referrals →' }
+      ],
+      content: [
+        { icon:'▤', title:'Homepage Sections', desc:'Hero, Best Sellers, Ingredient story & 10 more blocks.', meta:'Reorder & edit →' },
+        { icon:'✎', title:'Journal / Blog', desc:'18 published, 3 drafts. Rich editor with SEO controls.', meta:'Write article →' },
+        { icon:'❖', title:'Ingredient Pages', desc:'6 botanical stories with clinical data & imagery.', meta:'Edit pages →' },
+        { icon:'?', title:'FAQ Manager', desc:'24 questions across 5 categories.', meta:'Manage FAQ →' },
+        { icon:'▣', title:'Announcement Bar', desc:'"Complimentary gift wrapping" — live sitewide.', meta:'Edit banner →' },
+        { icon:'▢', title:'Popups & Banners', desc:'Newsletter popup · 6.2% capture rate.', meta:'Configure →' }
+      ],
+      reviews: [
+        { icon:'★', title:'Pending Approval', desc:'5 reviews awaiting moderation. Avg. rating 4.9.', meta:'Review now →' },
+        { icon:'✓', title:'Featured Reviews', desc:'8 reviews pinned to product pages.', meta:'Manage featured →' },
+        { icon:'↩', title:'Replies', desc:'3 customer questions awaiting a response.', meta:'Reply →' },
+        { icon:'▤', title:'Ratings Analytics', desc:'4.9 average across 12,004 reviews.', meta:'View breakdown →' }
+      ],
+      reports: [
+        { icon:'▤', title:'Sales Reports', desc:'Daily, weekly & monthly revenue breakdowns.', meta:'Export CSV / PDF →' },
+        { icon:'❖', title:'Inventory Reports', desc:'Stock levels, reorder points & valuations.', meta:'Export →' },
+        { icon:'₹', title:'Tax Reports', desc:'GST-ready statements by state & period.', meta:'Export →' },
+        { icon:'☺', title:'Customer Reports', desc:'Cohorts, LTV & retention analysis.', meta:'Export →' },
+        { icon:'✦', title:'Marketing Reports', desc:'Campaign & coupon performance.', meta:'Export →' }
+      ],
+      media: [
+        { icon:'▦', title:'Product Photography', desc:'842 images · 12 folders · optimised.', meta:'Open library →' },
+        { icon:'▶', title:'Videos', desc:'34 assets · transformation & UGC reels.', meta:'Open →' },
+        { icon:'⬆', title:'Bulk Upload', desc:'Drag & drop with auto-optimisation.', meta:'Upload →' },
+        { icon:'📄', title:'Documents', desc:'COAs, lab reports & certificates.', meta:'Open →' }
+      ],
+      settings: [
+        { icon:'⚙', title:'General & Branding', desc:'Logo, typography, colours & navigation.', meta:'Configure →' },
+        { icon:'▤', title:'Shipping & Taxes', desc:'Zones, rates & GST configuration.', meta:'Configure →' },
+        { icon:'₹', title:'Payment Methods', desc:'Razorpay, UPI, cards & COD.', meta:'Configure →' },
+        { icon:'✉', title:'Email Templates', desc:'Order, shipping & marketing emails.', meta:'Edit →' },
+        { icon:'☺', title:'Roles & Permissions', desc:'7 roles · 14 team members.', meta:'Manage →' },
+        { icon:'🔒', title:'Security & API', desc:'2FA, API keys & backups.', meta:'Configure →' }
+      ]
+    };
+    const genericCards = genericMap[s.route] || [];
+
+    // MARKETING
+    const mktStats = [
+      { label:'Active campaigns', value:'12' },
+      { label:'Redemptions (30d)', value:'4,120' },
+      { label:'Discount revenue', value:'₹18.4L' },
+      { label:'Gift-card balance', value:'₹2.1L' }
+    ];
+    const dstatus = (ok) => ok ? ['#6E7B3D', gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)')] : [t.dim, gp('rgba(0,0,0,0.05)','rgba(255,255,255,0.06)')];
+    const D = [
+      ['FESTIVE20','Percentage','20% off','2,140 uses','₹8.4L',true,'Active'],
+      ['WELCOME500','Fixed amount','₹500 off','1,032 uses','₹5.1L',true,'Active'],
+      ['RITUAL3','Bundle','Buy 2 get 1','488 uses','₹2.9L',true,'Active'],
+      ['SUMMER15','Percentage','15% off','—','—',false,'Scheduled'],
+      ['DIWALI25','Percentage','25% off','3,890 uses','₹12.2L',false,'Expired']
+    ];
+    const discounts = D.map(d => { const [c, b] = dstatus(d[5]); return { code:d[0], type:d[1], value:d[2], used:d[3], revenue:d[4], status:d[6], color:c, bg:b }; });
+    const mktCards = [
+      { icon:'✉', title:'Email Campaigns', desc:'Next: "The Niśā ritual" to 2,910 subscribers, Fri 6pm.', meta:'Edit campaign →' },
+      { icon:'↻', title:'Abandoned Cart', desc:'Recovery flow live · 18% recovery rate this month.', meta:'View flow →' },
+      { icon:'★', title:'Loyalty & Referral', desc:'1,204 Inner Circle members · 208 referrals.', meta:'Configure →' }
+    ];
+
+    // REVIEWS
+    const revStats = [
+      { label:'Average rating', value:'4.9' },
+      { label:'Pending', value:'5' },
+      { label:'This month', value:'842' },
+      { label:'Featured', value:'8' }
+    ];
+    const rst = (st) => {
+      const m = { pending:['#B0894F', gp('rgba(176,137,79,0.14)','rgba(198,166,103,0.2)'),'Pending'], approved:['#6E7B3D', gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)'),'Approved'], rejected:['#a8574a', gp('rgba(168,87,74,0.1)','rgba(168,87,74,0.2)'),'Rejected'], featured:['#B0894F', gp('rgba(176,137,79,0.14)','rgba(198,166,103,0.2)'),'★ Featured'] };
+      return m[st] || m.pending;
+    };
+    const RV = [
+      ['r1','Kavya M.','linear-gradient(150deg,#2E4034,#C6A667)','Niśā Overnight Elixir','5','A treatment, not a product. Twelve weeks in and my hairline is filling back in.','2h ago'],
+      ['r2','Rohan D.','linear-gradient(150deg,#7A5C3E,#EDE4D2)','Mūla Growth Oil','5','Worth every rupee — nothing comes close for shine and density.','5h ago'],
+      ['r3','Aisha K.','linear-gradient(150deg,#8FA396,#2E4034)','Scalp Renewal Serum','5','Ended years of flaking within a month. Elegant and effective.','1d ago'],
+      ['r4','Vikram R.','linear-gradient(150deg,#C6A667,#6E4B2A)','Deep Nourish Masque','4','Lovely masque, wish the jar were a little larger for the price.','2d ago']
+    ];
+    const modReviews = RV.map(r => {
+      const cur = s.reviewStatus[r[0]] || 'pending';
+      const [sc, sb, lbl] = rst(cur);
+      return { name:r[1], avatar:r[2], product:r[3], stars:'★★★★★'.slice(0, +r[4]) + '☆☆☆☆☆'.slice(0, 5 - +r[4]), text:r[5], date:r[6],
+        statusColor:sc, statusBg:sb, statusLabel:lbl,
+        approve:() => this.setState(x => ({ reviewStatus: { ...x.reviewStatus, [r[0]]:'approved' } })),
+        reject:() => this.setState(x => ({ reviewStatus: { ...x.reviewStatus, [r[0]]:'rejected' } })),
+        feature:() => this.setState(x => ({ reviewStatus: { ...x.reviewStatus, [r[0]]:'featured' } })) };
+    });
+
+    // CONTENT
+    const SEC = [['s1','Luxury Hero'],['s2','Trust Strip'],['s3','Best Sellers'],['s4','Shop by Concern'],['s5','Ingredient Story'],['s6','Transformation']];
+    const homeSections = SEC.map(sec => {
+      const on = s.sectionVis[sec[0]];
+      return { name:sec[1], label: on ? 'Visible' : 'Hidden',
+        color: on ? '#6E7B3D' : t.dim, bg: on ? gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)') : gp('rgba(0,0,0,0.05)','rgba(255,255,255,0.06)'),
+        toggle:() => this.setState(x => ({ sectionVis: { ...x.sectionVis, [sec[0]]: !x.sectionVis[sec[0]] } })) };
+    });
+    const bst = (st) => st === 'Published' ? ['#6E7B3D', gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)')] : [t.dim, gp('rgba(0,0,0,0.05)','rgba(255,255,255,0.06)')];
+    const CB = [['Why Bhringraj is called the king of hair','Published','Dr. Meera Nair','10 Jul'],['Building an evening hair ritual','Published','Ananya R.','04 Jul'],['The scalp is skin — treat it that way','Draft','Dr. Meera Nair','—'],['Decoding Ayurvedic doshas for hair','Draft','Team OJAS','—']];
+    const cmsBlog = CB.map(b => { const [c, bg] = bst(b[1]); return { title:b[0], status:b[1], author:b[2], date:b[3], color:c, bg }; });
+
+    // MEDIA
+    const mgrads = ['linear-gradient(150deg,#2E4034,#16281F)','linear-gradient(150deg,#7A5C3E,#4a3824)','linear-gradient(150deg,#8FA396,#5c6b60)','linear-gradient(150deg,#C6A667,#8a6f3e)','linear-gradient(150deg,#EDE4D2,#b8a67d)','linear-gradient(150deg,#3a463e,#1F3B2E)'];
+    const mnames = ['nisha-hero-01','mula-marble','scalp-vanity','gift-box-gold','ingredients-flatlay','before-after-12'];
+    const mediaTiles = Array.from({ length: 12 }, (_, i) => ({ bg: mgrads[i % mgrads.length], name: mnames[i % mnames.length] + '.jpg', size: (0.4 + (i % 5) * 0.3).toFixed(1) + ' MB' }));
+
+    // REPORTS
+    const reportCards = [
+      { icon:'▤', title:'Sales Report', desc:'Daily, weekly & monthly revenue with product breakdowns.' },
+      { icon:'❖', title:'Inventory Report', desc:'Stock levels, reorder points & valuations.' },
+      { icon:'₹', title:'Tax / GST Report', desc:'State-wise statements ready for filing.' },
+      { icon:'☺', title:'Customer Report', desc:'Cohorts, LTV & retention analysis.' },
+      { icon:'✦', title:'Marketing Report', desc:'Campaign, coupon & referral performance.' },
+      { icon:'↻', title:'Subscription Report', desc:'Active plans, churn & MRR.' }
+    ];
+
+    // SETTINGS
+    const stabs = [['general','General'],['branding','Branding'],['navigation','Navigation'],['payments','Payments'],['shipping','Shipping'],['taxes','Taxes'],['notifications','Notifications'],['emails','Email Templates'],['roles','Roles & Permissions'],['security','Security & API'],['backup','Backup & Restore']];
+    const settingsTabs = stabs.map(tb => ({ label:tb[1],
+      bg: s.settingsTab === tb[0] ? (this.state.dark ? 'rgba(198,166,103,0.14)' : '#1F3B2E') : 'transparent',
+      fg: s.settingsTab === tb[0] ? (this.state.dark ? '#C6A667' : '#F6F1E7') : t.text,
+      go:() => this.setState({ settingsTab: tb[0] }) }));
+    const settingsTitle = (stabs.find(tb => tb[0] === s.settingsTab) || stabs[0])[1];
+    const fieldMap = {
+      general: [['Store name','OJAS Ayurvedic Atelier','1/3'],['Support email','care@ojas.in','3/5'],['Currency','INR (₹)','1/2'],['Timezone','Asia/Kolkata (IST)','2/3']],
+      branding: [['Logo wordmark','OJAS','1/3'],['Tagline','Ayurvedic Atelier','3/5'],['Heading font','Cormorant Garamond','1/2'],['Body font','Manrope','2/3']],
+      shipping: [['Free-shipping threshold','₹0 (always free)','1/3'],['Standard rate','₹0','3/5'],['GST rate','18%','1/2'],['HSN code','3305','2/3']],
+      payments: [['Razorpay key','rzp_live_••••••4821','1/3'],['UPI ID','ojas@hdfcbank','3/5'],['COD','Enabled','1/2'],['Currency','INR','2/3']],
+      emails: [['Order confirmation','Active · edit template','1/3'],['Shipping update','Active · edit template','3/5'],['Abandoned cart','Active · 2 emails','1/2'],['Welcome flow','Active · ₹500 code','2/3']],
+      roles: [['Super Admin','1 member','1/3'],['Content Manager','3 members','3/5'],['Marketing Manager','2 members','1/2'],['Support Executive','5 members','2/3']],
+      security: [['Two-factor auth','Required for all','1/3'],['Session timeout','30 minutes','3/5'],['API keys','2 active','1/2'],['Last backup','Today 03:00 IST','2/3']],
+      navigation: [['Header menu','5 items','1/3'],['Footer menu','12 links','3/5'],['Announcement bar','Enabled','1/2'],['Mega menu','Off','2/3']],
+      taxes: [['GST rate','18%','1/3'],['HSN code','3305','3/5'],['Tax-inclusive pricing','Yes','1/2'],['GSTIN','32ABCDE1234F1Z5','2/3']],
+      notifications: [['Order emails','Enabled','1/3'],['Low-stock alerts','Enabled','3/5'],['Daily summary','9:00 AM IST','1/2'],['Slack webhook','Connected','2/3']],
+      backup: [['Auto-backup','Daily 03:00 IST','1/3'],['Retention','30 days','3/5'],['Last backup','Today 03:00 IST','1/2'],['Storage','AWS S3 · ap-south-1','2/3']]
+    };
+    const settingsFields = (fieldMap[s.settingsTab] || fieldMap.general).map(f => ({ label:f[0], value:f[1], span:f[2] }));
+    const palette = [
+      { name:'Forest', hex:'#1F3B2E' }, { name:'Gold', hex:'#C6A667' }, { name:'Ivory', hex:'#F6F1E7' }, { name:'Charcoal', hex:'#26241F' }, { name:'Sage', hex:'#8FA396' }, { name:'Olive', hex:'#6E7B3D' }
+    ];
+
+    // ===== TONE HELPER =====
+    const tones = {
+      good:['#6E7B3D', gp('rgba(110,123,61,0.12)','rgba(110,123,61,0.2)')],
+      warn:['#B0894F', gp('rgba(176,137,79,0.14)','rgba(198,166,103,0.2)')],
+      bad:['#a8574a', gp('rgba(168,87,74,0.1)','rgba(168,87,74,0.2)')],
+      info:['#3E6B8A', gp('rgba(62,107,138,0.12)','rgba(120,170,200,0.2)')],
+      neutral:[t.dim, gp('rgba(0,0,0,0.05)','rgba(255,255,255,0.06)')]
+    };
+    const pill = (v, tone) => { const [c, b] = tones[tone] || tones.neutral; return { pill:true, plain:false, v, color:c, bg:b }; };
+    const cell = (v) => ({ pill:false, plain:true, v });
+
+    // ===== ANALYTICS VARIANTS =====
+    const barSet = (arr) => arr.map((h, i) => ({ h: h + '%', color: i === arr.length - 1 ? t.accent : (this.state.dark ? 'rgba(198,166,103,0.35)' : '#2E4034'), label: 'W' + (i + 1) }));
+    const AN = {
+      analytics: null,
+      'an-revenue': { title:'Revenue Analytics', kpis:[['Gross revenue','₹1.84 Cr','good','▲ 18.4%'],['Net revenue','₹1.61 Cr','good','▲ 16.2%'],['Refunds','₹4.2 L','bad','▲ 2.1%'],['MRR (subscriptions)','₹28.4 L','good','▲ 9.0%']], chartTitle:'Gross revenue · last 12 weeks', bars:barSet([40,52,48,64,58,72,68,80,74,88,82,95]), listTitle:'Revenue by channel', list:[['Storefront','62%','#2E4034'],['Subscriptions','21%','#6E7B3D'],['Marketplace','11%','#C6A667'],['Retail','6%','#8FA396']] },
+      'an-traffic': { title:'Traffic Analytics', kpis:[['Sessions','214k','good','▲ 12%'],['Users','168k','good','▲ 10%'],['Bounce rate','38%','good','▼ 4%'],['Avg. session','4m 12s','good','▲ 22s']], chartTitle:'Sessions · last 12 weeks', bars:barSet([55,60,58,66,70,64,72,78,74,82,88,90]), listTitle:'Traffic sources', list:[['Organic search','42%','#2E4034'],['Direct','24%','#6E7B3D'],['Social','21%','#C6A667'],['Email','13%','#8FA396']] },
+      'an-sales': { title:'Sales Analytics', kpis:[['Orders','3,241','good','▲ 9.1%'],['Units sold','7,982','good','▲ 11%'],['Avg. order value','₹5,680','good','▲ 4.2%'],['Return rate','2.4%','good','▼ 0.3%']], chartTitle:'Orders · last 12 weeks', bars:barSet([42,50,46,58,54,66,62,70,68,76,80,86]), listTitle:'Top-selling products', list:[['Botanical Shampoo','2,210','#2E4034'],['Mūla Growth Oil','1,842','#6E7B3D'],['Deep Nourish Masque','1,310','#C6A667'],['Keśa Serum','1,120','#8FA396']] },
+      'an-product': { title:'Product Analytics', kpis:[['Active SKUs','8','info','—'],['Best margin','Niśā 68%','good','▲'],['Low stock','2 SKUs','warn','!'],['Views → cart','19%','good','▲ 1.2%']], chartTitle:'Product views · last 12 weeks', bars:barSet([48,56,52,60,64,70,66,74,78,82,80,88]), listTitle:'Revenue by category', list:[['Oils','₹64L','#2E4034'],['Serums','₹52L','#6E7B3D'],['Cleanse','₹40L','#C6A667'],['Masques','₹32L','#8FA396']] },
+      'an-customer': { title:'Customer Analytics', kpis:[['Total customers','18,402','good','▲ 6%'],['Returning rate','41%','good','▲ 2%'],['Avg. LTV','₹14,300','good','▲ 5%'],['Churn','3.1%','good','▼ 0.4%']], chartTitle:'New customers · last 12 weeks', bars:barSet([50,54,58,56,62,68,64,72,70,78,84,88]), listTitle:'Customers by segment', list:[['Loyal','44%','#2E4034'],['New','33%','#6E7B3D'],['VIP','15%','#C6A667'],['At risk','8%','#8FA396']] },
+      'an-marketing': { title:'Marketing Analytics', kpis:[['ROAS','4.2x','good','▲ 0.4'],['CAC','₹640','good','▼ ₹40'],['Email CTR','6.8%','good','▲ 0.9%'],['Coupon revenue','₹18.4L','good','▲ 12%']], chartTitle:'Attributed revenue · last 12 weeks', bars:barSet([44,48,52,58,54,62,70,68,76,74,82,90]), listTitle:'Spend by channel', list:[['Meta','38%','#2E4034'],['Google','31%','#6E7B3D'],['Email','18%','#C6A667'],['Influencer','13%','#8FA396']] }
+    };
+    const anData = AN[s.route];
+
+    // ===== GENERIC TABLES =====
+    const T = {
+      'list-categories': { title:'Categories', subtitle:'6 product categories', primary:'+ New category', filters:['All','Active','Empty'], search:'Search categories…', columns:['Category','Products','Visibility','Updated',''],
+        rows:[[cell('Oils'),cell('2'),pill('Visible','good'),cell('10 Jul'),cell('···')],[cell('Serums'),cell('2'),pill('Visible','good'),cell('08 Jul'),cell('···')],[cell('Cleanse'),cell('2'),pill('Visible','good'),cell('04 Jul'),cell('···')],[cell('Masques'),cell('1'),pill('Visible','good'),cell('01 Jul'),cell('···')],[cell('Supplements'),cell('1'),pill('Hidden','neutral'),cell('28 Jun'),cell('···')]] },
+      'list-collections': { title:'Collections', subtitle:'6 curated collections', primary:'+ New collection', filters:['All','Automated','Manual'], search:'Search collections…', columns:['Collection','Type','Products','Status',''],
+        rows:[[cell('The Signature Ritual'),cell('Manual'),cell('4'),pill('Live','good'),cell('···')],[cell('Growth & Density'),cell('Automated'),cell('5'),pill('Live','good'),cell('···')],[cell('Scalp Recovery'),cell('Automated'),cell('3'),pill('Live','good'),cell('···')],[cell('The Gifting Edit'),cell('Manual'),cell('6'),pill('Scheduled','warn'),cell('···')],[cell('Daily Essentials'),cell('Manual'),cell('4'),pill('Draft','neutral'),cell('···')]] },
+      'list-inventory': { title:'Inventory', subtitle:'Stock across 8 SKUs', primary:'Adjust stock', filters:['All','In stock','Low','Out'], search:'Search SKU…', columns:['Product','SKU','On hand','Committed','Status'],
+        rows:[[cell('Botanical Shampoo'),cell('OJ-CLN-250'),cell('340'),cell('22'),pill('In stock','good')],[cell('Deep Nourish Masque'),cell('OJ-MSQ-200'),cell('210'),cell('14'),pill('In stock','good')],[cell('Mūla Growth Oil'),cell('OJ-OIL-100'),cell('14'),cell('6'),pill('Low','warn')],[cell('Niśā Overnight Elixir'),cell('OJ-OIL-075'),cell('8'),cell('5'),pill('Low','warn')],[cell('Vita Capsules'),cell('OJ-SUP-060'),cell('0'),cell('0'),pill('Out of stock','bad')]] },
+      'list-variants': { title:'Variants', subtitle:'Sizes & bundles', primary:'+ New variant', filters:['All','Sizes','Bundles'], search:'Search variants…', columns:['Variant','Parent','Price','Stock','Status'],
+        rows:[[cell('Mūla Oil · 50ml'),cell('Mūla Growth Oil'),cell('₹1,400'),cell('88'),pill('Active','good')],[cell('Mūla Oil · 100ml'),cell('Mūla Growth Oil'),cell('₹2,400'),cell('14'),pill('Active','good')],[cell('Niśā · 75ml'),cell('Niśā Elixir'),cell('₹4,800'),cell('8'),pill('Active','good')],[cell('Ritual Trio Bundle'),cell('—'),cell('₹8,900'),cell('40'),pill('Active','good')]] },
+      'list-returns': { title:'Returns', subtitle:'3 open return requests', primary:'Export', filters:['All','Requested','In transit','Closed'], search:'Search returns…', columns:['Return','Order','Customer','Reason','Status'],
+        rows:[[cell('#RT-118'),cell('#OJ-4790'),cell('Priya S.'),cell("Didn't suit"),pill('Requested','warn')],[cell('#RT-117'),cell('#OJ-4782'),cell('Karan V.'),cell('Damaged'),pill('In transit','info')],[cell('#RT-115'),cell('#OJ-4771'),cell('Meera J.'),cell('Changed mind'),pill('Refunded','good')]] },
+      'list-refunds': { title:'Refunds', subtitle:'Processed & pending refunds', primary:'Export', filters:['All','Pending','Completed'], search:'Search refunds…', columns:['Refund','Order','Amount','Method','Status'],
+        rows:[[cell('#RF-208'),cell('#OJ-4771'),cell('₹5,600'),cell('Razorpay'),pill('Completed','good')],[cell('#RF-207'),cell('#OJ-4760'),cell('₹2,400'),cell('UPI'),pill('Completed','good')],[cell('#RF-206'),cell('#OJ-4755'),cell('₹8,000'),cell('Card'),pill('Pending','warn')]] },
+      'list-segments': { title:'Customer Segments', subtitle:'Auto & manual segments', primary:'+ New segment', filters:['All','Automated','Manual'], search:'Search segments…', columns:['Segment','Members','Avg. LTV','Type',''],
+        rows:[[cell('VIP · ₹1L+ LTV'),cell('412'),cell('₹1,84,000'),cell('Automated'),cell('···')],[cell('Loyal · 5+ orders'),cell('2,140'),cell('₹68,000'),cell('Automated'),cell('···')],[cell('New · < 30 days'),cell('3,880'),cell('₹4,200'),cell('Automated'),cell('···')],[cell('At risk · 90d dormant'),cell('1,204'),cell('₹22,000'),cell('Automated'),cell('···')]] },
+      'list-coupons': { title:'Coupons', subtitle:'Discount codes', primary:'+ Create coupon', filters:['All','Active','Scheduled','Expired'], search:'Search codes…', columns:['Code','Type','Value','Used','Status'],
+        rows:[[cell('FESTIVE20'),cell('Percentage'),cell('20% off'),cell('2,140'),pill('Active','good')],[cell('WELCOME500'),cell('Fixed'),cell('₹500 off'),cell('1,032'),pill('Active','good')],[cell('RITUAL3'),cell('Bundle'),cell('Buy 2 get 1'),cell('488'),pill('Active','good')],[cell('SUMMER15'),cell('Percentage'),cell('15% off'),cell('—'),pill('Scheduled','warn')],[cell('DIWALI25'),cell('Percentage'),cell('25% off'),cell('3,890'),pill('Expired','neutral')]] },
+      'list-giftcards': { title:'Gift Cards', subtitle:'₹2.1L outstanding balance', primary:'+ Issue gift card', filters:['All','Active','Redeemed'], search:'Search cards…', columns:['Card','Issued','Balance','Recipient','Status'],
+        rows:[[cell('GC-8842'),cell('₹5,000'),cell('₹2,400'),cell('kavya@mail.com'),pill('Active','good')],[cell('GC-8841'),cell('₹2,000'),cell('₹0'),cell('rohan@mail.com'),pill('Redeemed','neutral')],[cell('GC-8840'),cell('₹10,000'),cell('₹10,000'),cell('gift@mail.com'),pill('Active','good')]] },
+      'list-email': { title:'Email Campaigns', subtitle:'Broadcasts & flows', primary:'+ New campaign', filters:['All','Sent','Scheduled','Draft'], search:'Search campaigns…', columns:['Campaign','Audience','Open rate','CTR','Status'],
+        rows:[[cell('The Niśā ritual'),cell('2,910'),cell('—'),cell('—'),pill('Scheduled','warn')],[cell('July new arrivals'),cell('16,400'),cell('38%'),cell('6.8%'),pill('Sent','good')],[cell('Welcome flow'),cell('Automated'),cell('52%'),cell('11%'),pill('Live','good')],[cell('Winback · 90d'),cell('1,204'),cell('—'),cell('—'),pill('Draft','neutral')]] },
+      'list-push': { title:'Push Notifications', subtitle:'Web & app pushes', primary:'+ New push', filters:['All','Sent','Scheduled'], search:'Search pushes…', columns:['Title','Segment','Sent','CTR','Status'],
+        rows:[[cell('Your ritual is back in stock'),cell('Waitlist'),cell('842'),cell('14%'),pill('Sent','good')],[cell('Flash: 20% off oils'),cell('All'),cell('16,400'),cell('9%'),pill('Sent','good')],[cell('New journal entry'),cell('Subscribers'),cell('—'),cell('—'),pill('Scheduled','warn')]] },
+      'list-testimonials': { title:'Testimonials', subtitle:'Storefront social proof', primary:'+ Add testimonial', filters:['All','Featured','Hidden'], search:'Search testimonials…', columns:['Author','Quote','Placement','Status',''],
+        rows:[[cell('Ananya R.'),cell('For the first time in a decade…'),cell('Homepage'),pill('Featured','warn'),cell('···')],[cell('Kavya M.'),cell('A treatment, not a product.'),cell('PDP'),pill('Featured','warn'),cell('···')],[cell('Rohan D.'),cell('Worth every rupee.'),cell('Reviews'),pill('Visible','good'),cell('···')]] },
+      'list-faqs': { title:'FAQs', subtitle:'24 questions · 5 categories', primary:'+ New question', filters:['All','Product','Shipping','Returns'], search:'Search FAQs…', columns:['Question','Category','Views','Status',''],
+        rows:[[cell('Are products suitable for all hair types?'),cell('Product'),cell('4,120'),pill('Published','good'),cell('···')],[cell('How quickly will I see results?'),cell('Product'),cell('3,880'),pill('Published','good'),cell('···')],[cell('What is your returns policy?'),cell('Returns'),cell('2,140'),pill('Published','good'),cell('···')],[cell('Do you ship internationally?'),cell('Shipping'),cell('1,960'),pill('Draft','neutral'),cell('···')]] },
+      'list-redirects': { title:'Redirect Manager', subtitle:'301 & 302 redirects', primary:'+ New redirect', filters:['All','301','302'], search:'Search paths…', columns:['From','To','Type','Hits',''],
+        rows:[[cell('/old-shop'),cell('/shop'),pill('301','info'),cell('1,204'),cell('···')],[cell('/nisa'),cell('/product/nisha-elixir'),pill('301','info'),cell('842'),cell('···')],[cell('/sale'),cell('/collections'),pill('302','warn'),cell('420'),cell('···')]] },
+      'list-subscribers': { title:'Newsletter Subscribers', subtitle:'2,910 active subscribers', primary:'Export CSV', filters:['All','Subscribed','Unsubscribed'], search:'Search email…', columns:['Email','Source','Joined','Status',''],
+        rows:[[cell('kavya.m@mail.com'),cell('Popup'),cell('10 Jul'),pill('Subscribed','good'),cell('···')],[cell('rohan.d@mail.com'),cell('Checkout'),cell('08 Jul'),pill('Subscribed','good'),cell('···')],[cell('aisha.k@mail.com'),cell('Footer'),cell('04 Jul'),pill('Subscribed','good'),cell('···')],[cell('old@mail.com'),cell('Import'),cell('12 Jun'),pill('Unsubscribed','neutral'),cell('···')]] },
+      'list-tickets': { title:'Support Tickets', subtitle:'4 open tickets', primary:'+ New ticket', filters:['All','Open','Pending','Closed'], search:'Search tickets…', columns:['Ticket','Customer','Subject','Priority','Status'],
+        rows:[[cell('#ST-512'),cell('Priya S.'),cell('Where is my order?'),pill('High','bad'),pill('Open','warn')],[cell('#ST-511'),cell('Karan V.'),cell('Wrong item received'),pill('High','bad'),pill('Open','warn')],[cell('#ST-509'),cell('Meera J.'),cell('Subscription pause'),pill('Low','neutral'),pill('Pending','info')],[cell('#ST-505'),cell('Arjun N.'),cell('Ingredient query'),pill('Low','neutral'),pill('Closed','good')]] },
+      'list-contact': { title:'Contact Form Submissions', subtitle:'Concierge inbox', primary:'Export', filters:['All','New','Replied'], search:'Search messages…', columns:['Name','Email','Subject','Received','Status'],
+        rows:[[cell('Divya P.'),cell('divya@mail.com'),cell('Bulk order enquiry'),cell('2h ago'),pill('New','warn')],[cell('Sameer T.'),cell('sameer@mail.com'),cell('Press request'),cell('6h ago'),pill('New','warn')],[cell('Nalini R.'),cell('nalini@mail.com'),cell('Stockist enquiry'),cell('1d ago'),pill('Replied','good')]] },
+      'list-adminusers': { title:'Admin Users', subtitle:'14 team members · 7 roles', primary:'+ Invite user', filters:['All','Active','Invited'], search:'Search users…', columns:['User','Email','Role','Last active','Status'],
+        rows:[[cell('Dr. Meera Nair'),cell('meera@ojas.in'),cell('Super Admin'),cell('Now'),pill('Active','good')],[cell('Ananya Rao'),cell('ananya@ojas.in'),cell('Content Manager'),cell('12m ago'),pill('Active','good')],[cell('Team OJAS'),cell('growth@ojas.in'),cell('Marketing Manager'),cell('2h ago'),pill('Active','good')],[cell('New Hire'),cell('hire@ojas.in'),cell('Support Executive'),cell('—'),pill('Invited','warn')]] },
+      'list-activity': { title:'Activity Logs', subtitle:'Team actions', primary:'Export', filters:['All','Products','Orders','Settings'], search:'Search activity…', columns:['User','Action','Target','When',''],
+        rows:[[cell('Meera N.'),cell('Updated price'),cell('Niśā Elixir'),cell('9:14 AM'),cell('')],[cell('Ananya R.'),cell('Published article'),cell('Bhringraj king…'),cell('8:50 AM'),cell('')],[cell('Growth'),cell('Created coupon'),cell('FESTIVE20'),cell('Yesterday'),cell('')],[cell('Meera N.'),cell('Fulfilled order'),cell('#OJ-4821'),cell('Yesterday'),cell('')]] },
+      'list-audit': { title:'Audit Logs', subtitle:'Security-sensitive events', primary:'Export', filters:['All','Auth','Roles','API'], search:'Search audit…', columns:['Event','Actor','IP','When','Result'],
+        rows:[[cell('Sign in'),cell('meera@ojas.in'),cell('49.36.x.x'),cell('9:02 AM'),pill('Success','good')],[cell('Role changed'),cell('meera@ojas.in'),cell('49.36.x.x'),cell('8:40 AM'),pill('Success','good')],[cell('API key created'),cell('growth@ojas.in'),cell('103.21.x.x'),cell('Yesterday'),pill('Success','good')],[cell('Failed sign in'),cell('unknown'),cell('185.7.x.x'),cell('2d ago'),pill('Blocked','bad')]] },
+      'list-sysnotif': { title:'System Notifications', subtitle:'Platform alerts', primary:'Mark all read', filters:['All','Unread','Alerts'], search:'Search notifications…', columns:['Type','Message','When','Status',''],
+        rows:[[pill('Alert','bad'),cell('Vita Capsules out of stock'),cell('1h ago'),pill('Unread','warn'),cell('')],[pill('Payment','info'),cell('Payout of ₹6.2L settled'),cell('3h ago'),pill('Unread','warn'),cell('')],[pill('System','neutral'),cell('Backup completed'),cell('Today 03:00'),pill('Read','good'),cell('')],[pill('Security','info'),cell('New admin user invited'),cell('Yesterday'),pill('Read','good'),cell('')]] }
+    };
+    const tableData = T[s.route] ? { ...T[s.route], filterChips: T[s.route].filters.map((f, i) => ({ label:f, active:i===0 })) } : null;
+
+    // ===== ORDER DETAIL =====
+    const orderDetail = {
+      id:'#OJ-4821', date:'12 Jul 2026, 09:14 IST', payment:pill('Paid','good'), status:pill('Fulfilled','good'),
+      customer:{ name:'Kavya Menon', email:'kavya.m@mail.com', phone:'+91 98••• ••210' },
+      address:'14 Marine Drive, Fort Kochi, Kerala 682001, India',
+      items:[ { name:'Niśā Overnight Elixir', sku:'OJ-OIL-075', qty:1, price:'₹4,800', accent:'#2E4034' }, { name:'Botanical Shampoo', sku:'OJ-CLN-250', qty:1, price:'₹2,000', accent:'#4A6B57' }, { name:'Mūla Growth Oil', sku:'OJ-OIL-100', qty:0.5, price:'₹1,200', accent:'#6E4B2A' } ],
+      subtotal:'₹8,000', shipping:'Complimentary', total:'₹8,000',
+      timeline:[ ['Order placed','12 Jul, 09:14',true], ['Payment confirmed','12 Jul, 09:15',true], ['Packed & sealed','12 Jul, 14:02',true], ['Shipped','13 Jul, 08:20',true], ['Delivered','Expected 15 Jul',false] ].map((r,i,a)=>({ label:r[0], time:r[1], dot:r[2]?'#C6A667':'#e6ddca', ring:r[2]?'#C6A667':(i===a.findIndex(x=>!x[2])?'#1F3B2E':'#e6ddca'), line:i<a.length-1?(r[2]?'#C6A667':t.line):'transparent', textColor:r[2]?t.text:t.dim }))
+    };
+
+    // ===== CUSTOMER DETAIL =====
+    const customerDetail = {
+      name:'Nisha Iyer', email:'nisha.i@mail.com', phone:'+91 90••• ••418', joined:'Member since Mar 2024', segment:pill('VIP','warn'),
+      stats:[['Orders','14'],['Lifetime value','₹1,84,200'],['Avg. order','₹13,157'],['Reward points','2,840']],
+      orders:[ [cell('#OJ-4817'),cell('11 Jul'),cell('₹11,200'),pill('Fulfilled','good')], [cell('#OJ-4712'),cell('28 Jun'),cell('₹8,900'),pill('Fulfilled','good')], [cell('#OJ-4655'),cell('12 Jun'),cell('₹5,600'),pill('Fulfilled','good')] ],
+      notes:'Prefers unscented formulas. Gifted a magnetic box on last order — mention in concierge calls.'
+    };
+
+    // ===== PRODUCT FORM =====
+    const productForm = {
+      title: s.route === 'form-editproduct' ? 'Edit Product' : 'Create Product',
+      isEdit: s.route === 'form-editproduct',
+      fields:[['Product name','Niśā Overnight Elixir','1/3'],['Handle / URL','nisha-overnight-elixir','3/5'],['Category','Oils','1/2'],['Status','Active','2/3']],
+      pricing:[['Price','₹4,800'],['Compare-at','₹5,900'],['Cost','₹1,540'],['SKU','OJ-OIL-075']],
+      inventory:[['On hand','8'],['Low-stock alert','10'],['Barcode','890••••075'],['Weight','120 g']],
+      variants:[['75 ml','₹4,800','8 in stock'],['150 ml','₹8,400','—']]
+    };
+    // ===== BLOG FORM =====
+    const blogForm = {
+      title: s.route === 'form-editblog' ? 'Edit Article' : 'Create Article',
+      isEdit: s.route === 'form-editblog',
+      fields:[['Title','Why Bhringraj is called the king of hair','1/3'],['Slug','bhringraj-king','3/5'],['Category','Ingredients','1/2'],['Author','Dr. Meera Nair','2/3']]
+    };
+
+    return {
+      t, navGroups, pageTitle: this.TITLES[s.route] || (tableData ? tableData.title : (anData ? anData.title : 'Dashboard')),
+      sidebarLeft: s.sidebarOpen ? '0px' : '-260px',
+      isAnalyticsView: !!anData, anData: anData || AN['an-revenue'],
+      isTable: !!tableData, tableData: tableData || T['list-categories'],
+      isOrderDetail: s.route === 'detail-order', orderDetail,
+      isCustomerDetail: s.route === 'detail-customer', customerDetail,
+      isProductForm: s.route === 'form-createproduct' || s.route === 'form-editproduct', productForm,
+      isBlogForm: s.route === 'form-createblog' || s.route === 'form-editblog', blogForm,
+      isHeroForm: s.route === 'form-hero', isSeoForm: s.route === 'form-seo', isProfile: s.route === 'form-profile',
+      toast: s.toast, confirm: s.confirm, hasConfirm: !!s.confirm,
+      showToastSave: () => this.showToast('Changes saved ✦'),
+      showToastCreate: () => this.showToast('Created successfully ✦'),
+      askDelete: () => this.askConfirm('Delete this item?', 'This action cannot be undone. The item will be permanently removed.', true),
+      askConfirmSave: () => this.askConfirm('Publish changes?', 'These changes will go live on the storefront immediately.', false),
+      confirmProceed: () => { const danger = s.confirm && s.confirm.danger; this.closeConfirm(); this.showToast(danger ? 'Deleted ✦' : 'Published ✦'); },
+      closeConfirm: () => this.closeConfirm(),
+      toggleTheme: () => this.setState(x => ({ dark: !x.dark })),
+      toggleSidebar: () => this.setState(x => ({ sidebarOpen: !x.sidebarOpen })),
+      isOverview: s.route === 'overview', isProducts: s.route === 'products',
+      isOrders: s.route === 'orders', isCustomers: s.route === 'customers',
+      isAnalytics: s.route === 'analytics',
+      isMarketing: s.route === 'marketing', isReviews: s.route === 'reviews',
+      isContent: s.route === 'content', isMedia: s.route === 'media',
+      isReports: s.route === 'reports', isSettings: s.route === 'settings',
+      goOrders: () => this.go('orders'), goProducts: () => this.go('products'),
+      goMarketing: () => this.go('marketing'), goContent: () => this.go('content'),
+      goCustomers: () => this.go('customers'), goOrderDetail: () => this.go('detail-order'), goCustomerDetail: () => this.go('detail-customer'),
+      kpis, chartBars, traffic, orders, lowStock, adminProducts,
+      orderStats, ordersFull, custStats, customers,
+      anStats, funnel, catBars, heat,
+      mktStats, discounts, mktCards, revStats, modReviews,
+      homeSections, cmsBlog, mediaTiles, reportCards,
+      settingsTabs, settingsTitle, settingsFields, palette
+    };
+  }
+}
+</script>
+</body>
+</html>

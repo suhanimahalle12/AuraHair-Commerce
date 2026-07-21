@@ -8,10 +8,10 @@ beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
   process.env.MONGODB_URI = mongod.getUri("ojas-storefront-test");
   process.env.NEXTAUTH_SECRET = "test-secret-at-least-16-chars";
-  const { connectDb } = await import("@/lib/db");
+  const { connectDb } = await import("@backend/lib/db");
   await connectDb();
   // Text indexes must exist before $text queries in a fresh in-memory DB.
-  const models = await import("@/models");
+  const models = await import("@backend/models");
   await Promise.all([
     models.ProductModel.init(),
     models.BlogPostModel.init(),
@@ -25,7 +25,7 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
-  const models = await import("@/models");
+  const models = await import("@backend/models");
   await Promise.all([
     models.ProductModel.deleteMany({}),
     models.ConcernModel.deleteMany({}),
@@ -64,7 +64,7 @@ function productDoc(overrides: Record<string, unknown>) {
 
 describe("search", () => {
   it("finds products, posts and faqs by text; ingredients by prefix", async () => {
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     await models.ProductModel.create(
       productDoc({ name: "Brahmi & Bhringraj Ritual Oil", slug: "p1", format: "oil", shortDescription: "For hair fall" }),
     );
@@ -145,7 +145,7 @@ describe("ritual regimen assembly", () => {
 
 describe("rewards redemption", () => {
   it("converts points into a single-use flat coupon and debits the balance atomically", async () => {
-    const models = await import("@/models");
+    const models = await import("@backend/models");
     await models.SettingsModel.create({
       loyalty: { pointsPer100Rupees: 5, redeemPaisePerPoint: 100, tiers: [] },
     });

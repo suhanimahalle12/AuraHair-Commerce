@@ -8,7 +8,7 @@ beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
   process.env.MONGODB_URI = mongod.getUri("ojas-pricing-test");
   process.env.NEXTAUTH_SECRET = "test-secret-at-least-16-chars";
-  const { connectDb } = await import("@/lib/db");
+  const { connectDb } = await import("@backend/lib/db");
   await connectDb();
 });
 
@@ -18,7 +18,7 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
-  const { CouponModel, CouponRedemptionModel, LoyaltyAccountModel } = await import("@/models");
+  const { CouponModel, CouponRedemptionModel, LoyaltyAccountModel } = await import("@backend/models");
   await Promise.all([
     CouponModel.deleteMany({}),
     CouponRedemptionModel.deleteMany({}),
@@ -53,7 +53,7 @@ describe("shipping rates", () => {
 
 describe("coupon validation", () => {
   async function makeCoupon(overrides: Record<string, unknown> = {}) {
-    const { CouponModel } = await import("@/models");
+    const { CouponModel } = await import("@backend/models");
     return CouponModel.create({
       code: "TESTCODE",
       type: "percent",
@@ -101,7 +101,7 @@ describe("coupon validation", () => {
     await makeCoupon({ active: false });
     expect((await validateCoupon("TESTCODE", ctx)).valid).toBe(false);
 
-    const { CouponModel } = await import("@/models");
+    const { CouponModel } = await import("@backend/models");
     await CouponModel.deleteMany({});
     await makeCoupon({ endsAt: new Date(Date.now() - 1000) });
     expect((await validateCoupon("TESTCODE", ctx)).valid).toBe(false);
@@ -117,7 +117,7 @@ describe("coupon validation", () => {
 
   it("enforces per-user usage limits across user id and email", async () => {
     const coupon = await makeCoupon({ usageLimitPerUser: 1 });
-    const { CouponRedemptionModel } = await import("@/models");
+    const { CouponRedemptionModel } = await import("@backend/models");
     const { validateCoupon } = await import("@/lib/checkout/pricing");
 
     const userId = new Types.ObjectId();
@@ -150,7 +150,7 @@ describe("coupon validation", () => {
 
   it("restricts tier-perk coupons to the right loyalty tier", async () => {
     await makeCoupon({ eligibleTiers: ["luminary"] });
-    const { LoyaltyAccountModel } = await import("@/models");
+    const { LoyaltyAccountModel } = await import("@backend/models");
     const { validateCoupon } = await import("@/lib/checkout/pricing");
     const ctx = { subtotalPaise: 400_000 };
 
