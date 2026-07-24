@@ -34,10 +34,6 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith("/account")) {
     const isPublic = PUBLIC_ACCOUNT_PATHS.has(pathname);
-    if (isPublic && token) {
-      // Already signed in — no reason to see login/register.
-      return NextResponse.redirect(new URL("/account", request.url));
-    }
     if (!isPublic && !token) {
       const login = new URL("/account/login", request.url);
       login.searchParams.set("callbackUrl", pathname);

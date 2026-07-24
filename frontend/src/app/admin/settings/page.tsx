@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ResourceManager } from "@/components/admin/ResourceManager";
 import {
   AButton,
   AField,
   AInput,
-  ASelect,
   AToggle,
   RupeeInput,
   StatusChip,
@@ -319,8 +319,24 @@ function AdminUsers() {
   );
 }
 
-export default function SettingsAdminPage() {
-  const [tab, setTab] = useState<"store" | "shipping" | "users">("store");
+function SettingsAdminPageInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const validTabs = ["store", "shipping", "users"] as const;
+  type Tab = (typeof validTabs)[number];
+  const urlTab = (validTabs as readonly string[]).includes(searchParams.get("tab") ?? "")
+    ? (searchParams.get("tab") as Tab)
+    : "store";
+  const [tab, setTabState] = useState<Tab>(urlTab);
+
+  // Keep the tab in sync with ?tab= so the sidebar dropdown can deep-link here.
+  useEffect(() => setTabState(urlTab), [urlTab]);
+
+  function setTab(t: Tab) {
+    setTabState(t);
+    router.replace(`/admin/settings?tab=${t}`, { scroll: false });
+  }
+
   const tabs = [
     { key: "store", label: "Store & payments" },
     { key: "shipping", label: "Shipping & tax" },
@@ -351,5 +367,13 @@ export default function SettingsAdminPage() {
       </div>
       {tab === "store" ? <StoreSettings /> : tab === "shipping" ? <ShippingAndTax /> : <AdminUsers />}
     </div>
+  );
+}
+
+export default function SettingsAdminPage() {
+  return (
+    <Suspense>
+      <SettingsAdminPageInner />
+    </Suspense>
   );
 }

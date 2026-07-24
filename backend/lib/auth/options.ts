@@ -104,8 +104,25 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     async session({ session, token }) {
-      if (token.id) session.user.id = token.id;
-      if (token.role) session.user.role = token.role;
+      if (token.id) {
+        // JWT sessions outlive the database: a user deleted (seed:reset,
+        // admin removal) or deactivated after sign-in would otherwise keep a
+        // fully working session and write orders/loyalty records against a
+        // ghost id. Re-check the DB on every session read and sign them out.
+        try {
+          await connectDb();
+          const dbUser = await UserModel.findById(token.id).select("role active").lean();
+          if (!dbUser || dbUser.active === false) {
+            return { ...session, user: undefined } as unknown as typeof session;
+          }
+          session.user.id = token.id;
+          // Role comes from the DB, not the token — demotions apply immediately.
+          session.user.role = dbUser.role;
+        } catch (err) {
+          logger.error({ err }, "session user re-validation failed");
+          return { ...session, user: undefined } as unknown as typeof session;
+        }
+      }
       return session;
     },
   },

@@ -6,6 +6,7 @@
     "predev": "node ../scripts/sync-env.mjs",
     "dev": "next dev -p 8000",
     "build": "next build",
-    "start": "next start -p 8000"
+    "start": "next start -p 8000",
+    "dev:db": "npm --prefix .. run dev:db"
   }
 }

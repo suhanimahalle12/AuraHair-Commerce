@@ -18,8 +18,25 @@ import { ImagesEditor, type EditableImage } from "@/components/admin/ImagesEdito
 import { ProductPicker } from "@/components/admin/ProductPicker";
 import { RichText } from "@/components/admin/RichText";
 import { SeoFields } from "@/components/admin/SeoFields";
+import { BottleIllustration } from "@/components/ui/BottleIllustration";
 import { useToast } from "@/components/ui/ToastProvider";
 import { formatPaise } from "@/lib/money";
+
+const FORMAT_LABELS: Record<string, string> = {
+  oil: "Hair oil",
+  shampoo: "Cleanser",
+  serum: "Serum",
+  "scalp-treatment": "Scalp treatment",
+  "hair-mask": "Masque",
+};
+
+const FORMAT_ACCENTS: Record<string, string> = {
+  oil: "#2E4034",
+  shampoo: "#5C6E5A",
+  serum: "#C6A667",
+  "scalp-treatment": "#4A5E48",
+  "hair-mask": "#3a463e",
+};
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- admin document editing
 type Doc = Record<string, any>;
@@ -101,7 +118,10 @@ export default function ProductsAdminPage() {
   const { toast } = useToast();
   const [items, setItems] = useState<Doc[]>([]);
   const [status, setStatus] = useState("");
-  const [query, setQuery] = useState("");
+  // Seeded from ?q= so the admin topbar's global search lands here pre-filtered.
+  const [query, setQuery] = useState(() =>
+    typeof window === "undefined" ? "" : (new URLSearchParams(window.location.search).get("q") ?? ""),
+  );
   const [editing, setEditing] = useState<Doc | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -116,6 +136,14 @@ export default function ProductsAdminPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // Sidebar's "Create Product" deep-links here with ?new=1 so it opens
+  // straight into a blank editor instead of just landing on the list.
+  useEffect(() => {
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("new") === "1") {
+      setEditing(emptyProduct());
+    }
+  }, []);
 
   async function openEditor(id?: string) {
     if (!id) return setEditing(emptyProduct());
@@ -220,7 +248,16 @@ export default function ProductsAdminPage() {
                         <div className="relative h-11 w-9 shrink-0 overflow-hidden bg-oj-sand/40">
                           <Image src={p.images[0].url} alt="" fill sizes="36px" className="object-cover" />
                         </div>
-                      ) : null}
+                      ) : (
+                        <div className="relative h-11 w-9 shrink-0 flex items-end justify-center bg-oj-sand/20 rounded-md pb-1 scale-[0.8]">
+                          <BottleIllustration
+                            accent={FORMAT_ACCENTS[p.format] ?? "#1F3B2E"}
+                            nameDisplay={p.name.split(" ")[0] ?? p.name}
+                            subtitleDisplay={FORMAT_LABELS[p.format] ?? p.format}
+                            size="sm"
+                          />
+                        </div>
+                      )}
                       <span className="font-body text-sm font-600 text-oj-forest">{p.name}</span>
                     </div>
                   </td>

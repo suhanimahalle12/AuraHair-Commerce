@@ -2,15 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { registerSchema } from "@/lib/validation/auth";
 import { FormAlert, SubmitButton, TextField } from "@/components/auth/FormControls";
 import type { ApiErrorBody } from "@/lib/api";
 
 export default function RegisterPage() {
-  const router = useRouter();
-
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -49,12 +46,11 @@ export default function RegisterPage() {
           password: parsed.data.password,
           redirect: false,
         });
-        if (result?.ok) {
-          router.push("/account");
-          router.refresh();
-        } else {
-          router.push("/account/login");
-        }
+        // Full-page navigation, not router.push + router.refresh: the refresh
+        // races the push (last RSC response wins) and can strand the user on a
+        // silent page. A hard navigation also guarantees every server
+        // component renders with the fresh session cookie.
+        window.location.assign(result?.ok ? "/" : "/account/login");
         return;
       }
 

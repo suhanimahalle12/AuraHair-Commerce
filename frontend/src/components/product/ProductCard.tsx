@@ -133,6 +133,11 @@ export function ProductCard({
             {multiVariant ? "From " : ""}
             {formatPaise(product.minPricePaise)}
           </span>
+          {product.compareAtPricePaise && product.compareAtPricePaise > product.minPricePaise ? (
+            <span className="font-body text-[13px] text-oj-ink/40 line-through">
+              {formatPaise(product.compareAtPricePaise)}
+            </span>
+          ) : null}
         </div>
       </Link>
 

@@ -107,6 +107,8 @@ export interface ProductCardData {
   ratingAvg: number;
   ratingCount: number;
   minPricePaise: number;
+  /** Default variant's compare-at (MRP) — strikethrough on cards when higher than price. */
+  compareAtPricePaise: number | null;
   defaultSku: string | null;
   defaultVariantAvailable: boolean;
   variantCount: number;
@@ -145,6 +147,7 @@ export function toProductCard(product: LeanCardProduct): ProductCardData {
     ratingAvg: product.ratingAvg,
     ratingCount: product.ratingCount,
     minPricePaise,
+    compareAtPricePaise: defaultVariant?.compareAtPricePaise ?? null,
     defaultSku: defaultVariant?.sku ?? null,
     defaultVariantAvailable: defaultVariant
       ? defaultVariant.stockOnHand - defaultVariant.stockReserved > 0
@@ -399,4 +402,10 @@ export const getFaqs = cache(async () => {
 export const getPolicy = cache(async (slug: string) => {
   await connectDb();
   return PolicyPageModel.findOne({ slug }).lean();
+});
+
+/** Footer policy nav — every policy page the owner creates, no hardcoding. */
+export const getPolicyLinks = cache(async () => {
+  await connectDb();
+  return PolicyPageModel.find({}).select("title slug").sort({ title: 1 }).lean();
 });

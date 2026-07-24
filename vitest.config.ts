@@ -13,9 +13,13 @@ export default defineConfig({
     minWorkers: 1,
   },
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-      "@backend": path.resolve(__dirname, "./backend"),
-    },
+    // Mirror the root tsconfig paths (post-split layout): @/lib and @/models
+    // live under backend/, @backend/* addresses the backend app root.
+    alias: [
+      { find: /^@\/lib\//, replacement: path.resolve(__dirname, "./backend/lib") + "/" },
+      { find: /^@\/models\//, replacement: path.resolve(__dirname, "./backend/models") + "/" },
+      { find: /^@\//, replacement: path.resolve(__dirname, "./backend/src") + "/" },
+      { find: /^@backend\//, replacement: path.resolve(__dirname, "./backend") + "/" },
+    ],
   },
 });

@@ -175,7 +175,14 @@ export default async function ProductPage({ params }: PageProps) {
             </div>
             {/* Rating */}
             <div className="mt-4 flex items-center gap-3">
-              <span className="text-oj-gold-light tracking-[2px]">★★★★★</span>
+              <span className="tracking-[2px]" role="img" aria-label={`${product.ratingAvg.toFixed(1)} out of 5 stars`}>
+                <span className="text-oj-gold-light">
+                  {"★".repeat(Math.min(5, Math.max(0, Math.round(product.ratingAvg))))}
+                </span>
+                <span className="text-oj-forest/20">
+                  {"★".repeat(5 - Math.min(5, Math.max(0, Math.round(product.ratingAvg))))}
+                </span>
+              </span>
               <span className="font-body text-[13px] text-oj-ink/60">
                 {product.ratingAvg.toFixed(1)} · {product.ratingCount} reviews
               </span>
@@ -301,6 +308,7 @@ export default async function ProductPage({ params }: PageProps) {
       {/* ── Reviews section ─────────────────────────────────────────────── */}
       <ReviewSection
         productName={product.name}
+        productSlug={product.slug}
         ratingAvg={product.ratingAvg}
         ratingCount={product.ratingCount}
         reviews={reviews}

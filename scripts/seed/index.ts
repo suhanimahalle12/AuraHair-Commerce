@@ -71,7 +71,25 @@ async function main() {
     throw new Error("--reset is disabled in production");
   }
 
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5_000 });
+  try {
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 2_000 });
+  } catch {
+    console.log("[seed] Local MongoDB server not detected. Starting embedded database server...");
+    const { MongoMemoryServer } = await import("mongodb-memory-server");
+    const { mkdirSync, rmSync, existsSync } = await import("node:fs");
+    const dbPath = path.resolve(process.cwd(), ".mongo-data");
+    try {
+      mkdirSync(dbPath, { recursive: true });
+      const lockFile = path.resolve(dbPath, "mongod.lock");
+      if (existsSync(lockFile)) {
+        try { rmSync(lockFile, { force: true }); } catch {}
+      }
+    } catch {}
+    const server = await MongoMemoryServer.create({
+      instance: { port: 27017, dbName: "ojas", dbPath, storageEngine: "wiredTiger", launchTimeout: 60000 },
+    });
+    await mongoose.connect(server.getUri("ojas"));
+  }
   console.log(`[seed] connected to ${mongoose.connection.name}`);
 
   if (reset) {

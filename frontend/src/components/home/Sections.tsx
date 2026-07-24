@@ -594,8 +594,8 @@ function TransformationSection({ section }: { section: HomepageSection }) {
           </div>
           <blockquote className="mt-9 border-l-2 border-oj-gold-light pl-5">
             <p className="font-display text-[22px] italic leading-[1.4] text-oj-forest">
-              "For the first time in a decade my parting has filled in. It feels like a treatment,
-              not a product."
+              &ldquo;For the first time in a decade my parting has filled in. It feels like a
+              treatment, not a product.&rdquo;
             </p>
             <footer className="mt-4 font-body text-[12px] uppercase tracking-[0.1em] text-oj-ink/50">
               Ananya R. · Verified Ritual Member
@@ -617,8 +617,10 @@ function FounderSection({ section }: { section: HomepageSection }) {
         <EyebrowLabel dark>Our Story</EyebrowLabel>
         <Reveal>
           <blockquote className="font-display font-400 leading-[1.34] text-oj-sand text-[clamp(26px,3.4vw,42px)]">
-            "{section.body ||
-              "I grew up watching my grandmother temper oils on a slow flame in Kerala. OJAS is that inheritance — the same botanicals, held to the standard of a modern laboratory."}"
+            &ldquo;
+            {section.body ||
+              "I grew up watching my grandmother temper oils on a slow flame in Kerala. OJAS is that inheritance — the same botanicals, held to the standard of a modern laboratory."}
+            &rdquo;
           </blockquote>
         </Reveal>
         <Reveal delay={0.15} className="mt-10 flex flex-col items-center gap-4">

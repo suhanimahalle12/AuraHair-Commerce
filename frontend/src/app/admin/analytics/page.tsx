@@ -40,7 +40,7 @@ export default function AnalyticsAdminPage() {
   }));
 
   return (
-    <div className="flex flex-col gap-8">
+    <div id="overview" className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-500 text-oj-forest">Analytics</h1>
@@ -71,7 +71,7 @@ export default function AnalyticsAdminPage() {
         ))}
       </div>
 
-      <section aria-label="Revenue trend" className="border border-oj-forest/15 bg-white/40 p-6">
+      <section id="revenue" aria-label="Revenue trend" className="border border-oj-forest/15 bg-white/40 p-6">
         <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Revenue trend (₹)</h2>
         <div style={{ width: "100%", height: 280 }}>
           <ResponsiveContainer>
@@ -93,7 +93,7 @@ export default function AnalyticsAdminPage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section aria-label="Top products" className="border border-oj-forest/15 bg-white/40 p-6">
+        <section id="top-products" aria-label="Top products" className="border border-oj-forest/15 bg-white/40 p-6">
           <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Top products (all time)</h2>
           <div style={{ width: "100%", height: 260 }}>
             <ResponsiveContainer>
@@ -107,7 +107,7 @@ export default function AnalyticsAdminPage() {
           </div>
         </section>
 
-        <section aria-label="Ratings" className="border border-oj-forest/15 bg-white/40 p-6">
+        <section id="ratings" aria-label="Ratings" className="border border-oj-forest/15 bg-white/40 p-6">
           <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Ratings distribution</h2>
           <div style={{ width: "100%", height: 260 }}>
             <ResponsiveContainer>
@@ -123,7 +123,7 @@ export default function AnalyticsAdminPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section aria-label="Coupon performance" className="border border-oj-forest/15 bg-white/40 p-6">
+        <section id="coupons" aria-label="Coupon performance" className="border border-oj-forest/15 bg-white/40 p-6">
           <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Coupon performance</h2>
           {data.couponReport.length === 0 ? (
             <p className="font-body text-sm text-oj-ink/75">No coupon redemptions yet.</p>
@@ -150,7 +150,7 @@ export default function AnalyticsAdminPage() {
           )}
         </section>
 
-        <section aria-label="Order pipeline" className="border border-oj-forest/15 bg-white/40 p-6">
+        <section id="pipeline" aria-label="Order pipeline" className="border border-oj-forest/15 bg-white/40 p-6">
           <h2 className="mb-4 font-display text-xl font-500 text-oj-forest">Order pipeline (all time)</h2>
           <ul className="flex flex-col gap-2">
             {data.statusBreakdown.map((s) => (

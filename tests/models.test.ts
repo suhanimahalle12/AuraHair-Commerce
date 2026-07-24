@@ -67,6 +67,7 @@ describe("Mongoose schemas (Phase 0 smoke, real in-memory MongoDB)", () => {
         "Review",
         "Settings",
         "ShippingMethod",
+        "SupportTicket",
         "SystemPageSeo",
         "TaxRule",
         "User",

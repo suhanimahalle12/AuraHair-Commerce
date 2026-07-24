@@ -1,61 +1,107 @@
 import Link from "next/link";
-import { NewsletterForm } from "@/components/layout/NewsletterForm";
+
+/**
+ * Footer per the reference UI (OJAS Storefront.dc.html): brand column with
+ * blurb + circular social chips, then Shop / Atelier / Support link groups,
+ * and a bottom bar with the © line and quick policy links. Policy links are
+ * live from the DB — owner-created policies appear without a deploy.
+ */
 
 interface FooterProps {
   storeName: string;
   social: { instagram?: string; facebook?: string; youtube?: string; x?: string; pinterest?: string };
+  /** Live policy pages from the DB — newly created policies appear without a deploy. */
+  policyLinks: { label: string; href: string }[];
 }
 
 const SHOP_LINKS = [
-  { label: "All products", href: "/shop" },
+  { label: "All Rituals", href: "/shop" },
   { label: "Collections", href: "/collections" },
-  { label: "Hair concerns", href: "/concerns" },
-  { label: "Ingredients", href: "/ingredients" },
-  { label: "The Ritual quiz", href: "/ritual" },
+  { label: "Shop by Concern", href: "/concerns" },
+  { label: "Routine Builder", href: "/ritual" },
+  { label: "Recently Viewed", href: "/recently-viewed" },
 ];
 
 const ATELIER_LINKS = [
+  { label: "Ingredients", href: "/ingredients" },
   { label: "Journal", href: "/journal" },
   { label: "Rewards", href: "/rewards" },
-  { label: "Track order", href: "/track-order" },
-  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
-const POLICY_LINKS = [
-  { label: "Privacy", href: "/policies/privacy" },
-  { label: "Terms", href: "/policies/terms" },
-  { label: "Refunds", href: "/policies/refund" },
-  { label: "Returns", href: "/policies/returns" },
-  { label: "Shipping", href: "/policies/shipping" },
+const SOCIAL_CHIPS: { key: keyof FooterProps["social"]; label: string; name: string }[] = [
+  { key: "instagram", label: "Ig", name: "Instagram" },
+  { key: "facebook", label: "Fb", name: "Facebook" },
+  { key: "youtube", label: "Yt", name: "YouTube" },
+  { key: "x", label: "X", name: "X" },
+  { key: "pinterest", label: "Pi", name: "Pinterest" },
 ];
 
-export function Footer({ storeName, social }: FooterProps) {
-  const socialLinks = [
-    { label: "Instagram", href: social.instagram },
-    { label: "Facebook", href: social.facebook },
-    { label: "YouTube", href: social.youtube },
-    { label: "X", href: social.x },
-    { label: "Pinterest", href: social.pinterest },
-  ].filter((s): s is { label: string; href: string } => Boolean(s.href));
+function FooterGroup({
+  heading,
+  links,
+}: {
+  heading: string;
+  links: { label: string; href: string }[];
+}) {
+  return (
+    <nav aria-label={heading}>
+      <p className="mb-4.5 font-body text-[11px] font-600 uppercase tracking-[0.2em] text-oj-gold-light">
+        {heading}
+      </p>
+      <ul className="flex flex-col gap-3">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link
+              href={l.href}
+              className="font-body text-sm font-300 text-oj-sand/70 transition-colors hover:text-oj-gold-light"
+            >
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export function Footer({ storeName, social, policyLinks }: FooterProps) {
+  const socialChips = SOCIAL_CHIPS.map((c) => ({ ...c, href: social[c.key] })).filter(
+    (c): c is (typeof SOCIAL_CHIPS)[number] & { href: string } => Boolean(c.href),
+  );
+
+  const supportLinks = [
+    { label: "FAQ", href: "/faq" },
+    { label: "Track Order", href: "/track-order" },
+    ...policyLinks,
+  ];
+
+  // Reference bottom bar shows three quick policy links (Privacy · Terms · Shipping).
+  const bottomLinks = policyLinks.slice(0, 3);
 
   return (
-    <footer className="bg-oj-forest-deep text-oj-sand">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col gap-5">
-          <p className="font-display text-2xl font-500 uppercase tracking-[0.34em]">{storeName}</p>
-          <p className="max-w-xs font-body text-sm font-300 leading-relaxed text-oj-sand/70">
-            Small-batch Ayurvedic haircare from the Bengaluru atelier. Cold-infused, honestly
-            claimed, slowly made.
+    <footer className="bg-oj-forest-deep text-oj-sand/80">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-10 pt-[clamp(48px,7vw,84px)] md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div>
+          <p className="pl-[0.32em] font-display text-[30px] font-500 uppercase leading-none tracking-[0.32em] text-oj-cream">
+            {storeName}
           </p>
-          <div className="flex flex-wrap gap-4">
-            {socialLinks.map((s) => (
+          <p className="mt-1 pl-[0.4em] font-body text-[9px] font-500 uppercase tracking-[0.4em] text-oj-gold-light">
+            Ayurvedic Atelier
+          </p>
+          <p className="mt-5 max-w-[280px] font-body text-sm font-300 leading-[1.7] text-oj-sand/70">
+            Small-batch Ayurvedic haircare, composed in the Bengaluru atelier and held to a modern
+            clinical standard.
+          </p>
+          <div className="mt-5 flex gap-3.5">
+            {socialChips.map((s) => (
               <a
-                key={s.label}
+                key={s.key}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-sand/70 transition-colors hover:text-oj-gold-light"
+                aria-label={s.name}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-oj-gold-light/35 font-body text-xs text-oj-gold-light transition-colors hover:border-oj-gold-light hover:bg-oj-gold-light/10"
               >
                 {s.label}
               </a>
@@ -63,63 +109,27 @@ export function Footer({ storeName, social }: FooterProps) {
           </div>
         </div>
 
-        <nav aria-label="Shop">
-          <p className="mb-5 font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold-light">
-            Shop
-          </p>
-          <ul className="flex flex-col gap-3">
-            {SHOP_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="font-body text-sm font-300 text-oj-sand/80 transition-colors hover:text-oj-gold-light">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="The atelier">
-          <p className="mb-5 font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold-light">
-            The atelier
-          </p>
-          <ul className="flex flex-col gap-3">
-            {ATELIER_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="font-body text-sm font-300 text-oj-sand/80 transition-colors hover:text-oj-gold-light">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex flex-col gap-5">
-          <p className="font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold-light">
-            Letters from the atelier
-          </p>
-          <p className="font-body text-sm font-300 text-oj-sand/70">
-            One considered email a month. No noise, ever.
-          </p>
-          <NewsletterForm source="footer" dark />
-        </div>
+        <FooterGroup heading="Shop" links={SHOP_LINKS} />
+        <FooterGroup heading="Atelier" links={ATELIER_LINKS} />
+        <FooterGroup heading="Support" links={supportLinks} />
       </div>
 
-      <div className="border-t border-oj-sand/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-center sm:flex-row sm:text-left">
-          <nav aria-label="Policies" className="flex flex-wrap justify-center gap-5">
-            {POLICY_LINKS.map((l) => (
+      <div className="border-t border-oj-gold-light/18">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-center sm:flex-row sm:text-left">
+          <p className="font-body text-xs text-oj-sand/60">
+            © {new Date().getFullYear()} {storeName} Ayurvedic Atelier · Made in India
+          </p>
+          <nav aria-label="Policies" className="flex flex-wrap justify-center gap-4">
+            {bottomLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="font-body text-[11px] font-500 uppercase tracking-[0.18em] text-oj-sand/80 transition-colors hover:text-oj-gold-light"
+                className="font-body text-xs text-oj-sand/60 transition-colors hover:text-oj-gold-light"
               >
                 {l.label}
               </Link>
             ))}
           </nav>
-          <p className="font-body text-[11px] tracking-[0.08em] text-oj-sand/80">
-            UPI · Visa · Mastercard · Cash on delivery
-          </p>
         </div>
       </div>
     </footer>

@@ -22,8 +22,11 @@ import type { NextConfig } from "next";
 // env here — single source of truth, no duplicated secrets across dirs.
 loadEnvConfig(path.resolve(process.cwd(), ".."));
 
+const BACKEND_ORIGIN = process.env.BACKEND_ORIGIN || "http://localhost:8000";
+
 const frontendConfig: NextConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: path.resolve(process.cwd(), ".."),
 
   // Frontend server components import shared code (models, lib, db) from
   // ../backend, which lives outside this app's directory. Next blocks
@@ -51,7 +54,15 @@ const frontendConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: "http://localhost:8000/api/:path*",
+        destination: `${BACKEND_ORIGIN}/api/:path*`,
+      },
+      {
+        // Admin image uploads are written by the backend process to ITS
+        // public/uploads dir (local-disk dev fallback in lib/storage.ts).
+        // The browser requests them from this app's origin, so proxy them
+        // through — without this, every uploaded image 404s on the client.
+        source: "/uploads/:path*",
+        destination: `${BACKEND_ORIGIN}/uploads/:path*`,
       },
     ];
   },

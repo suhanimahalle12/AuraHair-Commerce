@@ -2,15 +2,14 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { loginSchema } from "@/lib/validation/auth";
 import { FormAlert, SubmitButton, TextField } from "@/components/auth/FormControls";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") ?? "/account";
+  const callbackUrl = searchParams.get("callbackUrl");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,8 +41,19 @@ function LoginForm() {
         redirect: false,
       });
       if (result?.ok) {
-        router.push(callbackUrl);
-        router.refresh();
+        // Full-page navigation, not router.push + router.refresh: the refresh
+        // races the push (last RSC response wins) and can strand the user on a
+        // silent login page. A hard navigation also guarantees every server
+        // component renders with the fresh session cookie.
+        let destination = callbackUrl ?? "/";
+        if (!callbackUrl) {
+          // No explicit destination: admins land in the panel, customers on home.
+          const sessionRes = await fetch("/api/auth/session");
+          const session = (await sessionRes.json()) as { user?: { role?: string } };
+          if (session?.user?.role === "admin") destination = "/admin";
+        }
+        window.location.assign(destination);
+        return;
       } else {
         setFormError("That email and password don't match our records.");
       }
@@ -94,7 +104,7 @@ function LoginForm() {
 
       <button
         type="button"
-        onClick={() => signIn("google", { callbackUrl })}
+        onClick={() => signIn("google", { callbackUrl: callbackUrl ?? "/" })}
         className="flex w-full items-center justify-center gap-3 rounded-sm border border-oj-forest/25 bg-[#FBF8F1] py-3.5 font-body text-sm font-600 text-oj-forest transition-colors hover:bg-oj-cream hover:border-oj-forest/40"
       >
         <svg width="18" height="18" viewBox="0 0 24 24">

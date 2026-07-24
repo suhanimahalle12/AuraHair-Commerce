@@ -49,6 +49,59 @@ body {
   font-family: var(--font-body);
 }
 
+/* ── Admin theme (reference: OJAS Admin.dc.html THEMES object) ─────────────
+   The admin shell + dashboard are styled against these variables so the
+   header's light/dark toggle can restyle the whole panel at once. */
+.admin-theme {
+  --a-bg: #f1ebdd;
+  --a-side: #fbf8f1;
+  --a-card: #fbf8f1;
+  --a-line: rgba(31, 59, 46, 0.12);
+  --a-text: #22201c;
+  --a-dim: #8a887e;
+  --a-gold: #b0894f;
+  --a-accent: #c6a667;
+  --a-track: #e6ddca;
+  --a-active-bg: #1f3b2e;
+  --a-active-fg: #f6f1e7;
+  --a-hover: rgba(31, 59, 46, 0.06);
+  --a-bar: #2e4034;
+  background-color: var(--a-bg);
+  color: var(--a-text);
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+.admin-theme[data-theme="dark"] {
+  --a-bg: #12211a;
+  --a-side: #16281f;
+  --a-card: #1b2f26;
+  --a-line: rgba(198, 166, 103, 0.16);
+  --a-text: #ede4d2;
+  --a-dim: #8fa396;
+  --a-gold: #c6a667;
+  --a-accent: #c6a667;
+  --a-track: rgba(255, 255, 255, 0.08);
+  --a-active-bg: rgba(198, 166, 103, 0.14);
+  --a-active-fg: #c6a667;
+  --a-hover: rgba(198, 166, 103, 0.08);
+  --a-bar: rgba(198, 166, 103, 0.35);
+  /* Remap the brand tokens inside the admin so inner pages (tables, forms)
+     built on oj-* utilities stay legible on the dark surfaces. */
+  --color-oj-cream: #12211a;
+  --color-oj-forest: #ede4d2;
+  --color-oj-forest-deep: #16281f;
+  --color-oj-ink: #ede4d2;
+  --color-oj-gold-text: #c6a667;
+  --color-oj-sand: #e8dfc8;
+}
+.admin-theme[data-theme="dark"] .bg-white\/40,
+.admin-theme[data-theme="dark"] .bg-white\/30,
+.admin-theme[data-theme="dark"] .bg-white\/60,
+.admin-theme[data-theme="dark"] .bg-\[\#FBF8F1\] {
+  background-color: var(--a-card);
+}
+
 ::selection {
   background-color: var(--oj-gold-light);
   color: var(--oj-forest-deep);

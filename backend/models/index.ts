@@ -33,6 +33,7 @@ export * from "./HomepageSection";
 export * from "./Announcement";
 export * from "./NewsletterSubscriber";
 export * from "./ContactSubmission";
+export * from "./SupportTicket";
 export * from "./AuditLog";
 export * from "./Counter";
 export * from "./Settings";

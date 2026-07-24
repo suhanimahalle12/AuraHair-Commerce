@@ -10,6 +10,7 @@ import {
   FaqModel,
   HomepageSectionModel,
   IngredientModel,
+  NewsletterSubscriberModel,
   PolicyPageModel,
   RedirectModel,
   ShippingMethodModel,
@@ -201,6 +202,12 @@ const redirectCreate = z.object({
   note: z.string().max(300).optional(),
 });
 
+const newsletterSubscriberCreate = z.object({
+  email: z.string().email(),
+  source: z.string().max(60).optional(),
+  unsubscribedAt: z.coerce.date().optional().nullable(),
+});
+
 const taxRuleCreate = z.object({
   name: z.string().min(2).max(80),
   rateBps: z.number().int().min(0).max(10_000),
@@ -319,6 +326,14 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
     listSelect: "fromPath toPath statusCode active note updatedAt",
     listSort: { updatedAt: -1 },
     searchFields: ["fromPath", "toPath"],
+  }),
+  "newsletter-subscribers": resource({
+    model: NewsletterSubscriberModel,
+    entityType: "NewsletterSubscriber",
+    createSchema: newsletterSubscriberCreate,
+    listSelect: "email source unsubscribedAt createdAt",
+    listSort: { createdAt: -1 },
+    searchFields: ["email", "source"],
   }),
   "tax-rules": resource({
     model: TaxRuleModel,

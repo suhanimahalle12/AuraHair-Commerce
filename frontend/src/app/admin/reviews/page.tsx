@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AButton, ASelect, ATextArea, StatusChip, useAdminApi } from "@/components/admin/kit";
 import { useToast } from "@/components/ui/ToastProvider";
 
@@ -147,8 +148,20 @@ function QATab() {
   );
 }
 
-export default function ReviewsAdminPage() {
-  const [tab, setTab] = useState<"reviews" | "qa">("reviews");
+function ReviewsAdminPageInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const urlTab = searchParams.get("tab") === "qa" ? "qa" : "reviews";
+  const [tab, setTabState] = useState<"reviews" | "qa">(urlTab);
+
+  // Keep the tab in sync with ?tab= so the sidebar dropdown can deep-link here.
+  useEffect(() => setTabState(urlTab), [urlTab]);
+
+  function setTab(t: "reviews" | "qa") {
+    setTabState(t);
+    router.replace(`/admin/reviews?tab=${t}`, { scroll: false });
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -173,5 +186,13 @@ export default function ReviewsAdminPage() {
       </div>
       {tab === "reviews" ? <ReviewsTab /> : <QATab />}
     </div>
+  );
+}
+
+export default function ReviewsAdminPage() {
+  return (
+    <Suspense>
+      <ReviewsAdminPageInner />
+    </Suspense>
   );
 }

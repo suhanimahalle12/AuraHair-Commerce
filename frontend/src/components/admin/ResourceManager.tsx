@@ -72,6 +72,15 @@ export function ResourceManager({
     void load();
   }, [load]);
 
+  // A sidebar entry can deep-link straight into "new" (e.g. Content/CMS →
+  // Create Blog → /admin/cms/journal?new=1) instead of just landing on the list.
+  useEffect(() => {
+    if (creatable && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("new") === "1") {
+      setEditing({ _id: "", ...emptyDoc() });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function openEditor(id?: string) {
     if (!id) {
       setEditing({ _id: "", ...emptyDoc() });

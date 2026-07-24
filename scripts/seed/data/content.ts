@@ -332,7 +332,7 @@ export const homepageSections: SeedHomepageSection[] = [
   },
   {
     type: "why-choose-us",
-    order: 5,
+    order: 9,
     title: "Why OJAS",
     config: {
       ojasList: [
@@ -353,14 +353,14 @@ export const homepageSections: SeedHomepageSection[] = [
   },
   {
     type: "ingredient-tabs",
-    order: 6,
+    order: 5,
     title: "Potent by nature",
     subtitle: "Bhringraj from monsoon Karnataka. Amla from winter Pratapgarh. Meet the herbs.",
     cta: { label: "The ingredient library", href: "/ingredients" },
   },
   {
     type: "ritual-steps",
-    order: 7,
+    order: 6,
     title: "Four steps to renewal",
     config: {
       steps: [
@@ -373,13 +373,13 @@ export const homepageSections: SeedHomepageSection[] = [
   },
   {
     type: "transformation",
-    order: 8,
+    order: 7,
     title: "Visible density in twelve weeks",
     subtitle: "In a consumer study of 240 participants using the Mūla ritual twice weekly.",
   },
   {
     type: "founder",
-    order: 9,
+    order: 8,
     title: "A chemist's apology to her grandmother",
     body: "OJAS began when formulation chemist Meera Iyer finally tested her grandmother's hair oil in the lab she worked in — and found the old method preserved what her industry boiled away. The atelier is her apology, and her proof.",
     cta: { label: "Our story", href: "/journal/the-case-for-slow-oil" },

@@ -8,7 +8,7 @@
  * Data persists in .mongo-data/ between runs.
  * With Docker available, prefer: docker compose up -d
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { MongoMemoryServer } from "mongodb-memory-server";
 
@@ -16,14 +16,34 @@ async function main() {
   const dbPath = path.resolve(process.cwd(), ".mongo-data");
   mkdirSync(dbPath, { recursive: true });
 
-  const server = await MongoMemoryServer.create({
-    instance: {
-      port: 27017,
-      dbName: "ojas",
-      dbPath,
-      storageEngine: "wiredTiger",
-    },
-  });
+  const lockFile = path.resolve(dbPath, "mongod.lock");
+  if (existsSync(lockFile)) {
+    try {
+      rmSync(lockFile, { force: true });
+    } catch { }
+  }
+
+  let server: MongoMemoryServer;
+  try {
+    server = await MongoMemoryServer.create({
+      instance: {
+        port: 27017,
+        dbName: "ojas",
+        dbPath,
+        storageEngine: "wiredTiger",
+        launchTimeout: 10000,
+        args: ["--logpath", path.resolve(dbPath, "mongod.log")],
+      },
+    });
+  } catch {
+    console.warn("[dev-db] Port 27017 unavailable — starting database fallback on dynamic port...");
+    server = await MongoMemoryServer.create({
+      instance: {
+        dbName: "ojas",
+        launchTimeout: 30000,
+      },
+    });
+  }
 
   console.log(`[dev-db] MongoDB running at ${server.getUri()} (data: ${dbPath})`);
   console.log("[dev-db] Press Ctrl+C to stop.");

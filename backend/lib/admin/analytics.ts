@@ -46,8 +46,10 @@ export async function getAnalytics(rangeDays = 30): Promise<AnalyticsSummary> {
         },
         { $sort: { _id: 1 } },
       ]),
-      UserModel.countDocuments({ role: "customer" }),
-      UserModel.countDocuments({ role: "customer", createdAt: { $gte: cutoff } }),
+      // Customer accounts use role "client" (backend/models/User.ts USER_ROLES);
+      // "customer" matched nothing and reported 0 customers forever.
+      UserModel.countDocuments({ role: "client" }),
+      UserModel.countDocuments({ role: "client", createdAt: { $gte: cutoff } }),
       OrderModel.aggregate<{ _id: string; units: number; revenue: number }>([
         { $match: { status: { $in: SETTLED } } },
         { $unwind: "$items" },

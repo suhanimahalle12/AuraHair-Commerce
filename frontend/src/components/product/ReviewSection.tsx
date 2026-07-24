@@ -1,4 +1,16 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { WriteReviewForm } from "@/components/product/WriteReviewForm";
+
+/** Actual star rendering (★★★☆☆ for 3) instead of a hardcoded ★★★★★ string. */
+function Stars({ rating, className }: { rating: number; className: string }) {
+  const filled = Math.min(5, Math.max(0, Math.round(rating)));
+  return (
+    <span role="img" aria-label={`${rating.toFixed(1)} out of 5 stars`} className={className}>
+      <span className="text-oj-gold-light">{"★".repeat(filled)}</span>
+      <span className="text-oj-forest/20">{"★".repeat(5 - filled)}</span>
+    </span>
+  );
+}
 
 interface ReviewData {
   _id: unknown;
@@ -11,6 +23,7 @@ interface ReviewData {
 
 interface ReviewSectionProps {
   productName: string;
+  productSlug: string;
   ratingAvg: number;
   ratingCount: number;
   reviews: ReviewData[];
@@ -22,6 +35,7 @@ interface ReviewSectionProps {
  */
 export function ReviewSection({
   productName,
+  productSlug,
   ratingAvg,
   ratingCount,
   reviews,
@@ -62,6 +76,7 @@ export function ReviewSection({
               : "Kept rituals"}
           </h2>
         </div>
+        <WriteReviewForm slug={productSlug} />
       </div>
 
       {ratingCount > 0 ? (
@@ -71,7 +86,7 @@ export function ReviewSection({
             <div className="font-display text-[clamp(56px,8vw,84px)] leading-none text-oj-forest">
               {ratingAvg.toFixed(1)}
             </div>
-            <div className="mt-1.5 text-oj-gold-light tracking-[3px] text-[18px]">★★★★★</div>
+            <Stars rating={ratingAvg} className="mt-1.5 block tracking-[3px] text-[18px]" />
             <div className="mt-2 font-body text-[13px] text-oj-ink/50">
               Based on {ratingCount} verified reviews
             </div>
@@ -98,7 +113,7 @@ export function ReviewSection({
               <Reveal key={String(review._id)}>
                 <article className="rounded-2xl border border-oj-forest/10 bg-[#FBF8F1] p-7">
                   <div className="flex items-center justify-between">
-                    <span className="text-oj-gold-light tracking-[2px] text-[14px]">★★★★★</span>
+                    <Stars rating={review.rating} className="tracking-[2px] text-[14px]" />
                     {review.verifiedPurchase ? (
                       <span className="rounded-full bg-[#EDE4D2] px-2.5 py-1 font-body text-[9px] font-700 uppercase tracking-[0.18em] text-[#6E7B3D]">
                         Verified

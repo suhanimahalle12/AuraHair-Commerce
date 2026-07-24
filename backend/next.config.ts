@@ -23,6 +23,7 @@ loadEnvConfig(path.resolve(process.cwd(), ".."));
 const backendConfig: NextConfig = {
   // No standalone output needed for dev
   reactStrictMode: true,
+  outputFileTracingRoot: path.resolve(process.cwd(), ".."),
 
   // Redirect all page requests back to the frontend on port 3000.
   // This ensures that if someone accidentally hits the backend port,
@@ -35,7 +36,9 @@ const backendConfig: NextConfig = {
         permanent: false,
       },
       {
-        source: "/((?!api|_next).*)",
+        // uploads/ is excluded: the frontend proxies /uploads/* HERE to serve
+        // admin-uploaded images from this app's public dir (lib/storage.ts).
+        source: "/((?!api|_next|uploads).*)",
         destination: "http://localhost:3000/:path*",
         permanent: false,
       },

@@ -1,4 +1,4 @@
-import { getActiveAnnouncements, getSettings } from "@/lib/catalog";
+import { getActiveAnnouncements, getPolicyLinks, getSettings } from "@/lib/catalog";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
@@ -9,7 +9,11 @@ import { Footer } from "@/components/layout/Footer";
 
 /** Global storefront shell: announcement bar, sticky header, cart drawer, footer. */
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
-  const [announcements, settings] = await Promise.all([getActiveAnnouncements(), getSettings()]);
+  const [announcements, settings, policies] = await Promise.all([
+    getActiveAnnouncements(),
+    getSettings(),
+    getPolicyLinks(),
+  ]);
 
   return (
     <ToastProvider>
@@ -20,7 +24,15 @@ export default async function StorefrontLayout({ children }: { children: React.R
           />
           <Header />
           <main className="min-h-screen bg-oj-cream">{children}</main>
-          <Footer storeName={settings?.storeName ?? "OJAS"} social={settings?.social ?? {}} />
+          <Footer
+            storeName={settings?.storeName ?? "OJAS"}
+            social={settings?.social ?? {}}
+            policyLinks={policies.map((p) => ({
+              // Reference-UI footer uses short labels: "Privacy Policy" → "Privacy".
+              label: p.title.replace(/\s+(policy|of service)$/i, ""),
+              href: `/policies/${p.slug}`,
+            }))}
+          />
           <CartDrawer />
         </WishlistProvider>
       </CartProvider>

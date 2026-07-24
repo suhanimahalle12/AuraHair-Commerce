@@ -22,10 +22,14 @@ const eslintConfig = [
   {
     ignores: [
       "node_modules/**",
+      "**/node_modules/**",
       ".next/**",
-      "next-env.d.ts",
+      "frontend/.next/**",
+      "backend/.next/**",
+      "**/next-env.d.ts",
       "out/**",
       "coverage/**",
+      "**/public/**",
       "E-commerce Platform UI/**",
     ],
   },
