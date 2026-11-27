@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- local check script, console is its UI */
 import { chromium } from "playwright";
 
 const BASE = "http://localhost:3000";

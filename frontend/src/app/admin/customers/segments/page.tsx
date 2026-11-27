@@ -342,7 +342,7 @@ export default function CustomerSegmentsAdminPage() {
             ) : segments.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-5 py-8 text-center text-oj-ink/60">
-                  No segments found. Click "+ Create Segment" to create your first customer segment.
+                  No segments found. Click &quot;+ Create Segment&quot; to create your first customer segment.
                 </td>
               </tr>
             ) : (
@@ -593,7 +593,7 @@ export default function CustomerSegmentsAdminPage() {
             <div className="flex items-center justify-between border-b border-oj-forest/15 pb-4">
               <div>
                 <h2 className="font-display text-2xl font-500 text-oj-forest">
-                  Customers in "{viewCustomerSegment.name}"
+                  Customers in &quot;{viewCustomerSegment.name}&quot;
                 </h2>
                 <p className="font-body text-xs text-oj-ink/70">
                   {viewCustomerSegment.slug} • {customerList.length} matching customer{customerList.length === 1 ? "" : "s"}

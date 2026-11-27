@@ -268,7 +268,7 @@ export default function PushNotificationsAdminPage() {
             ) : notifications.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-5 py-8 text-center text-oj-ink/60">
-                  No push notifications found. Click "+ Create Push Notification" to launch a broadcast.
+                  No push notifications found. Click &quot;+ Create Push Notification&quot; to launch a broadcast.
                 </td>
               </tr>
             ) : (

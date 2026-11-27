@@ -68,8 +68,9 @@ export const DELETE = withErrorHandling("admin/profile/sessions/delete", async (
   if (allOther) {
     // Keep only the latest session
     const sessions = await AdminSessionModel.find({ userId: user.id }).sort({ lastActiveAt: -1 });
-    if (sessions.length > 1) {
-      const keepId = sessions[0]._id;
+    const latest = sessions[0];
+    if (sessions.length > 1 && latest) {
+      const keepId = latest._id;
       await AdminSessionModel.deleteMany({ userId: user.id, _id: { $ne: keepId } });
     }
 

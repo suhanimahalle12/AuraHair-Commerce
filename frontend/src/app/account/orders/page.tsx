@@ -4,7 +4,7 @@ import { Types } from "mongoose";
 import { requireUser } from "@/lib/auth/session";
 import { connectDb } from "@backend/lib/db";
 import { formatPaise } from "@/lib/money";
-import { OrderModel, ReturnRequestModel } from "@backend/models";
+import { OrderModel, ProductModel, ReturnRequestModel } from "@backend/models";
 import { OrderActionButtons } from "@/components/account/OrderActionButtons";
 
 export const dynamic = "force-dynamic";
@@ -34,6 +34,13 @@ export default async function AccountOrdersPage() {
   ]);
 
   const returnedOrderNumbers = new Set(returnRequests.map((r) => r.orderNumber));
+
+  // Order lines store the product id; "Buy again" needs the product slug.
+  const productIds = [...new Set(orders.flatMap((o) => o.items.map((i) => String(i.product))))];
+  const products = productIds.length
+    ? await ProductModel.find({ _id: { $in: productIds } }).select("slug").lean()
+    : [];
+  const slugById = new Map(products.map((p) => [String(p._id), p.slug]));
 
   return (
     <main className="min-h-screen bg-oj-cream px-5 py-16 sm:px-8 lg:py-24">
@@ -96,7 +103,8 @@ export default async function AccountOrdersPage() {
                     email={order.email}
                     hasReturnRequest={hasReturn}
                     items={order.items.map((i) => ({
-                      name: i.name,
+                      name: i.productName,
+                      slug: slugById.get(String(i.product)) ?? null,
                       variantSku: i.variantSku,
                       quantity: i.quantity,
                       unitPricePaise: i.unitPricePaise,

@@ -18,10 +18,20 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  webServer: {
-    command: "npm start",
-    url: "http://localhost:3000/api/health",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  // Frontend (:3000) proxies /api/* to the backend (:8000); both run from
+  // their production builds (`npm run build` builds both apps).
+  webServer: [
+    {
+      command: "npm --prefix backend run start",
+      url: "http://localhost:8000/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    {
+      command: "npm --prefix frontend run start",
+      url: "http://localhost:3000/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 });

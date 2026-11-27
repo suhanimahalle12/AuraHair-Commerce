@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- standalone CLI script, console is its UI */
 import mongoose from "mongoose";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -18,7 +19,7 @@ function normalizeHeader(str: string): string {
 }
 
 function parseCsv(text: string): string[][] {
-  const cleanText = text.replace(/^[\uFEFF\uEF\uBB\uBF]+/, "");
+  const cleanText = text.replace(/^(?:\uFEFF|\u00EF\u00BB\u00BF)+/, "");
   const rows: string[][] = [];
   let field = "";
   let row: string[] = [];
@@ -72,7 +73,7 @@ async function testBulkUpload() {
 
   console.log("[Test 1] Testing CSV parsing with UTF-8 BOM...");
   const table1 = parseCsv(bomCsv);
-  const header1 = table1[0].map(normalizeHeader);
+  const header1 = (table1[0] ?? []).map(normalizeHeader);
   console.log("Parsed headers:", header1);
 
   const required = ["name", "format", "sku", "variant_label", "price_rupees", "stock"];
@@ -86,7 +87,7 @@ async function testBulkUpload() {
   const spacedCsv = " Name , Format , SKU , Variant Label , Price Rupees , Stock \n\"Neem Hair Serum\",serum,NEM-SER-50,50 ml,899,25";
   console.log("[Test 2] Testing CSV with spaced/uppercase headers...");
   const table2 = parseCsv(spacedCsv);
-  const header2 = table2[0].map(normalizeHeader);
+  const header2 = (table2[0] ?? []).map(normalizeHeader);
   console.log("Parsed headers:", header2);
 
   const missing2 = required.filter((r) => !header2.includes(r));

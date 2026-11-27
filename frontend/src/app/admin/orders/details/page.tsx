@@ -85,7 +85,7 @@ export default function OrderDetailsJumpPage() {
 
                 <div className="mt-4 pt-2">
                   <Link href={`/admin/orders/${o.orderNumber}`}>
-                    <AButton className="w-full text-center">
+                    <AButton>
                       View Dedicated Order Details →
                     </AButton>
                   </Link>

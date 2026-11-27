@@ -67,8 +67,8 @@ export default function AdminSupportPagesCMS() {
       const data = await api<{ items: SupportPageItem[]; counts: { total: number; published: number; draft: number } }>(
         `/api/admin/support-pages?${params.toString()}`
       );
-      setItems(data.items || []);
-      setCounts(data.counts || { total: 0, published: 0, draft: 0 });
+      setItems(data?.items || []);
+      setCounts(data?.counts || { total: 0, published: 0, draft: 0 });
     } catch {
       toast("Failed to load support pages.", "error");
     } finally {
@@ -205,7 +205,7 @@ export default function AdminSupportPagesCMS() {
           </p>
         </div>
 
-        <AButton onClick={openCreateModal} variant="primary">
+        <AButton onClick={openCreateModal}>
           + Create Support Page
         </AButton>
       </div>
@@ -437,10 +437,10 @@ export default function AdminSupportPagesCMS() {
               </div>
 
               <div className="flex items-center justify-end gap-3 border-t border-oj-forest/15 pt-4">
-                <AButton type="button" variant="secondary" onClick={() => setIsFormOpen(false)}>
+                <AButton type="button" tone="ghost" onClick={() => setIsFormOpen(false)}>
                   Cancel
                 </AButton>
-                <AButton type="submit" variant="primary" disabled={submitting}>
+                <AButton type="submit" disabled={submitting}>
                   {submitting ? "Saving…" : "Save Support Page"}
                 </AButton>
               </div>

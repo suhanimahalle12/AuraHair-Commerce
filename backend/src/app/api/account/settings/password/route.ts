@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth/options";
 import { connectDb } from "@backend/lib/db";
 import { jsonError, parseBody, withErrorHandling } from "@/lib/api";
 import { UserModel } from "@backend/models";
-import { comparePassword, hashPassword } from "@/lib/auth/passwords";
+import { hashPassword, verifyPassword } from "@/lib/auth/passwords";
 import { z } from "zod";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +34,7 @@ export const POST = withErrorHandling("account/settings/password", async (reques
   }
 
   if (user.passwordHash) {
-    const valid = await comparePassword(data.currentPassword, user.passwordHash);
+    const valid = await verifyPassword(data.currentPassword, user.passwordHash);
     if (!valid) {
       return jsonError(400, "invalid_current_password", "Current password is incorrect.");
     }

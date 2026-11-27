@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- standalone CLI script, console is its UI */
 import mongoose from "mongoose";
 import { existsSync } from "node:fs";
 import path from "node:path";

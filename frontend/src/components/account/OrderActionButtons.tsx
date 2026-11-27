@@ -7,6 +7,8 @@ import { RequestReturnButton } from "./RequestReturnButton";
 
 interface OrderItemPayload {
   name: string;
+  /** Product slug for re-adding to cart; null if the product no longer exists. */
+  slug: string | null;
   variantSku: string;
   quantity: number;
   unitPricePaise: number;
@@ -32,10 +34,18 @@ export function OrderActionButtons({
 
   async function handleBuyAgain() {
     try {
-      for (const item of items) {
-        await addItem(item.variantSku, item.quantity);
+      const available = items.filter((item): item is OrderItemPayload & { slug: string } => Boolean(item.slug));
+      let added = 0;
+      for (const item of available) {
+        if (await addItem(item.slug, item.variantSku, item.quantity)) added++;
       }
-      toast(`Items from Order #${orderNumber} added to your cart!`);
+      if (added === items.length) {
+        toast(`Items from Order #${orderNumber} added to your cart!`);
+      } else if (added > 0) {
+        toast(`Some items from Order #${orderNumber} are no longer available; the rest were added.`, "error");
+      } else {
+        toast("Could not add items to cart. Please try again.", "error");
+      }
     } catch {
       toast("Could not add items to cart. Please try again.", "error");
     }

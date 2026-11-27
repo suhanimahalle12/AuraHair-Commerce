@@ -101,7 +101,7 @@ export default function BackupSettingsPage() {
                   </td>
                   <td className="px-3 py-2.5 text-right flex justify-end gap-2">
                     <AButton tone="ghost" onClick={() => toast(`Downloading ${b.filename}`)}>Download</AButton>
-                    <AButton tone="secondary" onClick={() => toast(`Restore point selected for ${b.filename}`)}>Restore</AButton>
+                    <AButton tone="ghost" onClick={() => toast(`Restore point selected for ${b.filename}`)}>Restore</AButton>
                   </td>
                 </tr>
               ))}

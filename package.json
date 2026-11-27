@@ -11,7 +11,7 @@
     "dev:db": "tsx scripts/dev-db.ts",
     "seed": "tsx scripts/seed/index.ts",
     "seed:reset": "tsx scripts/seed/index.ts --reset",
-    "build": "next build",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

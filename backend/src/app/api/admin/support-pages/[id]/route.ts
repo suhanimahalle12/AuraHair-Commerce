@@ -66,7 +66,7 @@ export const PATCH = withErrorHandling("admin/support-pages/update", async (requ
   if (data.author !== undefined) page.author = data.author;
   if (data.publishedAt !== undefined) page.publishedAt = data.publishedAt ? new Date(data.publishedAt) : new Date();
 
-  if (!page.seo) page.seo = {} as any;
+  if (!page.seo) page.seo = {} as NonNullable<typeof page.seo>;
   if (data.seoTitle !== undefined) page.seo.metaTitle = data.seoTitle;
   if (data.metaDescription !== undefined) page.seo.metaDescription = data.metaDescription;
   if (data.keywords !== undefined) {

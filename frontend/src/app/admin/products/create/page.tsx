@@ -133,7 +133,7 @@ export default function CreateProductAdminPage() {
         const url = reader.result as string;
         setImages((prev) => [
           ...prev,
-          { url, alt: file.name.split(".")[0], order: prev.length },
+          { url, alt: file.name.split(".")[0] ?? file.name, order: prev.length },
         ]);
         toast(`Image ${file.name} uploaded successfully.`);
       };
@@ -189,7 +189,7 @@ export default function CreateProductAdminPage() {
   }
 
   // Save / Publish Action
-  async function submitProduct(targetStatus: "draft" | "active") {
+  async function submitProduct(targetStatus: "draft" | "active" | "archived") {
     if (!name.trim()) {
       toast("Product Name is required.", "error");
       return;

@@ -286,7 +286,7 @@ export default function EmailCampaignsAdminPage() {
             ) : campaigns.length === 0 ? (
               <tr>
                 <td colSpan={7} className="px-5 py-8 text-center text-oj-ink/60">
-                  No email campaigns found. Click "+ Create Email Campaign" to build your first broadcast.
+                  No email campaigns found. Click &quot;+ Create Email Campaign&quot; to build your first broadcast.
                 </td>
               </tr>
             ) : (
@@ -302,7 +302,7 @@ export default function EmailCampaignsAdminPage() {
                     <td className="px-5 py-4">
                       <div>
                         <span className="font-display text-base font-600 text-oj-forest">{c.name}</span>
-                        <p className="font-body text-xs text-oj-ink/70">Subject: "{c.subject}"</p>
+                        <p className="font-body text-xs text-oj-ink/70">Subject: &quot;{c.subject}&quot;</p>
                       </div>
                     </td>
                     <td className="px-5 py-4 font-body text-xs text-oj-forest font-600">

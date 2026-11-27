@@ -44,7 +44,9 @@ jobs:
 
   e2e:
     name: Playwright end-to-end
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.57's --with-deps supports this image; ubuntu-latest
+    # can move to a release it does not know yet.
+    runs-on: ubuntu-24.04
     services:
       mongo:
         image: mongo:7

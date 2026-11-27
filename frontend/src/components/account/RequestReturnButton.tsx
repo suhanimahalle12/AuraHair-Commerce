@@ -72,11 +72,11 @@ export function RequestReturnButton({ orderNumber, items }: RequestReturnButtonP
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const returnItems = items
-      .filter((i) => selectedSkus[i.variantSku] && selectedSkus[i.variantSku] > 0)
+      .filter((i) => (selectedSkus[i.variantSku] ?? 0) > 0)
       .map((i) => ({
         name: i.name,
         sku: i.variantSku,
-        qty: selectedSkus[i.variantSku],
+        qty: selectedSkus[i.variantSku] ?? 0,
         pricePaise: i.unitPricePaise,
         image: i.image ?? "",
       }));

@@ -44,7 +44,7 @@ function detectDelimiter(text: string): string {
 /** Robust CSV parser — handles quotes, custom delimiters, CRLF/LF line breaks, and BOM */
 function parseCsv(text: string): string[][] {
   // Strip UTF-8 Byte Order Mark (BOM) if present at the start of text
-  const cleanText = text.replace(/^[\uFEFF\uEF\uBB\uBF]+/, "");
+  const cleanText = text.replace(/^(?:\uFEFF|\u00EF\u00BB\u00BF)+/, "");
   const delimiter = detectDelimiter(cleanText);
 
   const rows: string[][] = [];
@@ -188,23 +188,25 @@ export const POST = withErrorHandling("admin/products/bulk", async (request: Req
         if (statusInput) existing.status = status;
         if (shortDescription) existing.shortDescription = shortDescription;
 
-        let variant = existing.variants.find((v) => v.sku === sku);
+        const variant = existing.variants.find((v) => v.sku === sku);
+        const firstVariant = existing.variants[0];
         if (variant) {
           variant.pricePaise = pricePaise;
           variant.stockOnHand = stockOnHand;
           if (variantLabel) variant.label = variantLabel;
-        } else if (existing.variants.length > 0) {
+        } else if (firstVariant) {
           // Update default variant
-          existing.variants[0].sku = sku;
-          existing.variants[0].pricePaise = pricePaise;
-          existing.variants[0].stockOnHand = stockOnHand;
-          if (variantLabel) existing.variants[0].label = variantLabel;
+          firstVariant.sku = sku;
+          firstVariant.pricePaise = pricePaise;
+          firstVariant.stockOnHand = stockOnHand;
+          if (variantLabel) firstVariant.label = variantLabel;
         } else {
           existing.variants.push({
             sku,
             label: variantLabel,
             pricePaise,
             stockOnHand,
+            stockReserved: 0,
             isDefault: true,
           });
         }

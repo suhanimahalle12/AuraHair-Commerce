@@ -32,6 +32,23 @@ interface ReturnRecord {
   refundAmountPaise: number;
 }
 
+/** Shape of /api/admin/returns items as consumed by loadReturns below. */
+type ReturnApiItem = Pick<ReturnRecord, "orderNumber" | "customerName" | "customerEmail" | "reason" | "status"> &
+  Partial<
+    Pick<
+      ReturnRecord,
+      | "customerPhone"
+      | "items"
+      | "customerNotes"
+      | "uploadedImages"
+      | "assignedStaff"
+      | "internalNotes"
+      | "timeline"
+      | "refundAmountPaise"
+      | "requestedDate"
+    >
+  > & { rmaId: string; createdAt?: string };
+
 const INITIAL_RETURNS: ReturnRecord[] = [
   {
     id: "RMA-2026-0041",
@@ -162,7 +179,7 @@ export default function OrderReturnsAdminPage() {
   const [internalNoteInput, setInternalNoteInput] = useState("");
 
   const loadReturns = useCallback(async () => {
-    const res = await api<{ items: any[] }>("/api/admin/returns");
+    const res = await api<{ items: ReturnApiItem[] }>("/api/admin/returns");
     if (res?.items && res.items.length > 0) {
       const mapped: ReturnRecord[] = res.items.map((i) => ({
         id: i.rmaId,
