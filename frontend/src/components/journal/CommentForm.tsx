@@ -39,39 +39,39 @@ export function CommentForm({ slug }: { slug: string }) {
 
   if (done) {
     return (
-      <p className="font-body text-sm text-oj-ink/70">
+      <p className="rounded-[2px] border border-oj-gold/30 bg-oj-sand/40 px-5 py-4 font-body text-[13.5px] leading-relaxed text-oj-forest">
         Thank you — your comment will appear once it clears moderation.
       </p>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex max-w-lg flex-col gap-4">
-      <label className="flex flex-col gap-1.5">
-        <span className="font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest">
+    <form onSubmit={onSubmit} noValidate className="flex max-w-lg flex-col gap-5">
+      <label className="flex flex-col gap-2">
+        <span className="font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted">
           Your name
         </span>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="border border-oj-forest/25 bg-white/60 px-4 py-3 font-body text-sm text-oj-ink outline-none focus:border-oj-gold"
+          className="rounded-[2px] border border-oj-taupe/60 bg-white px-4 py-3.5 font-body text-sm text-oj-ink outline-none transition-[border-color,box-shadow] duration-300 hover:border-oj-taupe focus:border-oj-gold focus:shadow-[0_0_0_3px_rgba(182,154,104,0.15)]"
         />
       </label>
-      <label className="flex flex-col gap-1.5">
-        <span className="font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest">
+      <label className="flex flex-col gap-2">
+        <span className="font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted">
           Your comment
         </span>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           rows={4}
-          className="border border-oj-forest/25 bg-white/60 px-4 py-3 font-body text-sm text-oj-ink outline-none focus:border-oj-gold"
+          className="rounded-[2px] border border-oj-taupe/60 bg-white px-4 py-3.5 font-body text-sm text-oj-ink outline-none transition-[border-color,box-shadow] duration-300 hover:border-oj-taupe focus:border-oj-gold focus:shadow-[0_0_0_3px_rgba(182,154,104,0.15)]"
         />
       </label>
       <button
         type="submit"
         disabled={pending}
-        className="w-fit border border-oj-forest bg-oj-forest px-6 py-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep disabled:opacity-60"
+        className="oj-wipe w-fit rounded-[2px] border border-oj-forest bg-oj-forest px-8 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? "Sending…" : "Post comment"}
       </button>

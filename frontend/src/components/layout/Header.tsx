@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -43,13 +44,13 @@ function CartButton() {
       type="button"
       aria-label={`Open cart, ${count} item${count === 1 ? "" : "s"}`}
       onClick={() => setDrawerOpen(true)}
-      className={`relative p-1 text-oj-forest transition-all duration-300 hover:text-oj-gold ${
+      className={`relative p-1 text-oj-sand transition-all duration-300 hover:text-oj-gold-light ${
         pulsing ? "scale-125" : "scale-100"
       }`}
     >
       <BagIcon />
       {count > 0 ? (
-        <span className="absolute -right-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-oj-forest px-1 font-body text-[9.5px] font-700 text-oj-cream">
+        <span className="absolute -right-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-oj-gold-light px-1 font-body text-[9px] font-700 text-oj-forest-deep">
           {count}
         </span>
       ) : null}
@@ -65,11 +66,11 @@ function WishlistButton() {
     <Link
       href="/wishlist"
       aria-label={`Wishlist, ${count} item${count === 1 ? "" : "s"}`}
-      className="relative p-1 text-oj-forest transition-colors hover:text-oj-gold"
+      className="relative p-1 text-oj-sand transition-colors duration-300 hover:text-oj-gold-light"
     >
       <HeartIcon />
       {count > 0 ? (
-        <span className="absolute -right-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-oj-gold-light px-1 font-body text-[9.5px] font-700 text-oj-forest-deep">
+        <span className="absolute -right-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-oj-sand px-1 font-body text-[9px] font-700 text-oj-forest-deep">
           {count}
         </span>
       ) : null}
@@ -80,29 +81,32 @@ function WishlistButton() {
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => setMounted(true), []);
 
   return (
-    <header className="sticky top-0 z-[60] border-b border-oj-forest/12 bg-oj-cream/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
+    <>
+      <header className="sticky top-0 z-[60] border-b border-oj-gold-light/15 bg-oj-forest-deep/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-7xl px-6 sm:px-8 lg:px-12 items-center justify-between gap-6 lg:h-[84px]">
         {/* Left: primary nav (desktop) */}
         <nav aria-label="Primary" className="hidden flex-1 lg:block">
-          <ul className="flex items-center gap-6 whitespace-nowrap">
+          <ul className="flex items-center gap-5 whitespace-nowrap xl:gap-9">
             {NAV.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`group relative font-body text-[13px] font-500 uppercase tracking-[0.08em] transition-colors duration-300 ${
-                      active ? "text-oj-gold" : "text-oj-forest hover:text-oj-gold"
+                    className={`group relative font-body text-[11px] font-500 uppercase tracking-[0.14em] xl:text-[11.5px] xl:tracking-[0.2em] transition-colors duration-300 ${
+                      active ? "text-oj-gold-light" : "text-oj-sand/85 hover:text-oj-gold-light"
                     }`}
                   >
                     {item.label}
                     <span
-                      className={`absolute -bottom-1.5 left-0 h-px bg-oj-gold transition-all duration-500 ${
+                      className={`absolute -bottom-2 left-0 h-px bg-oj-gold-light transition-all duration-500 ease-[cubic-bezier(.16,.84,.44,1)] ${
                         active ? "w-full" : "w-0 group-hover:w-full"
                       }`}
                     />
@@ -118,81 +122,91 @@ export function Header() {
           type="button"
           aria-label="Open menu"
           onClick={() => setMenuOpen(true)}
-          className="flex-1 p-1 text-left text-oj-forest lg:hidden"
+          className="flex-1 p-1 text-left text-oj-sand transition-colors hover:text-oj-gold-light lg:hidden"
         >
           <MenuIcon />
         </button>
 
         {/* Centre: wordmark + tagline */}
         <Link href="/" className="shrink-0 text-center">
-          <span className="block pl-[0.34em] font-display text-[26px] font-600 uppercase leading-none tracking-[0.34em] text-oj-forest sm:text-[30px]">
+          <span className="block pl-[0.34em] font-display text-[24px] font-500 uppercase leading-none tracking-[0.34em] text-oj-cream sm:text-[28px]">
             Ojas
           </span>
-          <span className="mt-1 block pl-[0.42em] font-body text-[8.5px] font-500 uppercase tracking-[0.42em] text-oj-gold">
+          <span className="mt-1.5 block pl-[0.42em] font-body text-[8px] font-500 uppercase tracking-[0.42em] text-oj-gold-light">
             Ayurvedic Atelier
           </span>
         </Link>
 
         {/* Right: utility icons */}
-        <div className="flex flex-1 items-center justify-end gap-4 sm:gap-5">
-          <Link href="/search" aria-label="Search" className="hidden p-1 text-oj-forest transition-colors hover:text-oj-gold lg:block">
+        <div className="flex flex-1 items-center justify-end gap-4 sm:gap-6">
+          <Link href="/search" aria-label="Search" className="hidden p-1 text-oj-sand transition-colors duration-300 hover:text-oj-gold-light lg:block">
             <SearchIcon />
           </Link>
-          <Link href="/account" aria-label="Account" className="hidden p-1 text-oj-forest transition-colors hover:text-oj-gold lg:block">
+          <Link href="/account" aria-label="Account" className="hidden p-1 text-oj-sand transition-colors duration-300 hover:text-oj-gold-light lg:block">
             <UserIcon />
           </Link>
           <WishlistButton />
           <CartButton />
         </div>
       </div>
+      </header>
 
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.div
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[75] flex flex-col bg-oj-cream p-6 lg:hidden"
-          >
-            <div className="mb-10 flex items-center justify-between">
-              <span className="pl-[0.3em] font-display text-[26px] font-600 uppercase tracking-[0.3em] text-oj-forest">
-                Ojas
-              </span>
-              <button
-                type="button"
-                aria-label="Close menu"
-                onClick={() => setMenuOpen(false)}
-                className="p-1 text-oj-forest"
-              >
-                <CloseIcon />
-              </button>
-            </div>
-            <nav aria-label="Mobile" className="overflow-y-auto">
-              <ul className="flex flex-col">
-                {[...NAV, { label: "Account", href: "/account" }, { label: "Search", href: "/search" }].map(
-                  (item, i, arr) => (
-                    <motion.li
-                      key={item.href}
-                      initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.06 * i, duration: 0.5, ease: [0.16, 0.84, 0.44, 1] }}
-                      className={i < arr.length - 1 ? "border-b border-oj-forest/10" : ""}
+      {/* Portalled to document.body: the header's backdrop-blur creates a CSS
+          containing block for `position: fixed` descendants, which would clip
+          this full-screen overlay to the header's own (72px) box instead of
+          the viewport if rendered inline. */}
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {menuOpen ? (
+                <motion.div
+                  initial={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="oj-storefront fixed inset-0 z-[75] flex flex-col bg-oj-cream p-6 lg:hidden"
+                >
+                  <div className="mb-10 flex items-center justify-between">
+                    <span className="pl-[0.3em] font-display text-[24px] font-500 uppercase tracking-[0.3em] text-oj-forest">
+                      Ojas
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Close menu"
+                      onClick={() => setMenuOpen(false)}
+                      className="p-1 text-oj-forest transition-colors hover:text-oj-gold-text"
                     >
-                      <Link
-                        href={item.href}
-                        className="block py-2.5 font-display text-[32px] font-500 text-oj-forest transition-colors hover:text-oj-gold"
-                      >
-                        {item.label}
-                      </Link>
-                    </motion.li>
-                  ),
-                )}
-              </ul>
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </header>
+                      <CloseIcon />
+                    </button>
+                  </div>
+                  <nav aria-label="Mobile" className="overflow-y-auto">
+                    <ul className="flex flex-col">
+                      {[...NAV, { label: "Account", href: "/account" }, { label: "Search", href: "/search" }].map(
+                        (item, i, arr) => (
+                          <motion.li
+                            key={item.href}
+                            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.06 * i, duration: 0.5, ease: [0.16, 0.84, 0.44, 1] }}
+                            className={i < arr.length - 1 ? "border-b border-oj-taupe/40" : ""}
+                          >
+                            <Link
+                              href={item.href}
+                              className="block py-3.5 font-display text-[30px] font-400 tracking-[0.01em] text-oj-forest transition-colors duration-300 hover:text-oj-gold-text"
+                            >
+                              {item.label}
+                            </Link>
+                          </motion.li>
+                        ),
+                      )}
+                    </ul>
+                  </nav>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
+    </>
   );
 }

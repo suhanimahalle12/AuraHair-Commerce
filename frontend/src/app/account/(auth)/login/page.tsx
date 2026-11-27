@@ -65,10 +65,10 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="font-display text-3xl font-500 text-oj-forest">Welcome back</h1>
-        <p className="mt-2 font-body text-sm font-300 text-oj-ink/70">
+        <h1 className="font-display text-[36px] font-400 leading-none text-oj-forest">Welcome back</h1>
+        <p className="mt-3 font-body text-sm font-300 leading-relaxed text-oj-muted">
           Sign in to your rituals, orders and rewards.
         </p>
       </div>
@@ -98,14 +98,14 @@ function LoginForm() {
       </form>
 
       <div className="relative flex items-center justify-center my-1">
-        <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-oj-forest/15" /></div>
-        <span className="relative bg-[#FBF8F1] px-3 font-body text-xs uppercase text-oj-ink/60 font-500">or</span>
+        <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-oj-taupe/40" /></div>
+        <span className="relative bg-white px-4 font-body text-[10.5px] font-500 uppercase tracking-[0.3em] text-oj-muted">or</span>
       </div>
 
       <button
         type="button"
         onClick={() => signIn("google", { callbackUrl: callbackUrl ?? "/" })}
-        className="flex w-full items-center justify-center gap-3 rounded-sm border border-oj-forest/25 bg-[#FBF8F1] py-3.5 font-body text-sm font-600 text-oj-forest transition-colors hover:bg-oj-cream hover:border-oj-forest/40"
+        className="flex w-full items-center justify-center gap-3 rounded-[2px] border border-oj-taupe/60 bg-white py-4 font-body text-[13px] font-500 tracking-[0.02em] text-oj-forest transition-colors duration-300 hover:border-oj-forest/50 hover:bg-oj-pearl"
       >
         <svg width="18" height="18" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -116,11 +116,11 @@ function LoginForm() {
         Continue with Google
       </button>
 
-      <div className="flex items-center justify-between font-body text-xs text-oj-ink/70">
-        <Link href="/account/forgot-password" className="underline-offset-4 transition-colors hover:text-oj-gold hover:underline">
+      <div className="flex items-center justify-between font-body text-xs text-oj-muted">
+        <Link href="/account/forgot-password" className="oj-link text-oj-forest transition-colors hover:text-oj-gold-text">
           Forgot password?
         </Link>
-        <Link href="/account/register" className="underline-offset-4 transition-colors hover:text-oj-gold hover:underline">
+        <Link href="/account/register" className="oj-link text-oj-forest transition-colors hover:text-oj-gold-text">
           Create an account
         </Link>
       </div>

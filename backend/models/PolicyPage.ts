@@ -7,7 +7,11 @@ import { getModel } from "@backend/models/registry";
 export interface PolicyPage {
   title: string;
   slug: string;
-  content: string; // rich HTML from the admin editor
+  content: string; // rich HTML / markdown from the admin editor
+  status: "published" | "draft";
+  featuredImage?: string;
+  author?: string;
+  publishedAt?: Date;
   seo: SeoAeoGeo;
   updatedBy?: Types.ObjectId;
   createdAt: Date;
@@ -27,6 +31,10 @@ const PolicyPageSchema = new Schema<PolicyPage>(
       index: true,
     },
     content: { type: String, default: "" },
+    status: { type: String, enum: ["published", "draft"], default: "published", index: true },
+    featuredImage: { type: String, default: "" },
+    author: { type: String, default: "OJAS Editorial Team" },
+    publishedAt: { type: Date, default: Date.now },
     seo: { type: SeoAeoGeoSchema, default: () => ({}) },
     updatedBy: { type: Schema.Types.ObjectId, ref: "User" },
   },

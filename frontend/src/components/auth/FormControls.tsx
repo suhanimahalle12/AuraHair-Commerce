@@ -14,10 +14,10 @@ export function TextField(props: {
 }) {
   const { label, name, type = "text", value, onChange, error, autoComplete, placeholder } = props;
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <label
         htmlFor={name}
-        className="font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest"
+        className="font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted"
       >
         {label}
       </label>
@@ -31,7 +31,7 @@ export function TextField(props: {
         placeholder={placeholder}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className="w-full border border-oj-forest/25 bg-white/60 px-4 py-3 font-body text-sm text-oj-ink outline-none transition-colors duration-300 focus:border-oj-gold"
+        className="w-full rounded-[2px] border border-oj-taupe/60 bg-white px-4 py-3.5 font-body text-sm text-oj-ink outline-none transition-[border-color,box-shadow] duration-300 hover:border-oj-taupe focus:border-oj-gold focus:shadow-[0_0_0_3px_rgba(182,154,104,0.15)] aria-[invalid=true]:border-red-800/50"
       />
       {error ? (
         <p id={`${name}-error`} role="alert" className="font-body text-xs text-red-800">
@@ -47,7 +47,7 @@ export function SubmitButton(props: { children: React.ReactNode; pending: boolea
     <button
       type="submit"
       disabled={props.pending}
-      className="oj-wipe group relative w-full overflow-hidden border border-oj-forest bg-oj-forest px-6 py-3.5 font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-sand disabled:cursor-not-allowed disabled:opacity-60"
+      className="oj-wipe group relative w-full overflow-hidden rounded-[2px] border border-oj-forest bg-oj-forest px-6 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream disabled:cursor-not-allowed disabled:opacity-60"
     >
       {props.pending ? "One moment…" : props.children}
     </button>
@@ -58,9 +58,9 @@ export function FormAlert(props: { tone: "error" | "success"; children: React.Re
   const tone =
     props.tone === "error"
       ? "border-red-800/30 bg-red-50 text-red-900"
-      : "border-oj-forest/20 bg-oj-sand/50 text-oj-forest";
+      : "border-oj-gold/30 bg-oj-sand/40 text-oj-forest";
   return (
-    <p role={props.tone === "error" ? "alert" : "status"} className={`border px-4 py-3 font-body text-sm ${tone}`}>
+    <p role={props.tone === "error" ? "alert" : "status"} className={`rounded-[2px] border px-4 py-3.5 font-body text-[13px] leading-relaxed ${tone}`}>
       {props.children}
     </p>
   );

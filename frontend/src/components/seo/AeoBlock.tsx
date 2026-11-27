@@ -11,20 +11,20 @@ export function AeoBlock({ seo }: { seo: Partial<SeoAeoGeo> | null | undefined }
   if (!quickAnswer && keyFacts.length === 0) return null;
 
   return (
-    <section aria-label="At a glance" className="flex flex-col gap-4">
+    <section aria-label="At a glance" className="flex flex-col gap-5">
       {quickAnswer ? (
-        <p className="border-l-2 border-oj-gold bg-white/40 px-6 py-4 font-body text-sm leading-relaxed text-oj-ink">
+        <p className="rounded-[2px] border border-oj-taupe/40 border-l-oj-gold bg-white px-7 py-5 font-body text-[14px] leading-[1.8] text-oj-ink [border-left-width:2px]">
           {quickAnswer}
         </p>
       ) : null}
       {keyFacts.length > 0 ? (
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border border-oj-forest/10 bg-white/30 p-5 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-[2px] border border-oj-taupe/40 bg-oj-pearl p-6 sm:grid-cols-4">
           {keyFacts.map((fact) => (
             <div key={fact.label}>
-              <dt className="font-body text-[10px] font-700 uppercase tracking-[0.16em] text-oj-forest/80">
+              <dt className="font-body text-[10px] font-600 uppercase tracking-[0.24em] text-oj-gold-text">
                 {fact.label}
               </dt>
-              <dd className="mt-0.5 font-body text-xs leading-relaxed text-oj-ink">{fact.value}</dd>
+              <dd className="mt-1.5 font-body text-[13px] leading-relaxed text-oj-ink">{fact.value}</dd>
             </div>
           ))}
         </dl>

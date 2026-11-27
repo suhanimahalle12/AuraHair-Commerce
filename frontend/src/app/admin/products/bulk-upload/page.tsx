@@ -53,14 +53,19 @@ export default function BulkUploadAdminPage() {
       return;
     }
     setUploading(true);
-    const data = await api<BulkResponse>("/api/admin/products/bulk", {
-      method: "POST",
-      body: JSON.stringify({ csv }),
-    });
-    setUploading(false);
-    if (data) {
-      setResult(data);
-      toast(`${data.summary.created} created, ${data.summary.updated} updated, ${data.summary.errors} error(s).`);
+    try {
+      const data = await api<BulkResponse>("/api/admin/products/bulk", {
+        method: "POST",
+        body: JSON.stringify({ csv }),
+      });
+      if (data) {
+        setResult(data);
+        toast(`${data.summary.created} created, ${data.summary.updated} updated, ${data.summary.errors} error(s).`);
+      }
+    } catch (err: unknown) {
+      toast((err as Error).message || "CSV processing failed. Please check your headers and file format.", "error");
+    } finally {
+      setUploading(false);
     }
   }
 

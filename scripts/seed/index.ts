@@ -258,7 +258,7 @@ async function main() {
           body: r.body,
           verifiedPurchase: r.verifiedPurchase,
           status: r.status,
-          ...(r.verifiedPurchase ? { user: customer._id } : {}),
+          user: undefined,
         },
       );
       reviewCount += 1;

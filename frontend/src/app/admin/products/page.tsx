@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import {
   AButton,
@@ -211,7 +212,9 @@ export default function ProductsAdminPage() {
             The catalog: variants, pricing, imagery, stock — edits go live immediately.
           </p>
         </div>
-        <AButton onClick={() => void openEditor()}>New product</AButton>
+        <Link href="/admin/products/create">
+          <AButton>+ Create Product</AButton>
+        </Link>
       </div>
 
       <div className="flex flex-wrap gap-3">

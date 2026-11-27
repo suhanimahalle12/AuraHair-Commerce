@@ -80,10 +80,61 @@ export function CheckoutView({
   const [paymentMethod, setPaymentMethod] = useState<"razorpay" | "stripe" | "cod" | "">("");
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState("");
+  
+  // Gift Card State
+  const [giftCardInput, setGiftCardInput] = useState("");
+  const [appliedGiftCard, setAppliedGiftCard] = useState<{
+    code: string;
+    remainingBalancePaise: number;
+  } | null>(null);
+  const [validatingGiftCard, setValidatingGiftCard] = useState(false);
+  const [giftCardError, setGiftCardError] = useState<string | null>(null);
+
   const [data, setData] = useState<QuoteResponse | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [placing, setPlacing] = useState(false);
+
+  async function redeemGiftCard() {
+    setGiftCardError(null);
+    const code = giftCardInput.trim();
+    if (!code) {
+      setGiftCardError("Please enter a gift card code.");
+      return;
+    }
+
+    setValidatingGiftCard(true);
+    try {
+      const res = await fetch("/api/checkout/gift-card/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const body = await res.json();
+      setValidatingGiftCard(false);
+
+      if (!res.ok || !body.valid) {
+        setGiftCardError(body.error?.message || "Invalid Gift Card.");
+        return;
+      }
+
+      setAppliedGiftCard({
+        code: body.code,
+        remainingBalancePaise: body.remainingBalancePaise,
+      });
+      toast(`Gift Card ${body.code} redeemed successfully!`);
+    } catch {
+      setValidatingGiftCard(false);
+      setGiftCardError("We couldn't validate your Gift Card. Please try again.");
+    }
+  }
+
+  function removeGiftCard() {
+    setAppliedGiftCard(null);
+    setGiftCardInput("");
+    setGiftCardError(null);
+    toast("Gift Card removed.");
+  }
 
   const fetchQuote = useCallback(
     async (coupon: string) => {
@@ -127,11 +178,11 @@ export function CheckoutView({
 
   if (cart && cart.items.length === 0 && !placing) {
     return (
-      <div className="flex flex-col items-center gap-5 py-24 text-center">
-        <h1 className="font-display text-4xl font-500 text-oj-forest">Nothing to check out yet.</h1>
+      <div className="flex flex-col items-center gap-6 py-32 text-center">
+        <h1 className="font-display text-[clamp(32px,4.5vw,52px)] font-400 italic leading-tight text-oj-forest">Nothing to check out yet.</h1>
         <Link
           href="/shop"
-          className="border border-oj-forest bg-oj-forest px-8 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep"
+          className="oj-wipe rounded-[2px] border border-oj-forest bg-oj-forest px-8 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream"
         >
           Explore the shop
         </Link>
@@ -143,7 +194,9 @@ export function CheckoutView({
   const shippingPaise = selectedShipping?.ratePaise ?? 0;
   const discount = data?.quote.discountPaise ?? 0;
   const subtotal = data?.cart.subtotalPaise ?? cart?.subtotalPaise ?? 0;
-  const totalPaise = subtotal - discount + shippingPaise;
+  const preGiftCardTotal = Math.max(0, subtotal - discount + shippingPaise);
+  const giftCardDeduction = Math.min(appliedGiftCard?.remainingBalancePaise ?? 0, preGiftCardTotal);
+  const totalPaise = Math.max(0, preGiftCardTotal - giftCardDeduction);
 
   function setAddressField(key: keyof AddressInput) {
     return (value: string) => setAddress((a) => ({ ...a, [key]: value }));
@@ -161,6 +214,7 @@ export function CheckoutView({
       shippingMethodId,
       paymentMethod,
       couponCode: appliedCoupon,
+      giftCardCode: appliedGiftCard?.code ?? "",
     });
     if (!parsed.success) {
       const errors: Record<string, string> = {};
@@ -255,34 +309,34 @@ export function CheckoutView({
     }
   }
 
-  const sectionTitle = "font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-forest";
+  const sectionTitle = "border-b border-oj-taupe/40 pb-4 font-display text-[26px] font-400 leading-none text-oj-forest";
 
   return (
-    <form onSubmit={placeOrder} noValidate className="grid gap-12 lg:grid-cols-5">
-      <div className="flex flex-col gap-10 lg:col-span-3">
+    <form onSubmit={placeOrder} noValidate className="grid grid-cols-1 gap-14 lg:grid-cols-5 lg:gap-16">
+      <div className="flex flex-col gap-14 lg:col-span-3">
         {formError ? <FormAlert tone="error">{formError}</FormAlert> : null}
 
-        <section aria-labelledby="contact-heading" className="flex flex-col gap-4">
+        <section aria-labelledby="contact-heading" className="flex flex-col gap-6">
           <h2 id="contact-heading" className={sectionTitle}>1 · Contact</h2>
           <TextField label="Email" name="email" type="email" value={email} onChange={setEmail} error={fieldErrors.email} autoComplete="email" />
         </section>
 
-        <section aria-labelledby="address-heading" className="flex flex-col gap-4">
+        <section aria-labelledby="address-heading" className="flex flex-col gap-6">
           <h2 id="address-heading" className={sectionTitle}>2 · Delivery address</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             <TextField label="Full name" name="fullName" value={address.fullName} onChange={setAddressField("fullName")} error={fieldErrors.fullName} autoComplete="name" />
             <TextField label="Mobile" name="phone" value={address.phone} onChange={setAddressField("phone")} error={fieldErrors.phone} autoComplete="tel" placeholder="10-digit mobile" />
           </div>
           <TextField label="Address line 1" name="line1" value={address.line1} onChange={setAddressField("line1")} error={fieldErrors.line1} autoComplete="address-line1" />
           <TextField label="Address line 2 (optional)" name="line2" value={address.line2 ?? ""} onChange={setAddressField("line2")} error={fieldErrors.line2} autoComplete="address-line2" />
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-3">
             <TextField label="City" name="city" value={address.city} onChange={setAddressField("city")} error={fieldErrors.city} autoComplete="address-level2" />
             <TextField label="State" name="state" value={address.state} onChange={setAddressField("state")} error={fieldErrors.state} autoComplete="address-level1" />
             <TextField label="PIN code" name="postalCode" value={address.postalCode} onChange={setAddressField("postalCode")} error={fieldErrors.postalCode} autoComplete="postal-code" />
           </div>
         </section>
 
-        <section aria-labelledby="shipping-heading" className="flex flex-col gap-4">
+        <section aria-labelledby="shipping-heading" className="flex flex-col gap-6">
           <h2 id="shipping-heading" className={sectionTitle}>3 · Shipping</h2>
           {fieldErrors.shippingMethodId ? (
             <p className="font-body text-xs text-red-800">{fieldErrors.shippingMethodId}</p>
@@ -291,28 +345,28 @@ export function CheckoutView({
             {(data?.quote.shippingOptions ?? []).map((option) => (
               <label
                 key={option.id}
-                className={`flex cursor-pointer items-center justify-between gap-4 border px-5 py-4 transition-colors ${
-                  shippingMethodId === option.id ? "border-oj-gold bg-oj-gold/5" : "border-oj-forest/20 hover:border-oj-gold/60"
+                className={`flex cursor-pointer items-center justify-between gap-4 rounded-[2px] border px-6 py-5 transition-all duration-300 ${
+                  shippingMethodId === option.id ? "border-oj-forest bg-oj-pearl shadow-[0_10px_30px_-22px_rgba(48,40,32,0.45)]" : "border-oj-taupe/50 bg-white hover:border-oj-taupe"
                 }`}
               >
-                <span className="flex items-center gap-3">
+                <span className="flex items-center gap-4">
                   <input
                     type="radio"
                     name="shippingMethod"
                     checked={shippingMethodId === option.id}
                     onChange={() => setShippingMethodId(option.id)}
-                    className="accent-oj-forest"
+                    className="h-4 w-4 accent-oj-forest"
                   />
                   <span className="font-body text-sm text-oj-ink">
                     <span className="font-600 text-oj-forest">{option.name}</span>
                     {option.etaDaysMin !== null ? (
-                      <span className="text-oj-ink/75"> · {option.etaDaysMin}–{option.etaDaysMax} days</span>
+                      <span className="text-oj-muted"> · {option.etaDaysMin}–{option.etaDaysMax} days</span>
                     ) : null}
                     <br />
-                    <span className="text-xs text-oj-ink/75">{option.description}</span>
+                    <span className="mt-0.5 block text-xs font-300 text-oj-muted">{option.description}</span>
                   </span>
                 </span>
-                <span className="font-body text-sm text-oj-forest">
+                <span className="shrink-0 font-body text-sm font-500 text-oj-forest">
                   {option.ratePaise === 0 ? "Complimentary" : formatPaise(option.ratePaise)}
                 </span>
               </label>
@@ -320,33 +374,33 @@ export function CheckoutView({
           </div>
         </section>
 
-        <section aria-labelledby="payment-heading" className="flex flex-col gap-4">
+        <section aria-labelledby="payment-heading" className="flex flex-col gap-6">
           <h2 id="payment-heading" className={sectionTitle}>4 · Payment</h2>
           <div className="flex flex-col gap-3">
             {data?.payment.gateway === "razorpay" ? (
-              <label className={`flex cursor-pointer items-center gap-3 border px-5 py-4 transition-colors ${paymentMethod === "razorpay" ? "border-oj-gold bg-oj-gold/5" : "border-oj-forest/20 hover:border-oj-gold/60"}`}>
+              <label className={`flex cursor-pointer items-center gap-4 rounded-[2px] border px-6 py-5 transition-all duration-300 ${paymentMethod === "razorpay" ? "border-oj-forest bg-oj-pearl shadow-[0_10px_30px_-22px_rgba(48,40,32,0.45)]" : "border-oj-taupe/50 bg-white hover:border-oj-taupe"}`}>
                 <input type="radio" name="payment" checked={paymentMethod === "razorpay"} onChange={() => setPaymentMethod("razorpay")} className="accent-oj-forest" />
                 <span className="font-body text-sm text-oj-ink">
                   <span className="font-600 text-oj-forest">Pay now</span>
-                  <span className="text-oj-ink/75"> · UPI, cards, netbanking via Razorpay</span>
+                  <span className="text-oj-muted"> · UPI, cards, netbanking via Razorpay</span>
                 </span>
               </label>
             ) : null}
             {data?.payment.gateway === "stripe" ? (
-              <label className={`flex cursor-pointer items-center gap-3 border px-5 py-4 transition-colors ${paymentMethod === "stripe" ? "border-oj-gold bg-oj-gold/5" : "border-oj-forest/20 hover:border-oj-gold/60"}`}>
+              <label className={`flex cursor-pointer items-center gap-4 rounded-[2px] border px-6 py-5 transition-all duration-300 ${paymentMethod === "stripe" ? "border-oj-forest bg-oj-pearl shadow-[0_10px_30px_-22px_rgba(48,40,32,0.45)]" : "border-oj-taupe/50 bg-white hover:border-oj-taupe"}`}>
                 <input type="radio" name="payment" checked={paymentMethod === "stripe"} onChange={() => setPaymentMethod("stripe")} className="accent-oj-forest" />
                 <span className="font-body text-sm text-oj-ink">
                   <span className="font-600 text-oj-forest">Pay now</span>
-                  <span className="text-oj-ink/75"> · secure card payment via Stripe</span>
+                  <span className="text-oj-muted"> · secure card payment via Stripe</span>
                 </span>
               </label>
             ) : null}
             {data?.payment.codEnabled ? (
-              <label className={`flex cursor-pointer items-center gap-3 border px-5 py-4 transition-colors ${paymentMethod === "cod" ? "border-oj-gold bg-oj-gold/5" : "border-oj-forest/20 hover:border-oj-gold/60"}`}>
+              <label className={`flex cursor-pointer items-center gap-4 rounded-[2px] border px-6 py-5 transition-all duration-300 ${paymentMethod === "cod" ? "border-oj-forest bg-oj-pearl shadow-[0_10px_30px_-22px_rgba(48,40,32,0.45)]" : "border-oj-taupe/50 bg-white hover:border-oj-taupe"}`}>
                 <input type="radio" name="payment" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} className="accent-oj-forest" />
                 <span className="font-body text-sm text-oj-ink">
                   <span className="font-600 text-oj-forest">Cash on delivery</span>
-                  <span className="text-oj-ink/75"> · pay when it arrives</span>
+                  <span className="text-oj-muted"> · pay when it arrives</span>
                 </span>
               </label>
             ) : null}
@@ -360,74 +414,120 @@ export function CheckoutView({
         </section>
       </div>
 
-      <aside aria-label="Order summary" className="h-fit border border-oj-forest/15 bg-white/40 p-8 lg:col-span-2 lg:sticky lg:top-28">
-        <h2 className="font-display text-2xl font-500 text-oj-forest">Your ritual</h2>
-        <ul className="mt-5 flex flex-col gap-3 border-b border-oj-forest/10 pb-5">
+      <aside aria-label="Order summary" className="h-fit rounded-[2px] border border-oj-taupe/40 bg-white p-7 sm:p-9 lg:col-span-2 lg:sticky lg:top-28">
+        <h2 className="font-display text-[28px] font-400 leading-none text-oj-forest">Your ritual</h2>
+        <ul className="mt-7 flex flex-col gap-4 border-b border-oj-taupe/40 pb-6">
           {(data?.cart.items ?? cart?.items ?? []).map((item) => (
             <li key={item.variantSku} className="flex justify-between gap-4 font-body text-sm text-oj-ink">
-              <span className="text-oj-ink/80">
-                {item.name} <span className="text-oj-ink/75">· {item.variantLabel} × {item.quantity}</span>
+              <span className="text-oj-ink">
+                {item.name} <span className="text-oj-muted">· {item.variantLabel} × {item.quantity}</span>
               </span>
               <span>{formatPaise(item.lineTotalPaise)}</span>
             </li>
           ))}
         </ul>
 
-        <div className="flex gap-2 border-b border-oj-forest/10 py-5">
-          <label htmlFor="coupon" className="sr-only">Promo code</label>
-          <input
-            id="coupon"
-            value={couponInput}
-            onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-            placeholder="Promo code"
-            className="min-w-0 flex-1 border border-oj-forest/25 bg-white/60 px-4 py-2.5 font-body text-sm uppercase tracking-wide text-oj-ink outline-none focus:border-oj-gold"
-          />
-          <button
-            type="button"
-            onClick={() => setAppliedCoupon(couponInput.trim())}
-            className="shrink-0 border border-oj-forest/40 px-4 py-2.5 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest transition-colors hover:border-oj-gold hover:text-oj-gold"
-          >
-            Apply
-          </button>
-        </div>
-        {data?.quote.coupon?.valid ? (
-          <p className="pt-3 font-body text-xs text-oj-gold">
-            Code {data.quote.coupon.code} applied
-            {data.quote.coupon.freeShipping ? " — shipping is on us." : "."}
-            {" "}
-            <button type="button" onClick={() => { setAppliedCoupon(""); setCouponInput(""); }} className="underline underline-offset-2">
-              Remove
+        {/* Promo Code section */}
+        <div className="flex flex-col gap-2 border-b border-oj-taupe/40 py-5">
+          <label htmlFor="coupon" className="font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted">
+            Have a Promo Code?
+          </label>
+          <div className="flex gap-2">
+            <input
+              id="coupon"
+              value={couponInput}
+              onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+              placeholder="Enter promo code"
+              className="min-w-0 flex-1 rounded-[2px] border border-oj-taupe/60 bg-white px-4 py-3 font-body text-sm uppercase tracking-[0.12em] text-oj-ink placeholder:normal-case placeholder:tracking-normal outline-none transition-[border-color,box-shadow] duration-300 hover:border-oj-taupe focus:border-oj-gold focus:shadow-[0_0_0_3px_rgba(182,154,104,0.15)]"
+            />
+            <button
+              type="button"
+              onClick={() => setAppliedCoupon(couponInput.trim())}
+              className="shrink-0 rounded-[2px] border border-oj-forest/25 px-5 py-3 font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-forest transition-colors duration-500 hover:border-oj-forest hover:bg-oj-forest hover:text-oj-cream"
+            >
+              Apply
             </button>
-          </p>
-        ) : null}
+          </div>
+          {data?.quote.coupon?.valid ? (
+            <p className="pt-2 font-body text-xs text-oj-gold-text flex items-center justify-between">
+              <span>
+                Code <strong>{data.quote.coupon.code}</strong> applied
+                {data.quote.coupon.freeShipping ? " — shipping is on us." : "."}
+              </span>
+              <button type="button" onClick={() => { setAppliedCoupon(""); setCouponInput(""); }} className="underline underline-offset-2">
+                Remove
+              </button>
+            </p>
+          ) : null}
+        </div>
 
-        <dl className="flex flex-col gap-2.5 py-5 font-body text-sm text-oj-ink/80">
+        {/* Gift Card section */}
+        <div className="flex flex-col gap-2 border-b border-oj-taupe/40 py-5">
+          <label htmlFor="gift-card-code" className="font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted">
+            Have a Gift Card?
+          </label>
+          <div className="flex gap-2">
+            <input
+              id="gift-card-code"
+              value={giftCardInput}
+              onChange={(e) => setGiftCardInput(e.target.value.toUpperCase())}
+              placeholder="Enter gift card code"
+              className="min-w-0 flex-1 rounded-[2px] border border-oj-taupe/60 bg-white px-4 py-3 font-body text-sm uppercase tracking-[0.12em] text-oj-ink placeholder:normal-case placeholder:tracking-normal outline-none transition-[border-color,box-shadow] duration-300 hover:border-oj-taupe focus:border-oj-gold focus:shadow-[0_0_0_3px_rgba(182,154,104,0.15)]"
+            />
+            <button
+              type="button"
+              onClick={() => void redeemGiftCard()}
+              disabled={validatingGiftCard}
+              className="shrink-0 rounded-[2px] border border-oj-forest/25 px-5 py-3 font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-forest transition-colors duration-500 hover:border-oj-forest hover:bg-oj-forest hover:text-oj-cream"
+            >
+              {validatingGiftCard ? "..." : "Redeem"}
+            </button>
+          </div>
+          {giftCardError ? (
+            <p className="pt-1 font-body text-xs text-red-600">{giftCardError}</p>
+          ) : null}
+          {appliedGiftCard ? (
+            <p className="pt-2 font-body text-xs text-emerald-700 flex items-center justify-between">
+              <span>
+                Gift Card <strong>{appliedGiftCard.code}</strong> applied ({formatPaise(appliedGiftCard.remainingBalancePaise)} available)
+              </span>
+              <button type="button" onClick={removeGiftCard} className="underline underline-offset-2 text-oj-muted hover:text-red-600">
+                Remove
+              </button>
+            </p>
+          ) : null}
+        </div>
+
+        <dl className="flex flex-col gap-3.5 py-6 font-body text-sm text-oj-ink">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPaise(subtotal)}</dd></div>
           {discount > 0 ? (
-            <div className="flex justify-between text-oj-gold"><dt>Discount</dt><dd>− {formatPaise(discount)}</dd></div>
+            <div className="flex justify-between text-oj-gold-text"><dt>Coupon Discount</dt><dd>− {formatPaise(discount)}</dd></div>
+          ) : null}
+          {giftCardDeduction > 0 ? (
+            <div className="flex justify-between text-emerald-700"><dt>Gift Card Applied</dt><dd>− {formatPaise(giftCardDeduction)}</dd></div>
           ) : null}
           <div className="flex justify-between">
             <dt>Shipping</dt>
             <dd>{selectedShipping ? (shippingPaise === 0 ? "Complimentary" : formatPaise(shippingPaise)) : "—"}</dd>
           </div>
           {data?.quote.taxPaise ? (
-            <div className="flex justify-between text-oj-ink/75">
+            <div className="flex justify-between text-oj-muted">
               <dt>Includes {data.quote.taxName ?? "GST"}</dt>
               <dd>{formatPaise(data.quote.taxPaise)}</dd>
             </div>
           ) : null}
         </dl>
-        <div className="flex justify-between border-t border-oj-forest/10 pt-4">
-          <span className="font-body text-[11px] font-700 uppercase tracking-[0.22em] text-oj-forest">Total</span>
-          <span className="font-display text-2xl text-oj-forest">{formatPaise(totalPaise)}</span>
+        <div className="flex items-baseline justify-between border-t border-oj-taupe/40 pt-6">
+          <span className="font-body text-[10.5px] font-600 uppercase tracking-[0.28em] text-oj-forest">Total</span>
+          <span className="font-display text-[30px] leading-none text-oj-forest">{formatPaise(totalPaise)}</span>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-8">
           <SubmitButton pending={placing}>
             {paymentMethod === "cod" ? "Place order" : "Place order & pay"}
           </SubmitButton>
         </div>
-        <p className="mt-3 text-center font-body text-[11px] text-oj-ink/75">
+        <p className="mt-4 text-center font-body text-[11px] tracking-[0.04em] text-oj-muted">
           Prices include GST. No surprises at the door.
         </p>
       </aside>

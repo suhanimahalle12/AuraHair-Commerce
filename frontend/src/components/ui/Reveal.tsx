@@ -17,11 +17,15 @@ export function Reveal({
   className?: string;
 }) {
   const reducedMotion = useReducedMotion();
-  if (reducedMotion) return <div className={className}>{children}</div>;
+  // `oj-reveal` lets globals.css force these visible under reduced motion:
+  // the server can't know the user's preference, so its HTML carries the
+  // hidden initial state, which hydration does not patch away.
+  const cls = className ? `oj-reveal ${className}` : "oj-reveal";
+  if (reducedMotion) return <div className={cls}>{children}</div>;
 
   return (
     <motion.div
-      className={className}
+      className={cls}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}

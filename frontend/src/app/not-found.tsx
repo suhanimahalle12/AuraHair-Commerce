@@ -3,8 +3,8 @@ import Link from "next/link";
 /** Branded 404 — reached only after the redirect map found no match. */
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-oj-cream px-6 text-center">
-      <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold">404</p>
+    <main className="oj-storefront flex min-h-screen flex-col items-center justify-center gap-6 bg-oj-cream px-6 text-center">
+      <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold-text">404</p>
       <h1 className="max-w-lg font-display text-4xl font-500 leading-tight text-oj-forest">
         This page has drifted out of the ritual.
       </h1>

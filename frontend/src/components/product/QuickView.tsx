@@ -55,7 +55,7 @@ export function QuickViewModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="fixed inset-0 z-[80] flex items-center justify-center bg-oj-forest-deep/50 p-4 backdrop-blur-sm"
+        className="fixed inset-0 z-[80] flex items-center justify-center bg-oj-forest-deep/45 p-4 backdrop-blur-md"
         onClick={onClose}
       >
         <motion.div
@@ -66,26 +66,26 @@ export function QuickViewModal({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 0.84, 0.44, 1] }}
-          className="grid w-full max-w-2xl gap-0 overflow-hidden bg-oj-cream shadow-2xl sm:grid-cols-2"
+          className="grid w-full max-w-3xl gap-0 overflow-hidden rounded-[2px] bg-oj-cream shadow-[0_40px_90px_-30px_rgba(35,29,23,0.55)] sm:grid-cols-2"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="relative hidden aspect-[4/5] bg-oj-sand/40 sm:block">
+          <div className="relative hidden aspect-[4/5] bg-gradient-to-b from-oj-pearl to-oj-sand/60 sm:block">
             {product.image ? (
               <Image src={product.image.url} alt={product.image.alt} fill sizes="320px" className="object-cover" />
             ) : null}
           </div>
-          <div className="flex flex-col gap-4 p-7">
+          <div className="flex flex-col gap-5 p-8 sm:p-10">
             <div className="flex items-start justify-between gap-4">
-              <p className="font-body text-[10px] font-600 uppercase tracking-[0.22em] text-oj-gold">
+              <p className="font-body text-[10px] font-600 uppercase tracking-[0.32em] text-oj-gold-text">
                 Quick view
               </p>
-              <button type="button" aria-label="Close quick view" onClick={onClose} className="text-oj-forest transition-colors hover:text-oj-gold">
+              <button type="button" aria-label="Close quick view" onClick={onClose} className="text-oj-forest transition-colors duration-300 hover:text-oj-gold-text">
                 <CloseIcon />
               </button>
             </div>
-            <h2 className="font-display text-2xl font-500 leading-snug text-oj-forest">{product.name}</h2>
+            <h2 className="font-display text-[30px] font-400 leading-tight text-oj-forest">{product.name}</h2>
             <RatingStars rating={product.ratingAvg} count={product.ratingCount} />
-            <p className="font-body text-sm font-300 leading-relaxed text-oj-ink/70 line-clamp-3">
+            <p className="font-body text-[14px] font-300 leading-[1.8] text-oj-ink/75 line-clamp-3">
               {product.shortDescription}
             </p>
 
@@ -98,12 +98,12 @@ export function QuickViewModal({
                     aria-pressed={v.sku === sku}
                     disabled={!v.available}
                     onClick={() => setSku(v.sku)}
-                    className={`border px-4 py-2 font-body text-xs transition-colors ${
+                    className={`rounded-[2px] border px-4 py-2.5 font-body text-[12px] tracking-[0.04em] transition-colors duration-300 ${
                       v.sku === sku
-                        ? "border-oj-gold bg-oj-gold/10 font-600 text-oj-forest"
+                        ? "border-oj-forest bg-oj-forest font-600 text-oj-cream"
                         : v.available
-                          ? "border-oj-forest/25 text-oj-ink/80 hover:border-oj-gold"
-                          : "cursor-not-allowed border-oj-forest/10 text-oj-ink/30 line-through"
+                          ? "border-oj-taupe/60 bg-white text-oj-ink/80 hover:border-oj-forest"
+                          : "cursor-not-allowed border-oj-taupe/30 text-oj-ink/35 line-through"
                     }`}
                   >
                     {v.label}
@@ -113,7 +113,7 @@ export function QuickViewModal({
             ) : null}
 
             {selected ? (
-              <p className="font-display text-2xl text-oj-forest">{formatPaise(selected.pricePaise)}</p>
+              <p className="font-display text-[26px] font-400 text-oj-forest">{formatPaise(selected.pricePaise)}</p>
             ) : null}
 
             <div className="mt-auto flex flex-col gap-3">
@@ -126,13 +126,13 @@ export function QuickViewModal({
                     if (ok) onClose();
                   }
                 }}
-                className="oj-wipe border border-oj-forest bg-oj-forest px-6 py-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-sand disabled:cursor-not-allowed disabled:opacity-50"
+                className="oj-wipe rounded-[2px] border border-oj-forest bg-oj-forest px-8 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {pending ? "Adding…" : selected?.available ? "Add to cart" : "Sold out"}
               </button>
               <Link
                 href={`/products/${product.slug}`}
-                className="text-center font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest underline-offset-4 transition-colors hover:text-oj-gold hover:underline"
+                className="text-center font-body text-[10.5px] font-600 uppercase tracking-[0.26em] text-oj-forest underline-offset-[6px] transition-colors duration-300 hover:text-oj-gold-text hover:underline"
               >
                 Full details →
               </Link>

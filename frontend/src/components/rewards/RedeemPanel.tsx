@@ -49,14 +49,14 @@ export function RedeemPanel({
   return (
     <div className="flex flex-col gap-5">
       {result ? (
-        <div className="border border-oj-gold/50 bg-oj-gold/10 p-6 text-center">
-          <p className="font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-gold">
+        <div className="rounded-[2px] border border-oj-gold/40 bg-oj-sand/40 p-8 text-center">
+          <p className="font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-gold-text">
             Your code · worth {formatPaise(result.amountPaise)}
           </p>
           <p className="mt-2 select-all font-display text-3xl tracking-[0.14em] text-oj-forest">
             {result.code}
           </p>
-          <p className="mt-2 font-body text-xs text-oj-ink/75">
+          <p className="mt-2 font-body text-xs text-oj-muted">
             Apply it in the promo field at checkout. Single use, yours alone.
           </p>
         </div>
@@ -68,13 +68,13 @@ export function RedeemPanel({
             type="button"
             disabled={pending || remaining < points}
             onClick={() => redeem(points)}
-            className="border border-oj-forest/30 px-6 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest transition-colors hover:border-oj-gold hover:text-oj-gold disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-[2px] border border-oj-forest/25 px-6 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest transition-colors duration-300 hover:border-oj-forest hover:bg-oj-forest hover:text-oj-cream disabled:cursor-not-allowed disabled:opacity-40"
           >
             {points} pts → {formatPaise(points * paisePerPoint)}
           </button>
         ))}
       </div>
-      <p className="font-body text-xs text-oj-ink/75">
+      <p className="font-body text-xs text-oj-muted">
         Balance after redemptions: {remaining} points.
       </p>
     </div>

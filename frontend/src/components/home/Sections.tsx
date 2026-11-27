@@ -34,7 +34,7 @@ function asArray<T = unknown>(value: unknown): T[] {
 function EyebrowLabel({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <p
-      className={`font-body text-[11px] font-600 uppercase tracking-[0.28em] mb-4 ${
+      className={`font-body text-[10.5px] font-600 uppercase tracking-[0.32em] mb-5 ${
         dark ? "text-oj-gold-light" : "text-oj-gold-text"
       }`}
     >
@@ -54,10 +54,10 @@ function SectionHeading({
 }) {
   if (!title && !subtitle) return null;
   return (
-    <Reveal className="mb-12 flex flex-col items-center gap-4 text-center">
+    <Reveal className="mb-16 flex flex-col items-center gap-5 text-center">
       {title ? (
         <h2
-          className={`font-display font-500 leading-[1.02] text-[clamp(34px,4.5vw,56px)] ${
+          className={`font-display font-400 leading-[1.04] tracking-[-0.01em] text-[clamp(34px,4.6vw,58px)] ${
             dark ? "text-oj-sand" : "text-oj-forest"
           }`}
         >
@@ -66,7 +66,7 @@ function SectionHeading({
       ) : null}
       {subtitle ? (
         <p
-          className={`max-w-xl font-body text-base font-300 leading-relaxed ${
+          className={`max-w-xl font-body text-[15px] font-300 leading-[1.8] ${
             dark ? "text-oj-sand/70" : "text-oj-ink/70"
           }`}
         >
@@ -88,10 +88,10 @@ function CtaLink({
   return (
     <Link
       href={cta.href}
-      className={`inline-block border px-8 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.28em] transition-all duration-500 ${
+      className={`inline-block rounded-[2px] border px-9 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] transition-all duration-500 ${
         dark
           ? "border-oj-gold-light/50 text-oj-gold-light hover:border-oj-gold-light hover:bg-oj-gold-light hover:text-oj-forest-deep"
-          : "border-oj-forest bg-oj-forest text-oj-sand oj-wipe hover:letter-spacing-[0.32em]"
+          : "border-oj-forest bg-oj-forest text-oj-cream oj-wipe"
       }`}
     >
       {cta.label}
@@ -111,17 +111,17 @@ const TRUST_ITEMS = [
 
 function TrustStripSection() {
   return (
-    <section className="border-y border-oj-forest/10 bg-[#FBF8F1]">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-6">
+    <section className="border-y border-oj-taupe/40 bg-white">
+      <div className="mx-auto flex max-w-7xl px-6 sm:px-8 lg:px-12 flex-wrap items-center justify-between gap-x-6 gap-y-5 py-7">
         {TRUST_ITEMS.map((t) => (
           <div
             key={t.label}
-            className="flex flex-1 min-w-[140px] items-center justify-center gap-3"
+            className="flex flex-1 min-w-[150px] items-center justify-center gap-3"
           >
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-oj-gold-light font-display text-sm text-oj-gold">
+            <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-oj-gold/50 font-display text-[11px] text-oj-gold-text">
               {t.icon}
             </div>
-            <span className="font-body text-[11px] font-500 uppercase tracking-[0.1em] text-oj-forest">
+            <span className="font-body text-[10.5px] font-500 uppercase tracking-[0.18em] text-oj-forest xl:whitespace-nowrap">
               {t.label}
             </span>
           </div>
@@ -137,56 +137,56 @@ function HeroSection({ section }: { section: HomepageSection }) {
   return (
     <>
       {/* Split-layout hero: text left, animated bottle right — matches reference */}
-      <section className="relative mx-auto grid min-h-[calc(100vh-105px)] max-w-7xl items-center gap-10 px-6 py-10 lg:grid-cols-[1.05fr_0.95fr] ojHero">
+      <section className="relative mx-auto grid min-h-[calc(100vh-109px)] max-w-7xl px-6 sm:px-8 lg:px-12 items-center overflow-x-clip gap-12 py-14 lg:min-h-[calc(100vh-121px)] lg:grid-cols-[1.05fr_0.95fr] lg:py-16 ojHero">
         {/* Text side */}
         <div className="max-w-[560px]">
           <Reveal>
-            <p className="mb-6 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-gold">
+            <p className="mb-8 font-body text-[10.5px] font-600 uppercase tracking-[0.34em] text-oj-gold-text">
               Ayurvedic Haircare, Perfected
             </p>
-            <h1 className="font-display font-500 leading-[0.98] tracking-[-0.01em] text-oj-forest text-[clamp(46px,6vw,84px)]">
+            <h1 className="font-display font-400 leading-[0.98] tracking-[-0.015em] text-oj-forest text-[clamp(48px,6.4vw,92px)]">
               {section.title || "Ancient wisdom.\nModern ritual."}
             </h1>
             {section.subtitle ? (
-              <p className="mt-7 max-w-[440px] font-body text-lg font-300 leading-[1.7] text-oj-ink/70">
+              <p className="mt-8 max-w-[440px] font-body text-[16px] font-300 leading-[1.85] text-oj-ink/75">
                 {section.subtitle}
               </p>
             ) : (
-              <p className="mt-7 max-w-[440px] font-body text-lg font-300 leading-[1.7] text-oj-ink/70">
+              <p className="mt-8 max-w-[440px] font-body text-[16px] font-300 leading-[1.85] text-oj-ink/75">
                 Cold-pressed botanicals and clinically-guided actives, composed in small batches. A
                 modern ritual rooted in five thousand years of Ayurveda.
               </p>
             )}
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-11 flex flex-wrap gap-3 sm:gap-4">
               <Link
                 href="/shop"
-                className="oj-wipe border border-oj-forest bg-oj-forest px-9 py-4 font-body text-[13px] font-600 uppercase tracking-[0.14em] text-oj-sand transition-all duration-500"
+                className="oj-wipe rounded-[2px] border border-oj-forest bg-oj-forest px-9 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream transition-all duration-500"
               >
                 Explore the Collection
               </Link>
               <Link
                 href="/concerns"
-                className="border border-oj-forest/30 px-8 py-4 font-body text-[13px] font-600 uppercase tracking-[0.14em] text-oj-forest transition-all duration-300 hover:border-oj-forest hover:bg-oj-forest/5"
+                className="rounded-[2px] border border-oj-forest/25 px-9 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-forest transition-all duration-500 hover:border-oj-forest hover:bg-oj-forest hover:text-oj-cream"
               >
                 Find Your Ritual
               </Link>
             </div>
             {/* Stats row */}
-            <div className="mt-14 flex gap-8">
+            <div className="mt-16 flex gap-6 border-t border-oj-taupe/40 pt-8 sm:gap-8">
               {[
                 { num: "100%", label: "Ayurvedic" },
                 { num: "2.4L+", label: "Rituals Sold" },
                 { num: "4.9★", label: "12k Reviews" },
               ].map((s, i) => (
-                <div key={s.num} className="flex items-center gap-8">
+                <div key={s.num} className="flex items-center gap-6 sm:gap-8">
                   {i > 0 && (
-                    <div className="h-10 w-px bg-oj-forest/15" />
+                    <div className="h-10 w-px bg-oj-taupe/50" />
                   )}
                   <div>
-                    <div className="font-display text-[34px] leading-none text-oj-forest">
+                    <div className="font-display text-[30px] font-400 leading-none text-oj-forest sm:text-[36px]">
                       {s.num}
                     </div>
-                    <div className="mt-1 font-body text-[11px] uppercase tracking-[0.12em] text-oj-ink/50">
+                    <div className="mt-2 font-body text-[10px] uppercase tracking-[0.2em] text-oj-muted">
                       {s.label}
                     </div>
                   </div>
@@ -204,20 +204,20 @@ function HeroSection({ section }: { section: HomepageSection }) {
             className="absolute h-[78%] aspect-square rounded-full"
             style={{
               background:
-                "radial-gradient(circle at 40% 30%, #EDE3CE, #DCCFAF)",
-              boxShadow: "inset 0 0 80px rgba(31,59,46,0.12)",
+                "radial-gradient(circle at 40% 30%, #FFFFFF, #EFE7DA 55%, #E2D5C1)",
+              boxShadow: "inset 0 0 90px rgba(48,40,32,0.08), 0 40px 80px -50px rgba(48,40,32,0.35)",
             }}
           />
           <p
             aria-hidden="true"
-            className="absolute bottom-[8%] font-body text-[10px] uppercase tracking-[0.3em] text-oj-ink/50"
+            className="absolute bottom-[6%] font-body text-[10px] uppercase tracking-[0.34em] text-oj-muted"
           >
             Niśā · Overnight Elixir
           </p>
           {/* Animated bottle */}
           <div className="relative oj-float z-10">
             <BottleIllustration
-              accent="#1F3B2E"
+              accent="#302820"
               nameDisplay="Niśā"
               subtitleDisplay="Overnight Elixir"
               size="lg"
@@ -241,22 +241,22 @@ async function BestSellersSection({ section }: { section: HomepageSection }) {
   if (products.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
-      <div className="mb-13 flex flex-wrap items-end justify-between gap-4">
+    <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
+      <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
         <div>
           <EyebrowLabel>The Icons</EyebrowLabel>
-          <h2 className="font-display font-500 leading-none text-oj-forest text-[clamp(34px,4.5vw,56px)]">
+          <h2 className="font-display font-400 leading-[1.02] tracking-[-0.01em] text-oj-forest text-[clamp(34px,4.6vw,58px)]">
             {section.title || "Best-loved rituals"}
           </h2>
         </div>
         <Link
           href="/shop"
-          className="font-body text-[13px] uppercase tracking-[0.1em] text-oj-forest border-b border-oj-gold pb-1 transition-colors hover:text-oj-gold"
+          className="font-body text-[11px] font-600 uppercase tracking-[0.24em] text-oj-forest border-b border-oj-gold/70 pb-1.5 transition-colors duration-300 hover:border-oj-forest hover:text-oj-gold-text"
         >
           View all products
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
         {products.map(toProductCard).map((p, i) => (
           <Reveal key={p.id} delay={i * 0.08}>
             <ProductCard product={p} priority={i < 2} />
@@ -280,12 +280,12 @@ async function FeaturedCollectionSection({ section }: { section: HomepageSection
   ).map(toProductCard);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
+    <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
       <SectionHeading
         title={section.title ?? collection.title}
         subtitle={section.subtitle}
       />
-      <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
         {cards.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.08}>
             <ProductCard product={p} />
@@ -293,7 +293,7 @@ async function FeaturedCollectionSection({ section }: { section: HomepageSection
         ))}
       </div>
       {section.cta?.label && section.cta.href ? (
-        <Reveal className="mt-12 text-center">
+        <Reveal className="mt-16 text-center">
           <CtaLink cta={section.cta} />
         </Reveal>
       ) : null}
@@ -313,42 +313,42 @@ async function ConcernsGridSection({ section }: { section: HomepageSection }) {
   if (concerns.length === 0) return null;
 
   return (
-    <section className="bg-oj-forest text-oj-sand">
-      <div className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
-        <div className="mb-14 text-center">
+    <section className="bg-oj-forest-deep text-oj-sand">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
+        <div className="mb-16 text-center">
           <EyebrowLabel dark>Shop by Concern</EyebrowLabel>
-          <h2 className="font-display font-500 leading-none text-oj-sand text-[clamp(34px,4.5vw,56px)]">
+          <h2 className="font-display font-400 leading-[1.02] tracking-[-0.01em] text-oj-cream text-[clamp(34px,4.6vw,58px)]">
             {section.title || "What does your hair need?"}
           </h2>
           {section.subtitle ? (
-            <p className="mt-5 font-body text-base font-300 text-oj-sand/70">
+            <p className="mx-auto mt-6 max-w-xl font-body text-[15px] font-300 leading-[1.8] text-oj-sand/70">
               {section.subtitle}
             </p>
           ) : (
-            <p className="mt-5 font-body text-base font-300 text-oj-sand/70">
+            <p className="mx-auto mt-6 max-w-xl font-body text-[15px] font-300 leading-[1.8] text-oj-sand/70">
               Select a concern and we will compose a targeted ritual for you.
             </p>
           )}
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px bg-oj-gold-light/15 sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(3n+1)]:col-span-3 lg:[&>*:last-child:nth-child(3n+2)]:col-span-2">
           {concerns.map((c, i) => (
             <Reveal key={String(c._id)} delay={i * 0.06}>
               <Link
                 href={`/concerns/${c.slug}`}
-                className="group relative block overflow-hidden rounded-xl border border-oj-gold-light/28 bg-white/2 p-8 transition-all duration-500 hover:-translate-y-1 hover:border-oj-gold-light hover:bg-oj-gold-light/10"
+                className="group relative block h-full overflow-hidden bg-oj-forest-deep p-9 transition-colors duration-700 hover:bg-oj-forest lg:p-11"
               >
-                <div className="font-display text-[44px] leading-none text-oj-gold-light/50">
+                <div className="font-display text-[40px] font-400 italic leading-none text-oj-gold-light/45 transition-colors duration-500 group-hover:text-oj-gold-light">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                <h3 className="mt-3 font-display text-[28px] text-oj-sand leading-snug">
+                <h3 className="mt-6 font-display text-[28px] font-400 text-oj-cream leading-snug">
                   {c.title}
                 </h3>
                 {c.intro ? (
-                  <p className="mt-2 font-body text-sm font-300 leading-relaxed text-oj-sand/60 line-clamp-2">
+                  <p className="mt-3 font-body text-[13.5px] font-300 leading-[1.8] text-oj-sand/65 line-clamp-2">
                     {c.intro}
                   </p>
                 ) : null}
-                <div className="mt-5 font-body text-[11px] font-600 uppercase tracking-[0.14em] text-oj-gold-light">
+                <div className="mt-7 font-body text-[10.5px] font-600 uppercase tracking-[0.26em] text-oj-gold-light transition-transform duration-500 group-hover:translate-x-1">
                   View the ritual →
                 </div>
               </Link>
@@ -373,14 +373,14 @@ async function IngredientStorySection({ section }: { section: HomepageSection })
   // Fallback: render static teaser if no ingredients in DB yet
   if (ingredients.length === 0) {
     return (
-      <section className="bg-oj-forest px-6 py-24 text-center">
+      <section className="bg-oj-forest-deep px-6 py-[clamp(72px,10vw,140px)] text-center">
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-6">
           <EyebrowLabel dark>Provenance</EyebrowLabel>
-          <h2 className="font-display text-4xl font-500 text-oj-sand">
+          <h2 className="font-display text-[clamp(34px,4.6vw,58px)] font-400 leading-[1.04] text-oj-cream">
             {section.title || "Potent by nature"}
           </h2>
           {section.subtitle ? (
-            <p className="font-body text-sm font-300 leading-relaxed text-oj-sand/75">
+            <p className="font-body text-[15px] font-300 leading-[1.8] text-oj-sand/75">
               {section.subtitle}
             </p>
           ) : null}
@@ -402,26 +402,26 @@ async function IngredientStorySection({ section }: { section: HomepageSection })
   const firstShortBenefit = first.benefits[0] || first.story || "";
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
-      <div className="mb-14 text-center">
+    <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
+      <div className="mb-16 text-center">
         <EyebrowLabel>The Apothecary</EyebrowLabel>
-        <h2 className="font-display font-500 leading-none text-oj-forest text-[clamp(34px,4.5vw,56px)]">
+        <h2 className="font-display font-400 leading-[1.02] tracking-[-0.01em] text-oj-forest text-[clamp(34px,4.6vw,58px)]">
           {section.title || "Potent by nature"}
         </h2>
       </div>
       {/* Static featured ingredient — first one shown */}
-      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         {/* Left: Sanskrit name display */}
         <div
-          className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl"
-          style={{ background: "linear-gradient(150deg,#EDE4D2,#DCCFAF)" }}
+          className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[2px]"
+          style={{ background: "linear-gradient(150deg,#EFE7DA,#E2D5C1)" }}
         >
           <div
             aria-hidden="true"
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 40% 35%, rgba(251,248,241,0.6), transparent 55%)",
+                "radial-gradient(circle at 40% 35%, rgba(252,250,246,0.6), transparent 55%)",
             }}
           />
           <div className="relative text-center">
@@ -434,24 +434,24 @@ async function IngredientStorySection({ section }: { section: HomepageSection })
             >
               {firstSanskritName}
             </div>
-            <p className="mt-3 font-body text-[12px] uppercase tracking-[0.3em] text-oj-gold">
+            <p className="mt-4 font-body text-[11px] uppercase tracking-[0.34em] text-oj-gold-text">
               {first.name}
             </p>
           </div>
         </div>
         {/* Right: list of ingredients as pills + info */}
         <div>
-          <div className="mb-7 flex flex-wrap gap-2.5">
+          <div className="mb-9 flex flex-wrap gap-2.5">
             {ingredients.map((ing, i) => {
               const active = i === 0;
               return (
                 <Link
                   key={String(ing._id)}
                   href={`/ingredients/${ing.slug}`}
-                  className={`rounded-full border px-4 py-2.5 font-body text-xs font-500 transition-all duration-300 ${
+                  className={`rounded-full border px-5 py-2.5 font-body text-[11px] font-500 uppercase tracking-[0.14em] transition-all duration-500 ${
                     active
-                      ? "border-oj-forest bg-oj-forest text-oj-sand"
-                      : "border-oj-forest/20 text-oj-forest hover:border-oj-forest"
+                      ? "border-oj-forest bg-oj-forest text-oj-cream"
+                      : "border-oj-taupe/60 text-oj-forest hover:border-oj-forest"
                   }`}
                 >
                   {ing.name}
@@ -459,19 +459,19 @@ async function IngredientStorySection({ section }: { section: HomepageSection })
               );
             })}
           </div>
-          <h3 className="font-display text-[38px] leading-tight text-oj-forest">
+          <h3 className="font-display text-[clamp(32px,3.6vw,44px)] font-400 leading-tight text-oj-forest">
             {first.name}
           </h3>
-          <p className="mt-2.5 font-body text-[12px] uppercase tracking-[0.16em] text-oj-gold">
+          <p className="mt-3 font-body text-[11px] uppercase tracking-[0.26em] text-oj-gold-text">
             {firstOrigin}
           </p>
-          <p className="mt-5 font-body text-base font-300 leading-[1.8] text-oj-ink/70">
+          <p className="mt-6 max-w-[520px] font-body text-[15px] font-300 leading-[1.85] text-oj-ink/75">
             {firstShortBenefit}
           </p>
-          <div className="mt-8 border-t border-oj-forest/14 pt-7">
+          <div className="mt-10 border-t border-oj-taupe/40 pt-8">
             <Link
               href="/ingredients"
-              className="font-body text-[13px] uppercase tracking-[0.1em] text-oj-forest border-b border-oj-gold pb-1 hover:text-oj-gold transition-colors"
+              className="font-body text-[11px] font-600 uppercase tracking-[0.24em] text-oj-forest border-b border-oj-gold/70 pb-1.5 transition-colors duration-300 hover:border-oj-forest hover:text-oj-gold-text"
             >
               Explore all botanicals →
             </Link>
@@ -497,35 +497,35 @@ function RitualStepsSection({ section }: { section: HomepageSection }) {
   const displaySteps = steps.length > 0 ? steps : defaultSteps;
 
   return (
-    <section className="bg-[#FBF8F1] border-t border-oj-forest/10">
-      <div className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
+    <section className="bg-white border-y border-oj-taupe/30">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
         <div className="mb-16 text-center">
           <EyebrowLabel>The Ritual</EyebrowLabel>
-          <h2 className="font-display font-500 leading-none text-oj-forest text-[clamp(34px,4.5vw,56px)]">
+          <h2 className="font-display font-400 leading-[1.02] tracking-[-0.01em] text-oj-forest text-[clamp(34px,4.6vw,58px)]">
             {section.title || "Four steps to renewal"}
           </h2>
         </div>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {displaySteps.map((r, i) => (
             <Reveal key={i} delay={i * 0.1}>
               <div>
                 {/* Step header */}
                 <div className="mb-5 flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-oj-gold-light font-display text-lg text-oj-gold">
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-oj-gold/60 font-display text-lg italic text-oj-gold-text">
                     {i + 1}
                   </div>
-                  <div className="h-px flex-1 bg-gradient-to-r from-oj-gold-light to-transparent" />
+                  <div className="h-px flex-1 bg-gradient-to-r from-oj-gold/60 to-transparent" />
                 </div>
-                <h3 className="font-display text-[26px] text-oj-forest">
+                <h3 className="font-display text-[28px] font-400 text-oj-forest">
                   {r.title}
                 </h3>
                 {r.time ? (
-                  <p className="mt-1.5 font-body text-[11px] uppercase tracking-[0.14em] text-oj-gold">
+                  <p className="mt-2 font-body text-[10.5px] uppercase tracking-[0.24em] text-oj-gold-text">
                     {r.time}
                   </p>
                 ) : null}
                 {r.desc ? (
-                  <p className="mt-3.5 font-body text-sm font-300 leading-[1.7] text-oj-ink/70">
+                  <p className="mt-4 font-body text-[14px] font-300 leading-[1.8] text-oj-ink/75">
                     {r.desc}
                   </p>
                 ) : null}
@@ -542,27 +542,27 @@ function RitualStepsSection({ section }: { section: HomepageSection }) {
 
 function TransformationSection({ section }: { section: HomepageSection }) {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
-      <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
+    <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
+      <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         {/* Before/After visual */}
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl bg-oj-forest" style={{ aspectRatio: "16/11" }}>
+          <div className="relative overflow-hidden rounded-[2px] bg-oj-forest shadow-[0_40px_80px_-50px_rgba(35,29,23,0.5)]" style={{ aspectRatio: "16/11" }}>
             <div className="flex h-full">
               <div className="relative flex flex-1 items-end justify-center bg-gradient-to-br from-[#3a3128] to-[#241d16] pb-5">
                 <span className="font-body text-[11px] uppercase tracking-[0.24em] text-oj-sand/60">
                   Before · Week 0
                 </span>
               </div>
-              <div className="relative flex flex-1 items-end justify-center bg-gradient-to-br from-[#2E4034] to-oj-forest-deep pb-5">
+              <div className="relative flex flex-1 items-end justify-center bg-gradient-to-br from-[#4A3E31] to-oj-forest-deep pb-5">
                 <span className="font-body text-[11px] uppercase tracking-[0.24em] text-oj-gold-light">
                   After · Week 12
                 </span>
               </div>
             </div>
             {/* Divider */}
-            <div className="absolute inset-y-0 left-1/2 w-0.5 bg-oj-gold-light" />
+            <div className="absolute inset-y-0 left-1/2 w-px bg-oj-gold-light/80" />
             <div
-              className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-oj-gold-light text-oj-forest-deep text-lg"
+              className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-oj-gold-light/60 bg-oj-forest-deep/80 text-oj-gold-light text-base backdrop-blur-sm"
             >
               ↔
             </div>
@@ -575,29 +575,29 @@ function TransformationSection({ section }: { section: HomepageSection }) {
         {/* Copy */}
         <Reveal delay={0.15}>
           <EyebrowLabel>Proven Results</EyebrowLabel>
-          <h2 className="font-display font-500 leading-[1.02] text-oj-forest text-[clamp(32px,4vw,50px)]">
+          <h2 className="font-display font-400 leading-[1.04] tracking-[-0.01em] text-oj-forest text-[clamp(32px,4.2vw,52px)]">
             {section.title || "Visible density in twelve weeks"}
           </h2>
-          <p className="mt-5 font-body text-base font-300 leading-[1.8] text-oj-ink/70">
+          <p className="mt-6 font-body text-[15px] font-300 leading-[1.85] text-oj-ink/75">
             {section.subtitle ||
               "In a consumer study of 240 participants using the Mūla ritual twice weekly."}
           </p>
-          <div className="mt-8 flex gap-10">
+          <div className="mt-10 flex gap-12 border-y border-oj-taupe/40 py-7">
             <div>
-              <div className="font-display text-[44px] leading-none text-oj-forest">94%</div>
-              <div className="mt-1 font-body text-xs text-oj-ink/50">saw reduced hair fall</div>
+              <div className="font-display text-[46px] font-400 leading-none text-oj-forest">94%</div>
+              <div className="mt-2 font-body text-[12px] text-oj-muted">saw reduced hair fall</div>
             </div>
             <div>
-              <div className="font-display text-[44px] leading-none text-oj-forest">89%</div>
-              <div className="mt-1 font-body text-xs text-oj-ink/50">reported stronger roots</div>
+              <div className="font-display text-[46px] font-400 leading-none text-oj-forest">89%</div>
+              <div className="mt-2 font-body text-[12px] text-oj-muted">reported stronger roots</div>
             </div>
           </div>
-          <blockquote className="mt-9 border-l-2 border-oj-gold-light pl-5">
-            <p className="font-display text-[22px] italic leading-[1.4] text-oj-forest">
+          <blockquote className="mt-9 border-l border-oj-gold pl-6">
+            <p className="font-display text-[23px] italic leading-[1.45] text-oj-forest">
               &ldquo;For the first time in a decade my parting has filled in. It feels like a
               treatment, not a product.&rdquo;
             </p>
-            <footer className="mt-4 font-body text-[12px] uppercase tracking-[0.1em] text-oj-ink/50">
+            <footer className="mt-4 font-body text-[10.5px] uppercase tracking-[0.24em] text-oj-muted">
               Ananya R. · Verified Ritual Member
             </footer>
           </blockquote>
@@ -613,21 +613,21 @@ function FounderSection({ section }: { section: HomepageSection }) {
   const media = section.media[0];
   return (
     <section className="bg-oj-forest-deep text-oj-sand">
-      <div className="mx-auto max-w-[1080px] px-6 py-[clamp(64px,9vw,130px)] text-center">
+      <div className="mx-auto max-w-[1000px] px-6 sm:px-8 py-[clamp(80px,11vw,160px)] text-center">
         <EyebrowLabel dark>Our Story</EyebrowLabel>
         <Reveal>
-          <blockquote className="font-display font-400 leading-[1.34] text-oj-sand text-[clamp(26px,3.4vw,42px)]">
+          <blockquote className="font-display font-400 italic leading-[1.38] text-oj-cream text-[clamp(26px,3.4vw,42px)]">
             &ldquo;
             {section.body ||
               "I grew up watching my grandmother temper oils on a slow flame in Kerala. OJAS is that inheritance — the same botanicals, held to the standard of a modern laboratory."}
             &rdquo;
           </blockquote>
         </Reveal>
-        <Reveal delay={0.15} className="mt-10 flex flex-col items-center gap-4">
+        <Reveal delay={0.15} className="mt-12 flex flex-col items-center gap-5">
           <div
-            className="h-[70px] w-[70px] rounded-full border border-oj-gold-light"
+            className="h-[72px] w-[72px] rounded-full border border-oj-gold-light/60 p-[3px]"
             style={{
-              background: "linear-gradient(150deg, #2E4034, #3a463e)",
+              background: "linear-gradient(150deg, #4A3E31, #3E342A)",
             }}
           >
             {media ? (
@@ -641,10 +641,10 @@ function FounderSection({ section }: { section: HomepageSection }) {
             ) : null}
           </div>
           <div>
-            <div className="font-display text-[22px] text-oj-sand">
+            <div className="font-display text-[24px] text-oj-cream">
               {section.title || "Dr. Meera Nair"}
             </div>
-            <div className="mt-1 font-body text-[12px] uppercase tracking-[0.14em] text-oj-sand/50">
+            <div className="mt-1.5 font-body text-[10.5px] uppercase tracking-[0.26em] text-oj-sand/60">
               Founder · Ayurvedic Physician
             </div>
           </div>
@@ -680,38 +680,38 @@ function WhyChooseUsSection({ section }: { section: HomepageSection }) {
   const cons = otherList.length > 0 ? otherList : defaultOther;
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
-      <div className="mb-14 text-center">
+    <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
+      <div className="mb-16 text-center">
         <EyebrowLabel>The Difference</EyebrowLabel>
-        <h2 className="font-display font-500 leading-none text-oj-forest text-[clamp(34px,4.5vw,56px)]">
+        <h2 className="font-display font-400 leading-[1.02] tracking-[-0.01em] text-oj-forest text-[clamp(34px,4.6vw,58px)]">
           {section.title || "Why OJAS"}
         </h2>
       </div>
-      <div className="mx-auto grid max-w-[900px] grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="mx-auto grid max-w-[940px] grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
         {/* OJAS column — dark */}
         <Reveal>
-          <div className="rounded-2xl bg-oj-forest p-9 text-oj-sand border border-oj-forest">
-            <div className="mb-6 font-display text-[26px] text-oj-sand">OJAS Atelier</div>
+          <div className="h-full rounded-[2px] bg-oj-forest-deep p-9 text-oj-sand border border-oj-forest-deep lg:p-11">
+            <div className="mb-7 font-display text-[28px] font-400 text-oj-cream">OJAS Atelier</div>
             {pros.map((row, i) => (
               <div
                 key={i}
-                className="flex items-center gap-3 border-b border-oj-gold-light/18 py-3.5 font-body text-sm"
+                className="flex items-center gap-3.5 border-b border-oj-gold-light/15 py-4 font-body text-[14px] font-300 last:border-b-0"
               >
-                <span className="text-oj-gold-light">✦</span> {row}
+                <span className="text-[11px] text-oj-gold-light">✦</span> {row}
               </div>
             ))}
           </div>
         </Reveal>
         {/* Ordinary column — light */}
         <Reveal delay={0.1}>
-          <div className="rounded-2xl bg-[#FBF8F1] p-9 border border-oj-forest/14">
-            <div className="mb-6 font-display text-[26px] text-oj-ink/40">
+          <div className="h-full rounded-[2px] bg-white p-9 border border-oj-taupe/40 lg:p-11">
+            <div className="mb-7 font-display text-[28px] font-400 text-oj-muted">
               Ordinary Haircare
             </div>
             {cons.map((row, i) => (
               <div
                 key={i}
-                className="flex items-center gap-3 border-b border-oj-forest/10 py-3.5 font-body text-sm text-oj-ink/50"
+                className="flex items-center gap-3.5 border-b border-oj-taupe/30 py-4 font-body text-[14px] font-300 text-oj-muted last:border-b-0"
               >
                 <span>—</span> {row}
               </div>
@@ -732,33 +732,33 @@ function TestimonialsSection({ section }: { section: HomepageSection }) {
   if (quotes.length === 0) return null;
 
   return (
-    <section className="bg-[#FBF8F1] border-t border-oj-forest/10">
-      <div className="mx-auto max-w-7xl px-6 py-[clamp(64px,9vw,120px)]">
-        <div className="mb-13 flex flex-wrap items-end justify-between gap-4">
+    <section className="bg-oj-sand/35 border-t border-oj-taupe/30">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(72px,10vw,140px)]">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
           <div>
             <EyebrowLabel>Loved & Reviewed</EyebrowLabel>
-            <h2 className="font-display font-500 leading-none text-oj-forest text-[clamp(34px,4.5vw,56px)]">
+            <h2 className="font-display font-400 leading-[1.02] tracking-[-0.01em] text-oj-forest text-[clamp(34px,4.6vw,58px)]">
               {section.title || "4.9 from 12,000 rituals"}
             </h2>
           </div>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
           {quotes.map((q, i) => (
             <Reveal key={i} delay={i * 0.1}>
-              <article className="flex h-full flex-col gap-4 rounded-2xl border border-oj-forest/10 bg-oj-cream p-8">
-                <div className="text-oj-gold-light tracking-[3px]">★★★★★</div>
-                <p className="font-display text-[22px] leading-[1.4] text-oj-forest">
+              <article className="oj-lift flex h-full flex-col gap-5 rounded-[2px] border border-oj-taupe/30 bg-white p-8 lg:p-10">
+                <div className="text-[13px] text-oj-gold-text tracking-[4px]">★★★★★</div>
+                <p className="font-display text-[22px] italic leading-[1.45] text-oj-forest">
                   {q.text}
                 </p>
-                <div className="mt-auto flex items-center gap-3 border-t border-oj-forest/10 pt-5">
+                <div className="mt-auto flex items-center gap-3 border-t border-oj-taupe/30 pt-6">
                   <div
                     className="h-9 w-9 rounded-full flex-shrink-0"
-                    style={{ background: "linear-gradient(150deg,#EDE4D2,#cdbf9f)" }}
+                    style={{ background: "linear-gradient(150deg,#EFE7DA,#D3C5B0)" }}
                   />
                   <div>
-                    <div className="font-body text-sm font-600 text-oj-ink">{q.author}</div>
+                    <div className="font-body text-[13px] font-600 tracking-[0.02em] text-oj-ink">{q.author}</div>
                     {q.meta ? (
-                      <div className="font-body text-[11px] text-oj-ink/50">{q.meta}</div>
+                      <div className="font-body text-[11px] text-oj-muted">{q.meta}</div>
                     ) : null}
                   </div>
                 </div>
@@ -776,20 +776,20 @@ function TestimonialsSection({ section }: { section: HomepageSection }) {
 function NewsletterSection({ section }: { section: HomepageSection }) {
   return (
     <section className="bg-oj-forest text-oj-sand">
-      <div className="mx-auto max-w-[720px] px-6 py-[clamp(56px,8vw,110px)] text-center">
+      <div className="mx-auto max-w-[720px] px-6 sm:px-8 py-[clamp(72px,10vw,140px)] text-center">
         <EyebrowLabel dark>The Inner Circle</EyebrowLabel>
         <Reveal>
-          <h2 className="font-display font-500 leading-[1.04] text-oj-sand text-[clamp(32px,4.4vw,52px)]">
+          <h2 className="font-display font-400 leading-[1.06] tracking-[-0.01em] text-oj-cream text-[clamp(32px,4.4vw,52px)]">
             {section.title || "Join for early access & ₹500 off your first ritual"}
           </h2>
         </Reveal>
         {section.subtitle ? (
-          <p className="mt-5 font-body text-base font-300 text-oj-sand/70">{section.subtitle}</p>
+          <p className="mt-6 font-body text-[15px] font-300 leading-[1.8] text-oj-sand/70">{section.subtitle}</p>
         ) : null}
-        <Reveal delay={0.1} className="mt-9">
+        <Reveal delay={0.1} className="mt-10">
           <NewsletterForm source="homepage" dark />
         </Reveal>
-        <p className="mt-4 font-body text-[12px] text-oj-sand/40">
+        <p className="mt-5 font-body text-[11.5px] tracking-[0.02em] text-oj-sand/55">
           No noise. Only rituals, ingredients and the occasional invitation.
         </p>
       </div>

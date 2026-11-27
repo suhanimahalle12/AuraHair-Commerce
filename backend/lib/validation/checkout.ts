@@ -32,6 +32,7 @@ export const placeOrderSchema = z.object({
   shippingMethodId: z.string().min(1, "Choose a shipping method"),
   paymentMethod: z.enum(["razorpay", "stripe", "cod"]),
   couponCode: z.string().trim().max(40).optional().or(z.literal("")),
+  giftCardCode: z.string().trim().max(40).optional().or(z.literal("")),
 });
 export type PlaceOrderInput = z.infer<typeof placeOrderSchema>;
 

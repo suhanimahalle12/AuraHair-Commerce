@@ -51,10 +51,10 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="font-display text-3xl font-500 text-oj-forest">Choose a new password</h1>
-        <p className="mt-2 font-body text-sm font-300 text-oj-ink/70">
+        <h1 className="font-display text-[36px] font-400 leading-none text-oj-forest">Choose a new password</h1>
+        <p className="mt-3 font-body text-sm font-300 leading-relaxed text-oj-muted">
           Set a fresh password for your OJAS account.
         </p>
       </div>
@@ -64,7 +64,7 @@ function ResetPasswordForm() {
           <FormAlert tone="success">Your password has been updated.</FormAlert>
           <Link
             href="/account/login"
-            className="border border-oj-forest bg-oj-forest px-6 py-3.5 text-center font-body text-[12px] font-600 uppercase tracking-[0.22em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep"
+            className="oj-wipe rounded-[2px] border border-oj-forest bg-oj-forest px-8 py-4 text-center font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream"
           >
             Sign in
           </Link>

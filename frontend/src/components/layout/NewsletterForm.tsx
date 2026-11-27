@@ -39,14 +39,14 @@ export function NewsletterForm({ source, dark = false }: { source: string; dark?
 
   if (done) {
     return (
-      <p className={`font-body text-sm ${dark ? "text-oj-sand/80" : "text-oj-ink/70"}`}>
+      <p className={`font-display text-[20px] italic ${dark ? "text-oj-sand/85" : "text-oj-ink/75"}`}>
         You&apos;re in. One considered letter a month.
       </p>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex w-full max-w-md">
+    <form onSubmit={onSubmit} noValidate className="mx-auto flex w-full max-w-md">
       <label htmlFor={`newsletter-${source}`} className="sr-only">
         Email address
       </label>
@@ -58,20 +58,20 @@ export function NewsletterForm({ source, dark = false }: { source: string; dark?
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Your email"
         autoComplete="email"
-        className={`min-w-0 flex-1 border px-4 py-3 font-body text-sm outline-none transition-colors ${
+        className={`min-w-0 flex-1 rounded-l-[2px] border border-r-0 px-5 py-3.5 font-body text-sm outline-none transition-colors duration-300 ${
           dark
-            ? "border-oj-sand/25 bg-transparent text-oj-sand placeholder:text-oj-sand/40 focus:border-oj-gold-light"
-            : "border-oj-forest/25 bg-white/60 text-oj-ink placeholder:text-oj-ink/40 focus:border-oj-gold"
+            ? "border-oj-sand/25 bg-transparent text-oj-sand placeholder:text-oj-sand/50 focus:border-oj-gold-light"
+            : "border-oj-taupe/60 bg-white text-oj-ink focus:border-oj-gold"
         }`}
       />
       <button
         type="submit"
         suppressHydrationWarning
         disabled={pending}
-        className={`shrink-0 border px-5 py-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] transition-colors duration-500 disabled:opacity-60 ${
+        className={`shrink-0 rounded-r-[2px] border px-6 py-3.5 font-body text-[10.5px] font-600 uppercase tracking-[0.26em] transition-colors duration-500 disabled:opacity-60 ${
           dark
-            ? "border-oj-sand/25 bg-oj-sand text-oj-forest-deep hover:bg-oj-gold-light"
-            : "border-oj-forest bg-oj-forest text-oj-sand hover:bg-oj-forest-deep"
+            ? "border-oj-sand bg-oj-sand text-oj-forest-deep hover:border-oj-gold-light hover:bg-oj-gold-light"
+            : "border-oj-forest bg-oj-forest text-oj-cream hover:bg-oj-forest-deep"
         }`}
       >
         {pending ? "…" : "Subscribe"}

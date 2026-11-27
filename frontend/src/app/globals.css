@@ -49,6 +49,131 @@ body {
   font-family: var(--font-body);
 }
 
+/* ── Storefront theme — luxury minimal palette ─────────────────────────────
+   Scoped to customer-facing pages only (applied by the storefront/account
+   layouts, the 404 page and the portalled mobile menu), so the admin panel
+   keeps its own look untouched. The existing oj-* token NAMES are kept and
+   re-pointed, so every utility (bg-oj-forest, text-oj-gold/60 …) picks up the
+   new palette without touching markup:
+     oj-cream       → Warm Ivory      #F8F5EF  (page background)
+     oj-sand        → Champagne       #E8DDCB  (panels, text on dark)
+     oj-forest      → Deep Espresso   #302820  (headings, primary buttons)
+     oj-ink         → Espresso body   #3A3129  (body copy, 11:1 on ivory)
+     oj-forest-deep → Dark Espresso   #231D17  (header/footer/announcement)
+     oj-gold        → Muted Gold      #B69A68  (accents, borders, large text)
+     oj-gold-light  → Gold tint       #C9B48A  (accents on dark surfaces)
+     oj-gold-text   → Deep gold       #7A6440  (small gold text — AA on ivory)
+     oj-taupe       → Soft Taupe      #B6A797  (hairlines, dividers — never text)
+     oj-muted       → Taupe text      #6B5F53  (secondary text — AA on ivory)
+     oj-pearl       → Ivory surface   #FCFAF6  (raised surfaces between ivory and white) */
+@theme {
+  --color-oj-taupe: #b6a797;
+  --color-oj-muted: #6b5f53;
+  --color-oj-pearl: #fcfaf6;
+}
+
+.oj-storefront {
+  --color-oj-cream: #f8f5ef;
+  --color-oj-sand: #e8ddcb;
+  --color-oj-forest: #302820;
+  --color-oj-ink: #3a3129;
+  --color-oj-forest-deep: #231d17;
+  --color-oj-gold: #b69a68;
+  --color-oj-gold-light: #c9b48a;
+  --color-oj-gold-text: #7a6440;
+
+  --oj-cream: #f8f5ef;
+  --oj-forest: #302820;
+  --oj-forest-deep: #231d17;
+  --oj-ink: #3a3129;
+  --oj-gold: #b69a68;
+  --oj-gold-light: #c9b48a;
+  --oj-sand: #e8ddcb;
+  --oj-taupe: #b6a797;
+
+  /* Product bottle illustration (BottleIllustration.tsx reads these). */
+  --oj-bottle-accent: #302820;
+  --oj-bottle-from: #ffffff;
+  --oj-bottle-to: #efe7da;
+  --oj-bottle-text: #302820;
+  --oj-bottle-sub: #8c7f71;
+  --oj-bottle-shadow: rgba(35, 29, 23, 0.2);
+  --oj-bottle-inset: rgba(48, 40, 32, 0.1);
+  --oj-bottle-dark-from: rgba(74, 62, 49, 0.94);
+  --oj-bottle-dark-to: rgba(35, 29, 23, 0.98);
+  --oj-bottle-dark-text: #e8ddcb;
+  --oj-bottle-dark-sub: #c9b48a;
+
+  background-color: var(--oj-cream);
+  color: var(--oj-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Overscroll / rubber-band area matches the storefront ivory. */
+body:has(.oj-storefront) {
+  background-color: #f8f5ef;
+}
+
+.oj-storefront ::selection {
+  background-color: #e8ddcb;
+  color: #231d17;
+}
+
+/* Quiet, consistent focus ring for keyboard users across every control. */
+.oj-storefront :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 1px solid var(--oj-gold);
+  outline-offset: 3px;
+}
+
+.oj-storefront :where(input, textarea)::placeholder {
+  color: #9a8d7f;
+  opacity: 1;
+}
+
+/* Hairline rule used between editorial sections. */
+.oj-hairline {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--oj-taupe), transparent);
+  opacity: 0.6;
+}
+
+/* Small uppercase eyebrow label above section titles. */
+.oj-eyebrow {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-oj-gold-text);
+}
+
+/* Soft lift for cards and raised panels. */
+.oj-lift {
+  transition:
+    box-shadow 0.6s cubic-bezier(0.16, 0.84, 0.44, 1),
+    transform 0.6s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+.oj-lift:hover {
+  box-shadow: 0 24px 48px -28px rgba(48, 40, 32, 0.28);
+}
+
+/* Elegant underline for text links: draws from the left on hover. */
+.oj-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 0.5s cubic-bezier(0.16, 0.84, 0.44, 1),
+    color 0.3s;
+}
+.oj-link:hover,
+.oj-link:focus-visible {
+  background-size: 100% 1px;
+}
+
 /* ── Admin theme (reference: OJAS Admin.dc.html THEMES object) ─────────────
    The admin shell + dashboard are styled against these variables so the
    header's light/dark toggle can restyle the whole panel at once. */
@@ -160,7 +285,18 @@ body {
   background-position: 0 0;
 }
 
+/* Storefront wipe: espresso buttons sweep to a muted-gold-tinted dark tone. */
+.oj-storefront .oj-wipe {
+  background-image: linear-gradient(to right, #4a3e31 50%, rgba(0, 0, 0, 0) 50%);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Scroll-reveal content must never stay at its hidden initial state. */
+  .oj-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {

@@ -40,7 +40,7 @@ export function WishlistPageView() {
 
   if (!ready || cards === null) {
     return (
-      <p aria-busy="true" className="py-20 text-center font-body text-sm text-oj-ink/75">
+      <p aria-busy="true" className="py-24 text-center font-body text-[12px] uppercase tracking-[0.28em] text-oj-muted">
         Gathering your keepsakes…
       </p>
     );
@@ -48,14 +48,14 @@ export function WishlistPageView() {
 
   if (cards.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-5 py-20 text-center">
-        <p className="font-display text-2xl text-oj-forest">Nothing kept yet.</p>
-        <p className="max-w-sm font-body text-sm font-300 text-oj-ink/75">
+      <div className="mx-auto flex max-w-xl px-6 sm:px-8 flex-col items-center gap-5 border border-oj-taupe/40 bg-oj-pearl py-20 text-center sm:py-24">
+        <p className="font-display text-[32px] font-400 text-oj-forest">Nothing kept yet.</p>
+        <p className="max-w-sm font-body text-[14px] font-300 leading-relaxed text-oj-ink/75">
           Tap the heart on any formula to keep it here{isMember ? "." : " — sign in to keep it across devices."}
         </p>
         <Link
           href="/shop"
-          className="mt-2 border border-oj-forest bg-oj-forest px-8 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep"
+          className="oj-wipe mt-4 rounded-[2px] border border-oj-forest bg-oj-forest px-10 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream"
         >
           Explore the shop
         </Link>
@@ -66,15 +66,15 @@ export function WishlistPageView() {
   return (
     <>
       {!isMember ? (
-        <p className="mb-8 text-center font-body text-xs text-oj-ink/75">
+        <p className="mb-10 text-center font-body text-[12px] tracking-[0.04em] text-oj-muted">
           Kept on this device.{" "}
-          <Link href="/account/login?callbackUrl=/wishlist" className="text-oj-gold underline underline-offset-4">
+          <Link href="/account/login?callbackUrl=/wishlist" className="text-oj-gold-text underline underline-offset-4 transition-colors hover:text-oj-forest">
             Sign in
           </Link>{" "}
           to keep your wishlist everywhere.
         </p>
       ) : null}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
         {cards.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}

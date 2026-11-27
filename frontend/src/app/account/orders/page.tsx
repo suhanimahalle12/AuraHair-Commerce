@@ -4,7 +4,8 @@ import { Types } from "mongoose";
 import { requireUser } from "@/lib/auth/session";
 import { connectDb } from "@backend/lib/db";
 import { formatPaise } from "@/lib/money";
-import { OrderModel } from "@backend/models";
+import { OrderModel, ReturnRequestModel } from "@backend/models";
+import { OrderActionButtons } from "@/components/account/OrderActionButtons";
 
 export const dynamic = "force-dynamic";
 
@@ -27,64 +28,83 @@ const STATUS_LABELS: Record<string, string> = {
 export default async function AccountOrdersPage() {
   const user = await requireUser("/account/orders");
   await connectDb();
-  const orders = await OrderModel.find({ user: new Types.ObjectId(user.id) })
-    .sort({ createdAt: -1 })
-    .lean();
+  const [orders, returnRequests] = await Promise.all([
+    OrderModel.find({ user: new Types.ObjectId(user.id) }).sort({ createdAt: -1 }).lean(),
+    ReturnRequestModel.find({ userId: new Types.ObjectId(user.id) }).select("orderNumber").lean(),
+  ]);
+
+  const returnedOrderNumbers = new Set(returnRequests.map((r) => r.orderNumber));
 
   return (
-    <main className="min-h-screen bg-oj-cream px-6 py-16">
-      <div className="mx-auto flex max-w-2xl flex-col gap-10">
+    <main className="min-h-screen bg-oj-cream px-5 py-16 sm:px-8 lg:py-24">
+      <div className="mx-auto flex max-w-3xl flex-col gap-10">
         <header>
-          <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold">
+          <p className="font-body text-[10.5px] font-600 uppercase tracking-[0.42em] text-oj-gold-text">
             Your account
           </p>
-          <h1 className="mt-2 font-display text-4xl font-500 text-oj-forest">Order history</h1>
-          <Link href="/account" className="mt-3 inline-block font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/75 underline-offset-4 hover:text-oj-gold hover:underline">
+          <h1 className="mt-3 font-display text-[clamp(34px,4.5vw,52px)] font-400 leading-[1.05] text-oj-forest">Order history</h1>
+          <Link href="/account" className="mt-3 inline-block font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-muted oj-link transition-colors hover:text-oj-gold-text">
             ← Back to account
           </Link>
         </header>
 
         {orders.length === 0 ? (
-          <div className="flex flex-col items-start gap-4 border border-oj-forest/15 bg-white/40 p-8">
-            <p className="font-body text-sm font-300 text-oj-ink/70">
+          <div className="flex flex-col items-start gap-4 rounded-[2px] border border-oj-taupe/40 bg-white p-8">
+            <p className="font-body text-sm font-300 text-oj-muted">
               No orders yet — your first ritual awaits.
             </p>
             <Link
               href="/shop"
-              className="border border-oj-forest bg-oj-forest px-6 py-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep"
+              className="oj-wipe rounded-[2px] border border-oj-forest bg-oj-forest font-body text-[11px] font-600 uppercase tracking-[0.26em] text-oj-cream px-7 py-3.5"
             >
               Explore the shop
             </Link>
           </div>
         ) : (
           <ul className="flex flex-col gap-4">
-            {orders.map((order) => (
-              <li key={order.orderNumber}>
-                <Link
-                  href={`/account/orders/${order.orderNumber}`}
-                  className="group flex flex-wrap items-center justify-between gap-4 border border-oj-forest/15 bg-white/40 p-6 transition-colors hover:border-oj-gold/50"
-                >
-                  <div>
-                    <p className="font-body text-sm font-700 text-oj-forest transition-colors group-hover:text-oj-gold">
-                      {order.orderNumber}
-                    </p>
-                    <p className="mt-1 font-body text-xs text-oj-ink/75">
-                      {new Date(order.createdAt).toLocaleDateString("en-IN", { dateStyle: "long" })}
-                      {" · "}
-                      {order.items.reduce((n, i) => n + i.quantity, 0)} items
-                    </p>
+            {orders.map((order) => {
+              const hasReturn = returnedOrderNumbers.has(order.orderNumber);
+              return (
+                <li key={order.orderNumber} className="rounded-[2px] border border-oj-taupe/40 bg-white p-6 flex flex-col gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <Link
+                        href={`/account/orders/${order.orderNumber}`}
+                        className="font-body text-base font-700 text-oj-forest hover:text-oj-gold-text transition-colors"
+                      >
+                        {order.orderNumber}
+                      </Link>
+                      <p className="mt-1 font-body text-xs text-oj-muted">
+                        Placed {new Date(order.createdAt).toLocaleDateString("en-IN", { dateStyle: "long" })}
+                        {" · "}
+                        {order.items.reduce((n, i) => n + i.quantity, 0)} items
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <span className="rounded-full border border-oj-gold/40 px-3.5 py-1 font-body text-[10px] font-600 uppercase tracking-[0.14em] text-oj-gold-text">
+                        {STATUS_LABELS[order.status] ?? order.status}
+                      </span>
+                      <span className="font-body text-base font-600 text-oj-forest">
+                        {formatPaise(order.amounts.totalPaise)}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <span className="border border-oj-gold/40 px-2.5 py-1 font-body text-[10px] font-600 uppercase tracking-[0.14em] text-oj-gold">
-                      {STATUS_LABELS[order.status] ?? order.status}
-                    </span>
-                    <span className="font-body text-sm text-oj-ink">
-                      {formatPaise(order.amounts.totalPaise)}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
+
+                  <OrderActionButtons
+                    orderNumber={order.orderNumber}
+                    status={order.status}
+                    email={order.email}
+                    hasReturnRequest={hasReturn}
+                    items={order.items.map((i) => ({
+                      name: i.name,
+                      variantSku: i.variantSku,
+                      quantity: i.quantity,
+                      unitPricePaise: i.unitPricePaise,
+                    }))}
+                  />
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

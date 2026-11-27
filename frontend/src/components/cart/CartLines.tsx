@@ -12,40 +12,40 @@ export function CartLine({ item, compact = false }: { item: CartViewItem; compac
   const { updateItem, removeItem, pending } = useCart();
 
   return (
-    <div className="flex gap-4 border-b border-oj-forest/10 py-4">
+    <div className="flex gap-5 border-b border-oj-taupe/35 py-6 last:border-b-0">
       <Link
         href={`/products/${item.slug}`}
-        className={`relative shrink-0 overflow-hidden bg-oj-sand/40 ${compact ? "h-20 w-16" : "h-28 w-22"}`}
+        className={`relative shrink-0 overflow-hidden rounded-[2px] bg-oj-sand/40 ${compact ? "h-24 w-[76px]" : "h-32 w-26"}`}
       >
         {item.image ? (
-          <Image src={item.image} alt={item.imageAlt} fill sizes="96px" className="object-cover" />
+          <Image src={item.image} alt={item.imageAlt} fill sizes="96px" className="object-cover transition-transform duration-700 hover:scale-[1.04]" />
         ) : null}
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex items-start justify-between gap-3">
           <Link
             href={`/products/${item.slug}`}
-            className="font-body text-sm font-600 text-oj-forest transition-colors hover:text-oj-gold"
+            className="font-display text-[19px] font-500 leading-snug text-oj-forest transition-colors duration-300 hover:text-oj-gold-text"
           >
             {item.name}
           </Link>
-          <span className="font-body text-sm text-oj-ink">{formatPaise(item.lineTotalPaise)}</span>
+          <span className="shrink-0 font-body text-sm font-500 text-oj-ink">{formatPaise(item.lineTotalPaise)}</span>
         </div>
-        <p className="font-body text-xs text-oj-ink/75">{item.variantLabel}</p>
+        <p className="font-body text-[11px] uppercase tracking-[0.16em] text-oj-muted">{item.variantLabel}</p>
 
-        <div className="mt-auto flex items-center justify-between">
-          <div className="flex items-center border border-oj-forest/20">
+        <div className="mt-auto flex items-center justify-between pt-3">
+          <div className="flex items-center rounded-full border border-oj-taupe/60">
             <button
               type="button"
               aria-label={`Decrease quantity of ${item.name}`}
               disabled={pending}
               onClick={() => updateItem(item.variantSku, item.quantity - 1)}
-              className="px-2.5 py-1.5 text-oj-forest transition-colors hover:text-oj-gold disabled:opacity-40"
+              className="px-3 py-2 text-oj-forest transition-colors hover:text-oj-gold-text disabled:opacity-40"
             >
               <MinusIcon />
             </button>
-            <span aria-live="polite" className="min-w-7 text-center font-body text-xs text-oj-ink">
+            <span aria-live="polite" className="min-w-6 text-center font-body text-xs font-500 text-oj-ink">
               {item.quantity}
             </span>
             <button
@@ -53,7 +53,7 @@ export function CartLine({ item, compact = false }: { item: CartViewItem; compac
               aria-label={`Increase quantity of ${item.name}`}
               disabled={pending || item.quantity >= item.availableStock}
               onClick={() => updateItem(item.variantSku, item.quantity + 1)}
-              className="px-2.5 py-1.5 text-oj-forest transition-colors hover:text-oj-gold disabled:opacity-40"
+              className="px-3 py-2 text-oj-forest transition-colors hover:text-oj-gold-text disabled:opacity-40"
             >
               <PlusIcon />
             </button>
@@ -62,7 +62,7 @@ export function CartLine({ item, compact = false }: { item: CartViewItem; compac
             type="button"
             disabled={pending}
             onClick={() => removeItem(item.variantSku)}
-            className="font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/75 underline-offset-4 transition-colors hover:text-oj-gold hover:underline disabled:opacity-40"
+            className="oj-link font-body text-[10.5px] uppercase tracking-[0.22em] text-oj-muted transition-colors hover:text-oj-forest disabled:opacity-40"
           >
             Remove
           </button>

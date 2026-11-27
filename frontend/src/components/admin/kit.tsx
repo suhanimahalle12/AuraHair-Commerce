@@ -164,16 +164,17 @@ export function Money({ paise }: { paise: number }) {
   return <span>{formatPaise(paise)}</span>;
 }
 
-export function StatusChip({ value }: { value: string }) {
+export function StatusChip({ value, status, label }: { value?: string; status?: string; label?: string }) {
+  const val = value || status || label || "";
   const tone =
-    ["active", "published", "approved", "featured", "delivered", "paid", "processing", "shipped", "captured"].includes(value)
+    ["active", "published", "approved", "featured", "delivered", "paid", "processing", "shipped", "captured"].includes(val)
       ? "border-oj-forest/40 text-oj-forest"
-      : ["pending", "draft", "new"].includes(value)
+      : ["pending", "draft", "new"].includes(val)
         ? "border-oj-gold/50 text-oj-gold"
         : "border-oj-ink/25 text-oj-ink/75";
   return (
     <span className={`inline-block border px-2 py-0.5 font-body text-[10px] font-600 uppercase tracking-[0.12em] ${tone}`}>
-      {value.replace(/_/g, " ")}
+      {(label || val).replace(/_/g, " ")}
     </span>
   );
 }

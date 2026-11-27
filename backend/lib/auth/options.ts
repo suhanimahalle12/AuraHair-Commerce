@@ -111,13 +111,16 @@ export const authOptions: NextAuthOptions = {
         // ghost id. Re-check the DB on every session read and sign them out.
         try {
           await connectDb();
-          const dbUser = await UserModel.findById(token.id).select("role active").lean();
+          const dbUser = await UserModel.findById(token.id).select("name email role active").lean();
           if (!dbUser || dbUser.active === false) {
             return { ...session, user: undefined } as unknown as typeof session;
           }
           session.user.id = token.id;
-          // Role comes from the DB, not the token — demotions apply immediately.
+          // Role and profile fields come from the DB, not the token — demotions
+          // and self-service name changes apply immediately, not just at next login.
           session.user.role = dbUser.role;
+          session.user.name = dbUser.name;
+          session.user.email = dbUser.email;
         } catch (err) {
           logger.error({ err }, "session user re-validation failed");
           return { ...session, user: undefined } as unknown as typeof session;

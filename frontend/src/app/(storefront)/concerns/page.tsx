@@ -16,28 +16,28 @@ export default async function ConcernsPage() {
   const concerns = await getConcerns();
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-14">
+    <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(56px,8vw,112px)]">
       <PageHero
         eyebrow="Hair concerns"
         title="Begin with what your hair is asking for"
         intro="Each concern page reads the problem honestly, then prescribes the ritual — education first, products second."
       />
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2 lg:gap-7">
         {concerns.map((concern, i) => (
           <Reveal key={concern.slug} delay={i * 0.06}>
             <Link
               href={`/concerns/${concern.slug}`}
-              className="group flex h-full flex-col gap-3 border border-oj-forest/15 bg-white/40 p-8 transition-colors duration-500 hover:border-oj-gold/50"
+              className="oj-lift group flex h-full flex-col gap-4 rounded-[2px] border border-oj-taupe/40 bg-white p-8 transition-colors duration-500 hover:border-oj-gold/60 sm:p-10"
             >
-              <h2 className="font-display text-2xl font-500 text-oj-forest transition-colors group-hover:text-oj-gold">
+              <h2 className="font-display text-[30px] font-400 leading-[1.15] text-oj-forest transition-colors duration-500 group-hover:text-oj-gold-text">
                 {concern.title}
               </h2>
               {concern.intro ? (
-                <p className="font-body text-sm font-300 leading-relaxed text-oj-ink/70">
+                <p className="font-body text-[14.5px] font-300 leading-[1.8] text-oj-ink/75">
                   {concern.intro}
                 </p>
               ) : null}
-              <span className="mt-auto pt-3 font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest underline-offset-4 group-hover:text-oj-gold group-hover:underline">
+              <span className="mt-auto border-t border-oj-taupe/30 pt-5 font-body text-[10.5px] font-600 uppercase tracking-[0.28em] text-oj-forest transition-colors duration-300 group-hover:text-oj-gold-text">
                 Read the ritual →
               </span>
             </Link>

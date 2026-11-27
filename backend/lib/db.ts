@@ -80,10 +80,14 @@ async function startEmbeddedMongo(): Promise<typeof mongoose> {
     }
   }
 
-  const baseUri = (cached.mongoServer as { getUri: () => string }).getUri();
+  const server = cached.mongoServer as { getUri: () => string };
+  const baseUri = server.getUri();
   const uri = baseUri.includes("/ojas") ? baseUri : `${baseUri.replace(/\/$/, "")}/ojas`;
   mongoose.set("strictQuery", true);
-  const m = await mongoose.connect(uri, { bufferCommands: false });
+  const m = await mongoose.connect(uri, {
+    bufferCommands: false,
+    serverSelectionTimeoutMS: 10_000,
+  });
   logger.info({ host: m.connection.host, db: m.connection.name }, "Embedded MongoDB connected");
   return m;
 }

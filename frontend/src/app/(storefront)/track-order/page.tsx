@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function TrackOrderPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-14">
+    <div className="mx-auto max-w-5xl px-6 sm:px-8 py-16 lg:py-24">
       <PageHero
         eyebrow="Track order"
         title="Where is my ritual?"

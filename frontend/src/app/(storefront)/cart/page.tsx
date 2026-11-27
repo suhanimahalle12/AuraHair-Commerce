@@ -18,7 +18,7 @@ export default async function CartPage() {
   const upsell = (await getBestSellers(6)).map(toProductCard);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-14">
+    <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-16 lg:py-24">
       <CartPageView upsell={upsell} />
     </div>
   );

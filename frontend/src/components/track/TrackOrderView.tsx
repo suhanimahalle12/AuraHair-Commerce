@@ -57,7 +57,7 @@ export function TrackOrderView() {
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-8">
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 border border-oj-forest/15 bg-white/40 p-8">
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 rounded-[2px] border border-oj-taupe/40 bg-white p-8">
         {error ? <FormAlert tone="error">{error}</FormAlert> : null}
         <TextField
           label="Order number"
@@ -78,14 +78,14 @@ export function TrackOrderView() {
       </form>
 
       {result ? (
-        <section aria-label="Order status" className="border border-oj-forest/15 bg-white/40 p-8">
+        <section aria-label="Order status" className="rounded-[2px] border border-oj-taupe/40 bg-white p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-display text-2xl font-500 text-oj-forest">{result.orderNumber}</h2>
-            <span className="border border-oj-gold/50 px-3 py-1.5 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-gold">
+            <h2 className="font-display text-[26px] font-400 leading-tight text-oj-forest">{result.orderNumber}</h2>
+            <span className="rounded-full border border-oj-gold/50 px-3.5 py-1.5 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-gold-text">
               {STATUS_LABELS[result.status] ?? result.status}
             </span>
           </div>
-          <p className="mt-2 font-body text-xs text-oj-ink/75">
+          <p className="mt-2 font-body text-xs text-oj-muted">
             Placed {new Date(result.placedAt).toLocaleDateString("en-IN", { dateStyle: "long" })}
             {result.shippingMethod ? ` · ${result.shippingMethod} shipping` : ""}
             {result.etaDaysMin !== null ? ` · ${result.etaDaysMin}–${result.etaDaysMax} days in transit` : ""}
@@ -94,7 +94,7 @@ export function TrackOrderView() {
             <p className="mt-2 font-body text-sm text-oj-ink">
               Courier reference:{" "}
               {result.trackingUrl ? (
-                <a href={result.trackingUrl} target="_blank" rel="noopener noreferrer" className="text-oj-gold underline underline-offset-4">
+                <a href={result.trackingUrl} target="_blank" rel="noopener noreferrer" className="text-oj-gold-text underline underline-offset-4">
                   {result.trackingNumber}
                 </a>
               ) : (
@@ -103,25 +103,25 @@ export function TrackOrderView() {
             </p>
           ) : null}
 
-          <ul className="mt-6 border-t border-oj-forest/10 pt-5">
+          <ul className="mt-6 border-t border-oj-taupe/40 pt-5">
             {result.items.map((item, i) => (
-              <li key={i} className="font-body text-sm text-oj-ink/80">
+              <li key={i} className="font-body text-sm text-oj-ink">
                 {item.name} · {item.variantLabel} × {item.quantity}
               </li>
             ))}
           </ul>
 
-          <h3 className="mt-8 font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold">
+          <h3 className="mt-8 font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold-text">
             The journey so far
           </h3>
-          <ol className="mt-4 flex flex-col gap-4 border-l border-oj-forest/15 pl-5">
+          <ol className="mt-4 flex flex-col gap-4 border-l border-oj-taupe/40 pl-5">
             {[...result.history].reverse().map((h, i) => (
               <li key={i} className="relative">
                 <span aria-hidden="true" className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full border border-oj-gold bg-oj-cream" />
                 <p className="font-body text-sm font-600 text-oj-forest">
                   {STATUS_LABELS[h.status] ?? h.status}
                 </p>
-                <p className="font-body text-xs text-oj-ink/75">
+                <p className="font-body text-xs text-oj-muted">
                   {new Date(h.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                   {h.note ? ` — ${h.note}` : ""}
                 </p>

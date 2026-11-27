@@ -74,41 +74,41 @@ export function RitualQuiz({ concerns }: QuizProps) {
   }
 
   const optionClass = (active: boolean) =>
-    `flex flex-col items-start gap-1 border px-6 py-5 text-left transition-colors duration-300 ${
-      active ? "border-oj-gold bg-oj-gold/10" : "border-oj-forest/20 bg-white/40 hover:border-oj-gold/60"
+    `group flex flex-col items-start gap-1.5 rounded-[2px] border px-7 py-6 text-left transition-all duration-500 ease-[cubic-bezier(.16,.84,.44,1)] ${
+      active ? "border-oj-forest bg-white shadow-[inset_0_0_0_1px_var(--oj-forest)]" : "border-oj-taupe/50 bg-white hover:-translate-y-0.5 hover:border-oj-gold hover:shadow-[0_18px_36px_-26px_rgba(48,40,32,0.35)]"
     }`;
 
-  const stepLabel = "font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold";
+  const stepLabel = "font-body text-[10.5px] font-600 uppercase tracking-[0.36em] text-oj-gold-text";
 
   if (step === 3 && regimen) {
     const totalPaise = regimen.reduce((sum, s) => sum + s.product.minPricePaise, 0);
     return (
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-14">
         <div className="text-center">
           <p className={stepLabel}>Your ritual</p>
-          <h2 className="mt-3 font-display text-3xl font-500 text-oj-forest">
+          <h2 className="mt-4 font-display text-[clamp(32px,4.4vw,52px)] font-400 leading-tight text-oj-forest">
             {regimen.length} formulas, in order of use
           </h2>
         </div>
-        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
           {regimen.map((s, i) => (
-            <li key={s.product.id} className="flex flex-col gap-3">
-              <p className="font-body text-[11px] font-700 uppercase tracking-[0.22em] text-oj-forest">
+            <li key={s.product.id} className="flex flex-col gap-4">
+              <p className="border-b border-oj-taupe/40 pb-3 font-body text-[10.5px] font-600 uppercase tracking-[0.3em] text-oj-gold-text">
                 {i + 1} · {s.role}
               </p>
-              <p className="min-h-10 font-body text-xs font-300 leading-relaxed text-oj-ink/75">
+              <p className="min-h-10 font-body text-[13px] font-300 leading-[1.75] text-oj-ink/75">
                 {s.why}
               </p>
               <ProductCard product={s.product} />
             </li>
           ))}
         </ol>
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-5 border-t border-oj-taupe/30 pt-12">
           <button
             type="button"
             disabled={adding || pending}
             onClick={addFullRitual}
-            className="border border-oj-forest bg-oj-forest px-10 py-4 font-body text-[12px] font-600 uppercase tracking-[0.28em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep disabled:opacity-60"
+            className="oj-wipe w-full rounded-[2px] border border-oj-forest bg-oj-forest px-10 py-[18px] font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {adding ? "Adding…" : `Add the full ritual · ${formatPaise(totalPaise)}`}
           </button>
@@ -121,7 +121,7 @@ export function RitualQuiz({ concerns }: QuizProps) {
               setHairType("");
               setScalpState("");
             }}
-            className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-ink/75 underline-offset-4 hover:text-oj-gold hover:underline"
+            className="oj-link font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted transition-colors duration-300 hover:text-oj-forest"
           >
             Start over
           </button>
@@ -131,18 +131,18 @@ export function RitualQuiz({ concerns }: QuizProps) {
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-8">
-      <div className="flex justify-center gap-2" aria-hidden="true">
+    <div className="mx-auto flex max-w-2xl flex-col gap-10">
+      <div className="flex justify-center gap-3" aria-hidden="true">
         {[0, 1, 2].map((i) => (
-          <span key={i} className={`h-1 w-10 ${i <= step ? "bg-oj-gold" : "bg-oj-forest/15"}`} />
+          <span key={i} className={`h-px w-14 transition-colors duration-700 ${i <= step ? "bg-oj-gold" : "bg-oj-taupe/40"}`} />
         ))}
       </div>
 
       {step === 0 ? (
-        <fieldset className="flex flex-col gap-4">
-          <legend className="mb-2 text-center">
+        <fieldset className="flex flex-col gap-3.5">
+          <legend className="mb-6 w-full text-center">
             <span className={stepLabel}>Question 1 of 3</span>
-            <span className="mt-2 block font-display text-2xl font-500 text-oj-forest">
+            <span className="mt-4 block font-display text-[clamp(28px,3.6vw,40px)] font-400 leading-tight text-oj-forest">
               What is your hair asking for?
             </span>
           </legend>
@@ -156,21 +156,21 @@ export function RitualQuiz({ concerns }: QuizProps) {
                 setStep(1);
               }}
             >
-              <span className="font-body text-sm font-600 text-oj-forest">{c.title}</span>
+              <span className="font-display text-[21px] font-500 leading-snug text-oj-forest">{c.title}</span>
             </button>
           ))}
         </fieldset>
       ) : null}
 
       {step === 1 ? (
-        <fieldset className="flex flex-col gap-4">
-          <legend className="mb-2 text-center">
+        <fieldset className="flex flex-col gap-3.5">
+          <legend className="mb-6 w-full text-center">
             <span className={stepLabel}>Question 2 of 3</span>
-            <span className="mt-2 block font-display text-2xl font-500 text-oj-forest">
+            <span className="mt-4 block font-display text-[clamp(28px,3.6vw,40px)] font-400 leading-tight text-oj-forest">
               And its texture?
             </span>
           </legend>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3.5">
             {HAIR_TYPES.map((h) => (
               <button
                 key={h.value}
@@ -181,21 +181,21 @@ export function RitualQuiz({ concerns }: QuizProps) {
                   setStep(2);
                 }}
               >
-                <span className="font-body text-sm font-600 text-oj-forest">{h.label}</span>
+                <span className="font-display text-[21px] font-500 leading-snug text-oj-forest">{h.label}</span>
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(0)} className="mx-auto font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/75 hover:text-oj-gold">
+          <button type="button" onClick={() => setStep(0)} className="mx-auto mt-2 font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted transition-colors duration-300 hover:text-oj-forest">
             ← Back
           </button>
         </fieldset>
       ) : null}
 
       {step === 2 ? (
-        <fieldset className="flex flex-col gap-4">
-          <legend className="mb-2 text-center">
+        <fieldset className="flex flex-col gap-3.5">
+          <legend className="mb-6 w-full text-center">
             <span className={stepLabel}>Question 3 of 3</span>
-            <span className="mt-2 block font-display text-2xl font-500 text-oj-forest">
+            <span className="mt-4 block font-display text-[clamp(28px,3.6vw,40px)] font-400 leading-tight text-oj-forest">
               How does your scalp behave?
             </span>
           </legend>
@@ -210,16 +210,16 @@ export function RitualQuiz({ concerns }: QuizProps) {
                 void fetchRegimen(s.value);
               }}
             >
-              <span className="font-body text-sm font-600 text-oj-forest">{s.label}</span>
-              <span className="font-body text-xs font-300 text-oj-ink/75">{s.hint}</span>
+              <span className="font-display text-[21px] font-500 leading-snug text-oj-forest">{s.label}</span>
+              <span className="font-body text-[13px] font-300 leading-relaxed text-oj-muted">{s.hint}</span>
             </button>
           ))}
           {loading ? (
-            <p aria-live="polite" className="text-center font-body text-xs text-oj-ink/75">
+            <p aria-live="polite" className="text-center font-body text-[12px] tracking-[0.04em] text-oj-muted">
               Composing your ritual…
             </p>
           ) : null}
-          <button type="button" onClick={() => setStep(1)} className="mx-auto font-body text-[11px] uppercase tracking-[0.18em] text-oj-ink/75 hover:text-oj-gold">
+          <button type="button" onClick={() => setStep(1)} className="mx-auto mt-2 font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted transition-colors duration-300 hover:text-oj-forest">
             ← Back
           </button>
         </fieldset>

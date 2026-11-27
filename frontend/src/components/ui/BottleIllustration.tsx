@@ -25,7 +25,7 @@ const DIMS = {
 };
 
 export function BottleIllustration({
-  accent = "#1F3B2E",
+  accent = "var(--oj-bottle-accent, #1F3B2E)",
   nameDisplay = "Niśā",
   subtitleDisplay = "Overnight Elixir",
   size = "md",
@@ -33,18 +33,21 @@ export function BottleIllustration({
   dark = false,
 }: BottleIllustrationProps) {
   const d = DIMS[size];
+  // Colours resolve from CSS variables set by the storefront theme
+  // (.oj-storefront in globals.css); the fallbacks are the original values,
+  // so surfaces outside the storefront render exactly as before.
   const bodyBg = dark
-    ? "linear-gradient(150deg, rgba(46,64,52,.92), rgba(22,40,31,.98))"
-    : "linear-gradient(150deg, #FBF8F1, #EFE6D4)";
-  const textColor = dark ? "#E8DFC8" : "#1F3B2E";
-  const subColor = dark ? "#C6A667" : "#8a887e";
+    ? "linear-gradient(150deg, var(--oj-bottle-dark-from, rgba(46,64,52,.92)), var(--oj-bottle-dark-to, rgba(22,40,31,.98)))"
+    : "linear-gradient(150deg, var(--oj-bottle-from, #FBF8F1), var(--oj-bottle-to, #EFE6D4))";
+  const textColor = dark ? "var(--oj-bottle-dark-text, #E8DFC8)" : "var(--oj-bottle-text, #1F3B2E)";
+  const subColor = dark ? "var(--oj-bottle-dark-sub, #C6A667)" : "var(--oj-bottle-sub, #8a887e)";
   const fontSize = size === "sm" ? "text-sm" : size === "md" ? "text-xl" : "text-3xl";
   const subSize = size === "sm" ? "text-[5px]" : size === "md" ? "text-[7px]" : "text-[9px]";
 
   return (
     <div
       className={`flex flex-col items-center ${d.outer} ${className}`}
-      style={{ filter: "drop-shadow(0 24px 28px rgba(22,40,31,0.24))" }}
+      style={{ filter: "drop-shadow(0 24px 28px var(--oj-bottle-shadow, rgba(22,40,31,0.24)))" }}
       aria-hidden="true"
     >
       {/* Cap */}
@@ -61,7 +64,7 @@ export function BottleIllustration({
           background: bodyBg,
           boxShadow: dark
             ? "inset 12px 0 24px rgba(255,255,255,0.14), inset -14px 0 30px rgba(0,0,0,0.4)"
-            : "inset 8px 0 16px rgba(255,255,255,0.7), inset -10px 0 20px rgba(31,59,46,0.12)",
+            : "inset 8px 0 16px rgba(255,255,255,0.7), inset -10px 0 20px var(--oj-bottle-inset, rgba(31,59,46,0.12))",
         }}
       >
         {/* Highlight streak */}

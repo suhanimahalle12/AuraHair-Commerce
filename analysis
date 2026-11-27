@@ -1,0 +1,710 @@
+# Master Prompt vs Local Implementation — Gap Analysis
+
+> **Date**: 2026-09-04 · **Scope**: Read-only comparison only. Nothing pushed.
+> **Source A**: Local working-tree changes (317 files, documented in `local_changes_report.md`)
+> **Source B**: Phase 0–20 build-out recorded in `FINAL_REPORT.md` + `TEST_EVIDENCE.md`
+> **Source C**: Master prompt sections §1–§65
+
+Legend: ✅ IMPLEMENTED · ⚠️ PARTIAL · ❌ MISSING · 🔒 BLOCKED (external dependency)
+
+---
+
+## SECTION 1 — CRM Foundation
+
+### Contacts
+| Capability | Status | Evidence |
+|---|---|---|
+| Individual contacts | ✅ | `apps/api/src/contacts/`, Phase 5 evidence |
+| Companies / accounts | ✅ | `apps/api/src/companies/`, schema |
+| Contact–company relationships | ✅ | `companyId` FK on Contact, record-sheet |
+| Multiple phones / emails | ⚠️ | Partial — single primary phone/email on Contact; no multi-value field structure |
+| Addresses | ⚠️ | Basic field exists; no structured address model |
+| Tags | ✅ | Tag model + filter confirmed Phase 5 |
+| Custom fields | ✅ | `apps/api/src/fields/`, dynamic fields migration `20260806140000` |
+| Notes | ✅ | Activity model TASK/NOTE types |
+| Documents | ✅ | **New local** — `apps/api/src/documents/` full CRUD + UI panel |
+| Activities / Timeline | ✅ | Activity model + timeline rendering in record sheets |
+| Conversation history | ✅ | EmailThread, Conversation models — Phase 7 baseline |
+| Ownership | ✅ | `ownedById` on Contact/Company/Deal |
+| Teams | ✅ | Team model + migration `20260827150000` |
+| Duplicate detection | ⚠️ | Basic email uniqueness — no fuzzy duplicate detection engine |
+| Contact merging | ✅ | **New local** — `merge-contact-action.tsx` + `contact-mutations.ts` + `contacts-merge.spec.ts` |
+
+### Leads
+| Capability | Status | Evidence |
+|---|---|---|
+| Lead creation | ✅ | `apps/api/src/leads/` — Phase 5 |
+| Lead source | ✅ | Source field on Contact |
+| Lead owner | ✅ | Ownership + assignment |
+| Qualification / scoring | ✅ | `packages/db/src/lead-score.ts` modified locally |
+| Lifecycle stages / status | ✅ | LeadStatus enum, pipeline stages |
+| Lead routing / assignment | ✅ | `apps/api/src/leads/leads.service.ts` |
+| Follow-up / nurturing | ✅ | Sequences feature — Phase 9 |
+| Conversion to deal | ✅ | `convert-dialog.tsx` + `leads-convert.integration.spec.ts` |
+| Duplicate management | ⚠️ | Email uniqueness only |
+| Lost reason | ✅ | `close-reason-dialog.tsx` — Phase 5 |
+| Re-engagement | ⚠️ | Manual — no automated re-engagement workflow |
+
+### Deals / Opportunities
+| Capability | Status | Evidence |
+|---|---|---|
+| Pipelines | ✅ | `apps/api/src/pipelines/` — Phase 5 |
+| Multiple pipelines | ✅ | Multi-pipeline schema confirmed Phase 5 |
+| Pipeline stages | ✅ | Stage model + board view |
+| Deal probability | ✅ | `deal-health.ts` + probability scoring |
+| Deal value / currency | ✅ | Multi-currency Phase 8 (`packages/db/src/fx.ts`) |
+| Expected close date | ✅ | Field on Deal model |
+| Forecast value | ✅ | `forecast-math.ts` + reports |
+| Products / services | ✅ | Commerce migration `20260823120000` + product-form-sheet |
+| Activities / Notes on deals | ✅ | Activity FK on Deal |
+| Documents on deals | ✅ | **New local** — Documents module with `dealId` FK |
+| Deal timeline / stage history | ✅ | Activity timeline on deal sheet |
+| Win/loss reasons | ✅ | Close-reason dialog |
+| Revenue forecasting | ✅ | `forecast-view.tsx` + Phase 12 reports |
+
+### Activities
+| Capability | Status | Evidence |
+|---|---|---|
+| Tasks | ✅ | Activity TASK type |
+| Calls / Meetings | ⚠️ | Model exists; no call recording / transcription yet |
+| Emails | ✅ | EmailThread + inbox — Phase 7 |
+| WhatsApp | ❌ | Not implemented |
+| SMS | ❌ | Not implemented |
+| Reminders / Follow-ups | ✅ | Sequences + workflow triggers |
+| Calendar sync | ❌ | Not implemented |
+| Activity timeline | ✅ | Full timeline in record sheets |
+
+---
+
+## SECTION 2 — Communication Inbox
+
+| Channel | Status | Notes |
+|---|---|---|
+| Email (inbound/outbound) | ✅ | Gmail + Outlook inbox — Phase 7 |
+| WhatsApp | ❌ | No integration |
+| Web chat / website chat | ❌ | Tracking script exists; no chat widget |
+| Voice calls | ❌ | No voice integration |
+| AI voice bot | ❌ | Not implemented |
+| Web forms | ✅ | `apps/api/src/forms/` + public form endpoint |
+| Support conversations | ✅ | Tickets model — `20260827170000` |
+| Manual notes | ✅ | Note activity type |
+| Unified customer timeline | ✅ | Single timeline per contact aggregating all activity types |
+
+---
+
+## SECTION 3 — Complete Customer Timeline
+
+| Item | Status |
+|---|---|
+| Lead created / source | ✅ |
+| First interaction | ✅ |
+| Calls | ⚠️ (model only, no recordings) |
+| Call transcripts | ❌ |
+| Emails | ✅ |
+| WhatsApp | ❌ |
+| Meetings | ⚠️ (model, no calendar sync) |
+| Notes / Documents | ✅ |
+| Quotations / Proposals | ✅ (Quotes feature Phase 8) |
+| Pipeline changes | ✅ |
+| AI actions | ✅ (Agent task log) |
+| Human actions | ✅ |
+| Lead score | ✅ |
+| Next-best action | ✅ (NBA rules engine) |
+| Sentiment | ❌ |
+| Competitor mentions | ❌ |
+
+---
+
+## SECTION 4 — AI Auto-Maintenance of CRM Data (§5)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Conversation summary from call | ❌ | No call transcription integration |
+| Intent / buying signal extraction from WhatsApp | ❌ | No WhatsApp |
+| CRM field update from conversation | ⚠️ | Agent can update contact/deal via MCP write tools — partial |
+| Follow-up task creation | ✅ | Agent tasks engine — Phase 11 |
+| Follow-up email drafting | ✅ | Agent email capability |
+| Lead score update | ✅ | `lead-score.ts` updated locally |
+| Pipeline stage suggestion | ✅ | NBA rules engine |
+| Sentiment detection | ❌ | Not implemented |
+| Objection detection | ❌ | Not implemented |
+| Budget/timeline extraction | ❌ | Not implemented |
+| Competitor mention detection | ❌ | Not implemented |
+| Notify salesperson | ✅ | Notification system Phase 14 |
+
+---
+
+## SECTION 5 — AI Command Center (§6–§7)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Natural-language CRM queries | ✅ | `crm_analytics.ts` agent tool — **new local** |
+| Query structured data | ✅ | Analytics tool: deals, contacts, companies by stage/owner/month |
+| Query conversation history | ⚠️ | Agent can read conversations; no dedicated conv-query tool |
+| Query documents | ⚠️ | Documents stored; no semantic search yet |
+| Query call transcripts | ❌ | No transcription |
+| Query emails | ⚠️ | Agent has email access; no query tool |
+| Query sales performance | ✅ | Analytics tool covers deals by owner/stage/month |
+| Dynamically generate tables | ✅ | `crm-analytics-result.tsx` renders tables |
+| Dynamically generate charts | ⚠️ | Dashboard charts exist; no dynamic chart generation from NL query |
+| Generate reports | ✅ | Reports view + agent-generated summaries |
+| Generate presentations | ❌ | Not implemented |
+| Generate forecasts | ✅ | Forecast view + Phase 12 |
+
+---
+
+## SECTION 6 — Generative Analytics (§8)
+
+| Capability | Status | Notes |
+|---|---|---|
+| NL question → data query | ✅ | `crm_analytics.ts` — new local |
+| Metric validation (no invented numbers) | ✅ | Tool description explicitly states grounded numbers only |
+| KPI cards | ✅ | Dashboard KPI cards |
+| Bar / line / funnel charts | ✅ | Phase 12 chart components |
+| Cohort / heatmap | ❌ | Not implemented |
+| Trend analysis | ✅ | Monthly groupBy in analytics tool |
+| Forecast charts | ✅ | Phase 12 |
+| Pipeline visualization | ✅ | Kanban board + forecast view |
+| Anomaly identification | ❌ | Not implemented |
+| AI recommendations in analytics | ⚠️ | NBA engine does recommendations; analytics tool does not |
+
+---
+
+## SECTION 7 — AI-Generated Presentations (§9)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Generate board presentation from NL request | ❌ | Not implemented |
+| Executive summary | ❌ | Not implemented |
+| Auto-built KPI / chart slide | ❌ | Not implemented |
+| Export / download | ❌ | Not implemented |
+
+---
+
+## SECTION 8 — Predictive CRM (§10)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Lead conversion probability | ✅ | `lead-score.ts` — updated locally |
+| Qualification / engagement score | ✅ | Lead scoring system |
+| Deal close probability | ✅ | `deal-health.ts` — updated locally |
+| Stalled deal detection | ✅ | Deal health scoring |
+| Churn probability | ❌ | Not implemented |
+| Upsell / cross-sell likelihood | ❌ | Not implemented |
+| Revenue forecast | ✅ | Forecast math — updated locally |
+| Weighted pipeline | ✅ | Forecast view |
+| Scenario modeling | ❌ | Not implemented |
+| Confidence + reasoning for predictions | ⚠️ | Deal health returns scores; no explicit confidence/reasoning fields |
+
+---
+
+## SECTION 9 — Next-Best-Action Engine (§11)
+
+| Capability | Status | Notes |
+|---|---|---|
+| NBA per lead / deal / customer | ✅ | `packages/db/src/nba-rules.ts` — updated locally |
+| Recommendations feed | ✅ | `recommendations-feed.tsx` + Phase 11 |
+| Reasoning per recommendation | ✅ | NBA rules include reason field |
+
+---
+
+## SECTION 10 — Autonomous Follow-Up Engine (§12)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Sequence-based follow-ups | ✅ | Sequences module — Phase 9 |
+| Channel-aware follow-up | ⚠️ | Email sequences only; no WhatsApp/voice |
+| Context-aware timing | ⚠️ | Sequence schedules; no timezone / sentiment weighting |
+| AI-decided channel selection | ❌ | Not implemented |
+| Human approval gate for follow-up | ✅ | Agent task approval — Phase 11 |
+
+---
+
+## SECTION 11 — Omnichannel AI Agent (§13)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Voice channel | ❌ | Not implemented |
+| WhatsApp channel | ❌ | Not implemented |
+| Email channel | ✅ | Gmail + Outlook |
+| Web chat | ❌ | Not implemented |
+| Shared cross-channel context | ❌ | Cannot share context across channels that don't exist |
+| Customer context in all channels | ⚠️ | Agent has CRM context in email; multi-channel not present |
+
+---
+
+## SECTION 12 — Human-Like Communication Engine (§14)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Personalization from history | ⚠️ | Agent reads CRM context; no explicit personalization architecture |
+| Tone / style adaptation | ❌ | Not implemented as a structured layer |
+| Language preference | ❌ | Not implemented |
+| Avoid generic AI phrasing | ⚠️ | Eve agent prompts; no formal anti-generic-phrase layer |
+
+---
+
+## SECTION 13 — Long-Term Customer Memory (§15)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Stable facts memory | ⚠️ | CRM fields serve this role; no formal memory module |
+| Interaction memory | ⚠️ | Activity timeline serves this; no vector retrieval |
+| Current state tracking | ✅ | Deal stage + agent task state |
+| Efficient memory retrieval | ❌ | No embedding / vector search implemented |
+| Separated memory tiers | ❌ | Not implemented as formal architecture |
+
+---
+
+## SECTION 14 — AI Autonomy Levels (§16)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Level 0 — AI suggests only | ✅ | Recommendations feed |
+| Level 1 — AI drafts, human approves | ✅ | Agent task approval workflow |
+| Level 2 — Low-risk auto-actions | ✅ | Automated sequences / workflows |
+| Level 3 — Autonomous with escalation | ⚠️ | Partial — agent executes tasks but escalation is rule-based only |
+| Level 4 — Highly autonomous workflows | ❌ | Not implemented |
+| Audit trail for every autonomous action | ✅ | `packages/db/src/audit.ts` — updated locally |
+| Reason / timestamp / model per action | ✅ | AgentTask model records this |
+| Rollback / recovery | ❌ | Not implemented |
+
+---
+
+## SECTION 15 — AI Agent Architecture (§17)
+
+| Agent | Status | Notes |
+|---|---|---|
+| Research Agent (eve) | ✅ | `apps/agent/` — eve framework |
+| CRM Update Agent | ✅ | **New local** — mutation-actor + MCP write tools |
+| Conversation Intelligence Agent | ❌ | No transcription integration |
+| Email Agent | ✅ | Gmail/Outlook agent actions |
+| Follow-Up Agent | ✅ | Sequences + workflows |
+| Revenue Intelligence Agent | ✅ | **New local** — CRM analytics tool |
+| Data Analyst Agent | ✅ | **New local** — analytics tool |
+| Reporting Agent | ✅ | Agent report generation |
+| Data Hygiene Agent | ❌ | Not implemented |
+| Sales Coach Agent | ❌ | Not implemented |
+| Voice Agent | ❌ | Not implemented |
+| WhatsApp Agent | ❌ | Not implemented |
+| Scheduling Agent | ❌ | Not implemented |
+| Compliance Agent | ❌ | Not implemented |
+| Forecasting Agent | ⚠️ | Forecast math exists; no dedicated agent |
+| Manager Assistant | ⚠️ | Dashboard + NBA; no dedicated morning-briefing agent |
+
+---
+
+## SECTION 16 — AI Safety / Control Plane (§18)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Approval gates | ✅ | Agent task approval |
+| Confidence thresholds | ⚠️ | Deal health scores; no universal confidence threshold system |
+| Tool permissions | ✅ | **New local** — MCP role-based tool visibility (`canRead` / `canWrite`) |
+| User permissions + RBAC | ✅ | WorkspaceRole throughout |
+| Action / rate limits | ✅ | `mcp-request-timeout.ts` + task limits |
+| Audit logs | ✅ | `audit.ts` updated |
+| Rollback | ❌ | Not implemented |
+| Escalation rules | ⚠️ | Agent escalates to human on confidence fail; no formal escalation tree |
+| Model fallback | ❌ | Not implemented |
+| Prompt-injection protection | ⚠️ | Eve framework sandboxing; not explicitly audited |
+| Hallucination prevention | ✅ | Analytics tool description explicitly prohibits invented numbers |
+| Human override | ✅ | Approval workflow |
+| Facts vs assumptions labeling | ⚠️ | Analytics tool discloses unconverted currencies; no universal labeling |
+
+---
+
+## SECTION 17 — AI Data Reliability (§19)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Confidence scores on AI-updated fields | ❌ | Not implemented |
+| Source + evidence for AI field changes | ❌ | Not implemented |
+| Audit trail for field changes | ✅ | `audit.ts` records before/after |
+| User can inspect why AI changed a field | ❌ | UI for AI field provenance not present |
+
+---
+
+## SECTION 18 — Event-Driven Architecture (§20)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Event types defined (lead.created etc.) | ✅ | AgentTask triggers + event types |
+| AI workers react to events | ✅ | Eve agent dispatch |
+| Retries / idempotency | ✅ | **New local** — `idempotency.ts` + MCP idempotency migration |
+| Dead-letter / duplicate handling | ⚠️ | Eve dispatch has retry; no formal DLQ |
+| Event ordering | ⚠️ | Queue-based; ordering not guaranteed across workers |
+| Event monitoring | ⚠️ | Agent task logs; no dedicated event bus dashboard |
+
+---
+
+## SECTION 19 — Automation Workflow Builder (§21)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Workflow triggers | ✅ | `workflow-config.ts` + Phase 10 |
+| Conditions | ✅ | Workflow condition engine |
+| Actions (update, assign, notify, email, webhook) | ✅ | Workflow action executor |
+| AI-creates-workflow from NL | ❌ | Not implemented |
+| Visual workflow builder | ✅ | `workflow-detail.tsx` |
+
+---
+
+## SECTION 20 — Sales Manager AI / Daily Briefing (§22, §48)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Needs-attention surface | ✅ | NBA recommendations feed |
+| Recommended actions | ✅ | NBA + agent tasks |
+| Daily AI briefing | ❌ | Not implemented as a scheduled daily brief |
+| Morning summary email | ❌ | Not implemented |
+
+---
+
+## SECTION 21 — Sales Coaching (§23)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Conversation analysis (talk/listen ratio) | ❌ | No call transcription |
+| Discovery quality scoring | ❌ | Not implemented |
+| Objection detection | ❌ | Not implemented |
+| Competitor mention tracking | ❌ | Not implemented |
+| Coaching feedback per salesperson | ❌ | Not implemented |
+| Performance improvement tracking | ❌ | Not implemented |
+
+---
+
+## SECTION 22 — CRM Data Hygiene (§24)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Duplicate detection | ⚠️ | Email uniqueness only |
+| Missing field detection | ❌ | No hygiene agent |
+| Invalid email / phone detection | ❌ | Not implemented |
+| Stale record detection | ❌ | Not implemented |
+| Auto-suggestion of safe fixes | ❌ | Not implemented |
+
+---
+
+## SECTION 23 — Global Search (§25)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Structured search (contacts, deals, companies) | ✅ | Search endpoints exist |
+| Cross-entity global search | ⚠️ | Separate search per entity; no unified global bar |
+| AI semantic search | ❌ | No embedding / vector search |
+| Natural-language search ("customer who asked about pricing") | ❌ | Not implemented |
+
+---
+
+## SECTION 24 — UX Simplicity (§26)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Simple navigation structure | ✅ | Settings sidebar + main nav — Phase 4/15 |
+| Progressive disclosure | ✅ | Sheet-based detail views |
+| Contextual actions | ✅ | Inline action buttons |
+| AI-assisted forms | ⚠️ | Agent can create records; no inline form AI |
+| Natural-language commands | ⚠️ | Agent chat exists; no universal command bar |
+| Keyboard shortcuts | ⚠️ | Not audited |
+| Empty states | ✅ | Phase 4 UI primitives |
+| 1–3 click workflows | ✅ | Quick-add sheet, inline edits |
+
+---
+
+## SECTION 25 — Role-Based UI Experiences (§27)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Role-specific home dashboards | ⚠️ | Single dashboard; role-based data filtering exists but UI does not adapt layout by role |
+| Salesperson-focused view | ⚠️ | Partial — tasks, leads, pipeline all accessible |
+| CEO/manager-focused view | ⚠️ | Dashboard exists; no explicit role-based layout switching |
+
+---
+
+## SECTION 26 — Mobile Experience (§28)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Responsive layout | ✅ | Tailwind responsive classes throughout |
+| Mobile lead view | ✅ | Responsive tables/sheets |
+| Mobile pipeline | ⚠️ | Kanban may overflow on small screens — not verified |
+| Mobile AI | ⚠️ | Agent chat is text-based; should work on mobile |
+
+---
+
+## SECTION 27 — Enterprise Requirements (§29)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Multi-tenancy | ✅ | Workspace model throughout |
+| Organization management | ✅ | Workspace + org admin |
+| Teams | ✅ | Teams migration + members table |
+| RBAC | ✅ | WorkspaceRole |
+| SSO readiness | ✅ | `apps/api/src/auth/` SSO provider migration |
+| MFA | ✅ | **New local** — full TOTP MFA implementation |
+| Audit logs | ✅ | `audit.ts` |
+| Data export | ✅ | Export routes Phase 14 |
+| Import | ✅ | Import model Phase 14 |
+| Webhooks | ✅ | Webhook infrastructure |
+| API keys | ✅ | API key model + migration |
+| Rate limiting | ✅ | MCP request timeout + API guards |
+| Custom fields | ✅ | Dynamic fields migration |
+| Localization | ❌ | Not implemented |
+| Timezone handling | ⚠️ | Dates stored as UTC; no per-user timezone display layer |
+| Notification preferences | ✅ | `userNotificationPref` — Phase 14 |
+
+---
+
+## SECTION 28 — Security (§30)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Authentication | ✅ | Better-Auth + sessions |
+| Authorization / RBAC | ✅ | WorkspaceRole checks throughout |
+| MFA | ✅ | **New local** — TOTP with audit hook |
+| IDOR protection | ✅ | Tenant-scoped queries |
+| SQL injection | ✅ | Prisma parameterized queries |
+| XSS | ✅ | React escaping + CSP |
+| CSRF | ✅ | Better-Auth CSRF handling |
+| SSRF | ⚠️ | Not explicitly audited |
+| Prompt injection | ⚠️ | Eve sandbox; not formally tested |
+| AI data leakage | ⚠️ | Tenant isolation in MCP; not formally penetration tested |
+| Tenant isolation | ✅ | Workspace-scoped all queries |
+| Secrets exposure | ✅ | No secrets in code; env var pattern |
+
+---
+
+## SECTION 29 — MCP Implementation (Architecture requirement)
+
+| MCP Domain | Status | Tools Implemented | Notes |
+|---|---|---|---|
+| `crm-core-mcp` | ✅ **New local** | get_contact, search_contacts, get_deal, create_lead, update_contact, update_deal, change_deal_stage | 7 tools with RBAC |
+| `conversation-mcp` | ❌ | None | Not implemented |
+| `communication-mcp` (email) | ❌ | None | Email exists in API but not as MCP domain |
+| `voice-mcp` | ❌ | None | No voice integration |
+| `calendar-mcp` | ❌ | None | No calendar integration |
+| `analytics-mcp` | ⚠️ | Partial — analytics agent tool exists but not as MCP server | `crm_analytics.ts` is an eve tool, not MCP |
+| `documents-mcp` | ❌ | None | Documents API exists; no MCP server |
+| `workflow-mcp` | ❌ | None | Workflows exist; no MCP interface |
+| `knowledge-mcp` | ❌ | None | Not implemented |
+| `finance-mcp` | ❌ | None | Not implemented |
+| `admin-mcp` | ❌ | None | Not implemented |
+| MCP HTTP controller | ✅ | `mcp.controller.ts` | StreamableHTTP transport |
+| MCP idempotency | ✅ | `20260903094518_add_mcp_idempotency_record` migration | DB-level |
+| MCP request timeout | ✅ | `mcp-request-timeout.ts` | Config-driven |
+| MCP permission model | ✅ | `mcp-permissions.ts` — canRead / canWrite per role | Discovery-time auth |
+| MCP audit logging | ✅ | `mcp.controller.ts` logs tool calls | Via NestJS logger |
+| MCP tool registry / gateway | ❌ | No centralized registry | Single server only |
+| Dynamic tool selection | ❌ | Static tool set per server | Not implemented |
+| Multi-agent MCP routing | ❌ | Not implemented | Single MCP server |
+
+### MCP Security Model
+| Requirement | Status | Notes |
+|---|---|---|
+| Auth on every call | ✅ | `checkToolAccess()` in every handler |
+| Tenant isolation | ✅ | `ctx.workspaceId` in `McpToolContext` |
+| Role-based tool visibility | ✅ | Tools not registered if role insufficient |
+| Approval gate for sensitive actions | ✅ | `confirm: true` required in write tool schemas |
+| Audit log every tool call | ⚠️ | NestJS logger; not stored in audit table |
+| Malformed parameter handling | ✅ | Zod validation on every tool shape |
+| Idempotency | ✅ | DB-level idempotency record |
+
+---
+
+## SECTION 30 — Observability (§32–§33)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Structured logs | ✅ | NestJS Logger with JSON fields |
+| Request IDs | ✅ | requestId in audit records |
+| Error monitoring | ⚠️ | Logs exist; no Sentry/DataDog integration |
+| API metrics | ⚠️ | Not configured |
+| AI call metrics (model, tokens, latency) | ⚠️ | AgentTask records model; token cost not tracked |
+| AI cost per lead/org/month | ❌ | Not implemented |
+| Queue metrics | ⚠️ | Basic — no dedicated metrics dashboard |
+
+---
+
+## SECTION 31 — AI Cost Control (§34)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Model routing (small vs large) | ❌ | Not implemented — single model used |
+| Caching AI responses | ❌ | Not implemented |
+| Token budgeting | ❌ | Not implemented |
+| Cost display per lead/org/month | ❌ | Not implemented |
+| Deterministic logic before AI | ✅ | NBA rules use deterministic scoring before AI |
+
+---
+
+## SECTION 32 — Universal Command Bar (§49)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Global command bar (press shortcut → type action) | ❌ | Not implemented |
+| "create lead John..." from command bar | ❌ | Not implemented |
+| "show overdue tasks" from command bar | ❌ | Not implemented |
+
+---
+
+## SECTION 33 — Proactive CRM (§47)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Proactive high-intent lead alerts | ✅ | Recommendations feed |
+| Pipeline at-risk alerts | ⚠️ | Deal health exists; no push notification |
+| Response time degradation alerts | ❌ | Not implemented |
+| Forecast miss warning | ⚠️ | Forecast view shows trends; no proactive alert |
+| Notification overload prevention | ⚠️ | Notification prefs exist; no importance ranking |
+
+---
+
+## SECTION 34 — AI Correction Loop (§46)
+
+| Capability | Status | Notes |
+|---|---|---|
+| Capture when human overrides AI | ❌ | Not implemented |
+| Use corrections to improve prompts | ❌ | Not implemented |
+| Track correction patterns | ❌ | Not implemented |
+
+---
+
+## SECTION 35 — Data Provenance (§45)
+
+| Capability | Status | Notes |
+|---|---|---|
+| AI field change provenance (source, confidence, timestamp) | ❌ | Audit log captures before/after but no confidence or source-reference field |
+| User-inspectable AI edit history | ❌ | Not surfaced in UI |
+
+---
+
+## SECTION 36 — Testing (§56)
+
+| Type | Status | Evidence |
+|---|---|---|
+| Unit tests | ✅ | 175 pass / 17 files — Phase 19 |
+| Integration tests | ✅ | `apps/api/test/` — 411 pass on 40 files |
+| MCP integration tests | ✅ | **New local** — `mcp-core`, `mcp-http`, `mcp-request-timeout` specs |
+| Contact merge tests | ✅ | **New local** — `contacts-merge.spec.ts` |
+| Documents tests | ✅ | **New local** — `documents.spec.ts` |
+| MFA integration tests | ✅ | **New local** — `packages/auth/test/mfa.integration.spec.ts` |
+| E2E tests | ⚠️ | `e2e-lead-to-deal.spec.ts`, `e2e-mcp-journey.spec.ts` new; not run yet (uncommitted) |
+| Visual / browser QA | ❌ | No Playwright installed — blocked |
+| Performance tests | ❌ | Not implemented |
+
+---
+
+## SUMMARY MATRIX
+
+### ✅ Fully Implemented (from local changes + prior phases)
+
+1. Complete contact / lead / deal / company CRM
+2. Multi-pipeline with stages, probability, forecast
+3. Custom dynamic fields
+4. Email inbox (Gmail + Outlook)
+5. Sequences (automated nurturing)
+6. Workflow builder with triggers, conditions, actions
+7. Quotes and products (commerce)
+8. Multi-currency with FX
+9. Gamification (sales motivation)
+10. NBA (Next-Best-Action) engine
+11. Agent task center + approval flow
+12. Reports and forecast views
+13. Notifications system
+14. Audit log
+15. Web forms + public form endpoint
+16. Tickets / support
+17. Teams + RBAC
+18. API keys
+19. Data export / import
+20. SSO readiness
+21. **MFA (TOTP) — new local**
+22. **Documents module (upload, list, delete per contact/company/deal) — new local**
+23. **MCP core server (crm-core-mcp: 7 tools with RBAC) — new local**
+24. **Contact merge — new local**
+25. **CRM analytics agent tool (NL → grounded numbers) — new local**
+26. **Mutation actor identity system — new local**
+27. **Deal mutations DB primitives — new local**
+28. **MCP idempotency — new local**
+29. Landing pages + SEO/AEO/GEO
+30. Marketing campaigns
+31. Recommendations feed
+
+---
+
+### ⚠️ Partially Implemented
+
+1. Duplicate detection (email uniqueness only; no fuzzy matching)
+2. Global search (per-entity, not unified)
+3. AI autonomy levels 3–4 (partial)
+4. Role-based UI experiences (data filtered by role; layout doesn't adapt)
+5. Timezone handling (UTC stored; no per-user display layer)
+6. Event-driven architecture (basic dispatch; no formal DLQ or event ordering guarantee)
+7. AI confidence on field updates (scores exist for deals/leads; not stored per field change)
+8. Analytics MCP (analytics tool is Eve tool, not MCP domain)
+9. Proactive alerts (recommendations exist; no push/scheduled alerts)
+10. Mobile pipeline view (not verified on small screens)
+11. MCP audit logging (NestJS logger only; not stored in `audit` table)
+
+---
+
+### ❌ Not Implemented (Missing from local changes)
+
+| # | Feature | Prompt Section | Priority |
+|---|---|---|---|
+| 1 | WhatsApp integration | §3, §5, §13 | P1 |
+| 2 | Voice / call recording | §3, §5, §13 | P1 |
+| 3 | Call transcription + AI analysis | §5, §23 | P1 |
+| 4 | Calendar sync (Google/Outlook) | §3, §28 | P1 |
+| 5 | AI-generated presentations | §9 | P2 |
+| 6 | Universal command bar | §49 | P2 |
+| 7 | Daily AI briefing (scheduled) | §48 | P2 |
+| 8 | AI Sales Coaching | §23 | P2 |
+| 9 | Semantic / vector search | §25 | P2 |
+| 10 | AI data provenance per field | §19, §45 | P2 |
+| 11 | AI correction loop | §46 | P2 |
+| 12 | Customer long-term memory (vector) | §15 | P2 |
+| 13 | Churn / upsell prediction | §10 | P2 |
+| 14 | Scenario modeling | §10 | P2 |
+| 15 | AI cost control / model routing | §34 | P2 |
+| 16 | conversation-mcp server | MCP §additional | P2 |
+| 17 | communication-mcp server | MCP §additional | P2 |
+| 18 | analytics-mcp server (formal) | MCP §additional | P2 |
+| 19 | documents-mcp server | MCP §additional | P3 |
+| 20 | workflow-mcp server | MCP §additional | P3 |
+| 21 | finance-mcp server | MCP §additional | P3 |
+| 22 | admin-mcp server | MCP §additional | P3 |
+| 23 | knowledge-mcp server | MCP §additional | P3 |
+| 24 | MCP tool registry / gateway | MCP §additional | P2 |
+| 25 | Dynamic tool selection per agent | MCP §additional | P2 |
+| 26 | CRM Data Hygiene agent | §24 | P3 |
+| 27 | Compliance agent | §17 | P3 |
+| 28 | SMS integration | §3 | P3 |
+| 29 | Web chat widget | §2 | P2 |
+| 30 | Localization | §29 | P3 |
+| 31 | AI cohort / heatmap analytics | §8 | P3 |
+| 32 | Model fallback / failover | §18 | P2 |
+| 33 | Prompt injection formal testing | §18, §30 | P1 |
+| 34 | AI data leakage formal testing | §30 | P1 |
+| 35 | SSRF audit | §30 | P1 |
+| 36 | Rollback / recovery for AI actions | §16, §18 | P2 |
+| 37 | Competitor mention tracking | §5, §23 | P2 |
+| 38 | Sentiment analysis layer | §5 | P2 |
+| 39 | Performance / load testing | §31 | P1 |
+| 40 | Visual / browser QA (Playwright) | §57 | P1 |
+
+---
+
+## Issues
+
+1. RISK — All 317 local changes are uncommitted. Losing the working tree loses all new features (MFA, Documents, MCP, Contact Merge, Analytics).
+   Fix: Commit all changes immediately.
+2. NOT DONE — WhatsApp and Voice are §1 requirements (omnichannel). They are completely absent. Most of §5, §13, §23 depend on them.
+   Fix: Requires external provider integration (Twilio / Vonage / WATI or similar).
+3. NOT DONE — MCP has only 1 of the 11 recommended domain servers. `crm-core-mcp` exists; all others are missing.
+   Fix: Implement `conversation-mcp` and `analytics-mcp` as next priority.
+4. RISK — AI prompt injection and data leakage have not been formally tested against adversarial inputs (§30 requirement).
+   Fix: Add security test suite for MCP tool inputs and agent prompts.
+5. NOT DONE — No visual / browser QA has been performed (Playwright not installed). The §57 requirement is completely blocked.
+   Fix: Install Playwright and run visual regression on core flows.

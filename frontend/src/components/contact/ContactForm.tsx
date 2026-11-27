@@ -49,25 +49,25 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
       {error ? <FormAlert tone="error">{error}</FormAlert> : null}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextField label="Your name" name="name" value={name} onChange={setName} autoComplete="name" />
         <TextField label="Email" name="email" type="email" value={email} onChange={setEmail} autoComplete="email" />
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextField label="Phone (optional)" name="phone" value={phone} onChange={setPhone} autoComplete="tel" />
         <TextField label="Subject (optional)" name="subject" value={subject} onChange={setSubject} />
       </div>
-      <label className="flex flex-col gap-1.5">
-        <span className="font-body text-[11px] font-600 uppercase tracking-[0.22em] text-oj-forest">
+      <label className="flex flex-col gap-2">
+        <span className="font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-muted">
           Your message
         </span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={6}
-          className="border border-oj-forest/25 bg-white/60 px-4 py-3 font-body text-sm text-oj-ink outline-none focus:border-oj-gold"
+          className="rounded-[2px] border border-oj-taupe/60 bg-white px-4 py-3.5 font-body text-sm leading-relaxed text-oj-ink outline-none transition-[border-color,box-shadow] duration-300 hover:border-oj-taupe focus:border-oj-gold focus:shadow-[0_0_0_3px_rgba(182,154,104,0.15)]"
         />
       </label>
       <SubmitButton pending={pending}>Send message</SubmitButton>

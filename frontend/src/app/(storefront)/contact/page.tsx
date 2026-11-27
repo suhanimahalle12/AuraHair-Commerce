@@ -20,24 +20,24 @@ export default async function ContactPage() {
   const address = settings?.address;
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-14">
+    <div className="mx-auto max-w-5xl px-6 sm:px-8 py-[clamp(56px,8vw,112px)]">
       <PageHero
         eyebrow="Contact"
         title="Write to the atelier"
         intro="Questions about a formula, an order, or your scalp's opinion of the weather — all welcome."
       />
-      <div className="grid gap-12 lg:grid-cols-3">
+      <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
         <div className="lg:col-span-2">
           <ContactForm />
         </div>
-        <aside aria-label="Contact details" className="h-fit border border-oj-forest/15 bg-white/40 p-8">
-          <h2 className="font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold">
+        <aside aria-label="Contact details" className="h-fit rounded-[2px] border border-oj-taupe/40 bg-white p-8 sm:p-10 lg:sticky lg:top-28">
+          <h2 className="oj-eyebrow border-b border-oj-taupe/30 pb-4">
             The atelier
           </h2>
-          <div className="mt-5 flex flex-col gap-4 font-body text-sm font-300 leading-relaxed text-oj-ink/80">
+          <div className="mt-6 flex flex-col gap-5 font-body text-[14px] font-300 leading-[1.8] text-oj-ink/80">
             {settings?.supportEmail ? (
               <p>
-                <a href={`mailto:${settings.supportEmail}`} className="text-oj-forest underline-offset-4 hover:text-oj-gold hover:underline">
+                <a href={`mailto:${settings.supportEmail}`} className="font-display text-[19px] text-oj-forest underline decoration-oj-taupe/60 underline-offset-[5px] transition-colors duration-300 hover:text-oj-gold-text hover:decoration-oj-gold">
                   {settings.supportEmail}
                 </a>
               </p>
@@ -51,7 +51,7 @@ export default async function ContactPage() {
                 {address.city}, {address.state} {address.postalCode}
               </address>
             ) : null}
-            <p className="text-xs text-oj-ink/75">
+            <p className="border-t border-oj-taupe/30 pt-5 text-[12px] leading-[1.7] text-oj-muted">
               Replies within one business day, Monday to Saturday, 10:00–18:00 IST.
             </p>
           </div>

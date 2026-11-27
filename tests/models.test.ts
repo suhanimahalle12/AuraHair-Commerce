@@ -42,19 +42,24 @@ describe("Mongoose schemas (Phase 0 smoke, real in-memory MongoDB)", () => {
     const registered = mongoose.modelNames().sort();
     expect(registered).toEqual(
       [
+        "AdminSession",
         "Announcement",
         "AuditLog",
         "BlogPost",
         "Cart",
+        "Category",
         "Collection",
         "Concern",
         "ContactSubmission",
         "Counter",
         "Coupon",
         "CouponRedemption",
+        "EmailCampaign",
         "Faq",
+        "GiftCard",
         "HomepageSection",
         "Ingredient",
+        "LoginHistory",
         "LoyaltyAccount",
         "LoyaltyTransaction",
         "NewsletterSubscriber",
@@ -62,9 +67,14 @@ describe("Mongoose schemas (Phase 0 smoke, real in-memory MongoDB)", () => {
         "Payment",
         "PolicyPage",
         "Product",
+        "PushNotification",
+        "PushSubscription",
         "QAThread",
+
         "Redirect",
+        "ReturnRequest",
         "Review",
+        "Segment",
         "Settings",
         "ShippingMethod",
         "SupportTicket",
@@ -73,6 +83,7 @@ describe("Mongoose schemas (Phase 0 smoke, real in-memory MongoDB)", () => {
         "User",
         "Wishlist",
       ].sort(),
+
     );
   });
 

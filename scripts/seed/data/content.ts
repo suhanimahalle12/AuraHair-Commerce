@@ -289,6 +289,30 @@ export const policies: SeedPolicy[] = [
     content:
       "<h2>Where and how fast</h2><p>We ship across India. Standard: 2–4 business days to metros, 4–7 elsewhere, ₹150 (free above ₹3,000). Express: next business day to major metros for orders before 2 pm IST, ₹350.</p><h2>Dispatch</h2><p>Orders placed before 2 pm IST dispatch the same business day from our Bengaluru atelier. You receive tracking by email the moment the courier scans the parcel.</p><h2>Packaging</h2><p>Bottles travel in moulded recycled-paper cradles — no plastic fill. If anything arrives damaged, photograph it within 48 hours and we replace it without debate.</p>",
   },
+  {
+    title: "Cancellation Policy",
+    slug: "cancellation",
+    content:
+      "<h2>Order Cancellation Window</h2><p>Orders can be cancelled free of charge within 2 hours of placement or before dispatch confirmation. Once your order has dispatched from our atelier, it cannot be cancelled in transit, but can be returned upon delivery per our Refund Policy.</p><h2>How to Cancel</h2><p>To request a cancellation, visit your Account Dashboard or email care@ojas.in immediately with your order number.</p>",
+  },
+  {
+    title: "FAQ",
+    slug: "faq",
+    content:
+      "<h2>Frequently Asked Questions</h2><p>Find answers to common questions about OJAS Ayurvedic rituals, cold-pressed botanicals, order tracking, shipping, and returns. Our customer care team is also available Monday to Saturday to assist you directly.</p>",
+  },
+  {
+    title: "Contact Us",
+    slug: "contact",
+    content:
+      "<h2>Get in Touch with Our Atelier</h2><p>Whether you need personalized Ayurvedic haircare advice, assistance with an existing order, or wholesale inquiries, our team in Bengaluru is here to help.</p><p>Email: care@ojas.in<br />Hours: Monday–Saturday, 10:00–18:00 IST</p>",
+  },
+  {
+    title: "About Us",
+    slug: "about",
+    content:
+      "<h2>The OJAS Story — Ayurvedic Atelier</h2><p>OJAS began when formulation chemist Meera Iyer brought her grandmother's traditional hair oil recipes into the laboratory. Discovering that industrial heat destroyed key phytonutrients, OJAS was born to marry cold-pressed botanical extraction with rigorous modern clinical standards.</p><h2>Our Craft</h2><p>Every batch is formulated in small quantities at our atelier in Bengaluru, using wild-harvested herbs including Bhringraj, Amla, Brahmi, and Hibiscus.</p>",
+  },
 ];
 
 export interface SeedHomepageSection {

@@ -15,7 +15,7 @@ export default async function RitualPage() {
   const concerns = await getConcerns();
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-14">
+    <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(56px,8vw,112px)]">
       <PageHero
         eyebrow="The Ritual"
         title="Three questions. One composed ritual."

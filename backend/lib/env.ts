@@ -30,6 +30,15 @@ const envSchema = z.object({
   // Email
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("OJAS <onboarding@resend.dev>"),
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().optional(),
+  SMTP_SECURE: z
+    .string()
+    .optional()
+    .transform((v) => v === "true"),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASS: z.string().optional(),
+  SMTP_FROM: z.string().optional(),
 
   // Payments (Phase 3) — the active online gateway; COD is toggled in Settings
   PAYMENT_PROVIDER: z.enum(["razorpay", "stripe"]).default("razorpay"),

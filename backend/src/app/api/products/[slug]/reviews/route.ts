@@ -45,7 +45,10 @@ export const POST = withErrorHandling(
     if (!product) return jsonError(404, "product_not_found", "Product not found");
 
     const session = await getServerSession(authOptions);
-    const userId = session?.user?.id ? new Types.ObjectId(session.user.id) : null;
+    const userId =
+      session?.user?.id && Types.ObjectId.isValid(session.user.id)
+        ? new Types.ObjectId(session.user.id)
+        : null;
 
     let verifiedOrderId: Types.ObjectId | null = null;
     if (userId) {

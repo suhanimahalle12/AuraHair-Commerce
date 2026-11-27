@@ -46,15 +46,15 @@ function FooterGroup({
 }) {
   return (
     <nav aria-label={heading}>
-      <p className="mb-4.5 font-body text-[11px] font-600 uppercase tracking-[0.2em] text-oj-gold-light">
+      <p className="mb-6 font-body text-[10.5px] font-600 uppercase tracking-[0.3em] text-oj-gold-light">
         {heading}
       </p>
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col gap-3.5">
         {links.map((l) => (
           <li key={l.href}>
             <Link
               href={l.href}
-              className="font-body text-sm font-300 text-oj-sand/70 transition-colors hover:text-oj-gold-light"
+              className="oj-link font-body text-[13.5px] font-300 tracking-[0.01em] text-oj-sand/75 transition-colors duration-300 hover:text-oj-gold-light"
             >
               {l.label}
             </Link>
@@ -80,20 +80,20 @@ export function Footer({ storeName, social, policyLinks }: FooterProps) {
   const bottomLinks = policyLinks.slice(0, 3);
 
   return (
-    <footer className="bg-oj-forest-deep text-oj-sand/80">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-10 pt-[clamp(48px,7vw,84px)] md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+    <footer className="mt-auto bg-oj-forest-deep text-oj-sand/80">
+      <div className="mx-auto grid max-w-7xl px-6 sm:px-8 lg:px-12 gap-12 pb-14 pt-[clamp(56px,8vw,104px)] md:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1fr]">
         <div>
-          <p className="pl-[0.32em] font-display text-[30px] font-500 uppercase leading-none tracking-[0.32em] text-oj-cream">
+          <p className="pl-[0.32em] font-display text-[30px] font-400 uppercase leading-none tracking-[0.32em] text-oj-cream">
             {storeName}
           </p>
-          <p className="mt-1 pl-[0.4em] font-body text-[9px] font-500 uppercase tracking-[0.4em] text-oj-gold-light">
+          <p className="mt-2 pl-[0.4em] font-body text-[8.5px] font-500 uppercase tracking-[0.4em] text-oj-gold-light">
             Ayurvedic Atelier
           </p>
-          <p className="mt-5 max-w-[280px] font-body text-sm font-300 leading-[1.7] text-oj-sand/70">
+          <p className="mt-7 max-w-[300px] font-body text-[13.5px] font-300 leading-[1.85] text-oj-sand/70">
             Small-batch Ayurvedic haircare, composed in the Bengaluru atelier and held to a modern
             clinical standard.
           </p>
-          <div className="mt-5 flex gap-3.5">
+          <div className="mt-8 flex gap-3">
             {socialChips.map((s) => (
               <a
                 key={s.key}
@@ -101,7 +101,7 @@ export function Footer({ storeName, social, policyLinks }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.name}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-oj-gold-light/35 font-body text-xs text-oj-gold-light transition-colors hover:border-oj-gold-light hover:bg-oj-gold-light/10"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-oj-gold-light/25 font-body text-[11px] uppercase tracking-[0.06em] text-oj-gold-light transition-all duration-500 hover:-translate-y-0.5 hover:border-oj-gold-light hover:bg-oj-gold-light hover:text-oj-forest-deep"
               >
                 {s.label}
               </a>
@@ -114,17 +114,17 @@ export function Footer({ storeName, social, policyLinks }: FooterProps) {
         <FooterGroup heading="Support" links={supportLinks} />
       </div>
 
-      <div className="border-t border-oj-gold-light/18">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-center sm:flex-row sm:text-left">
-          <p className="font-body text-xs text-oj-sand/60">
+      <div className="border-t border-oj-gold-light/12">
+        <div className="mx-auto flex max-w-7xl px-6 sm:px-8 lg:px-12 flex-col items-center justify-between gap-4 py-6 text-center sm:flex-row sm:text-left">
+          <p className="font-body text-[11px] tracking-[0.08em] text-oj-sand/60">
             © {new Date().getFullYear()} {storeName} Ayurvedic Atelier · Made in India
           </p>
-          <nav aria-label="Policies" className="flex flex-wrap justify-center gap-4">
+          <nav aria-label="Policies" className="flex flex-wrap justify-center gap-6">
             {bottomLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="font-body text-xs text-oj-sand/60 transition-colors hover:text-oj-gold-light"
+                className="font-body text-[11px] tracking-[0.08em] text-oj-sand/60 transition-colors duration-300 hover:text-oj-gold-light"
               >
                 {l.label}
               </Link>

@@ -26,11 +26,11 @@ export function Pagination({
   const pages = Array.from({ length: pageCount }, (_, i) => i + 1);
 
   return (
-    <nav aria-label="Pagination" className="mt-14 flex items-center justify-center gap-2">
+    <nav aria-label="Pagination" className="mt-20 flex items-center justify-center gap-1.5 border-t border-oj-taupe/40 pt-10">
       {page > 1 ? (
         <Link
           href={hrefFor(page - 1)}
-          className="px-3 py-2 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest hover:text-oj-gold"
+          className="px-4 py-2 font-body text-[10.5px] font-600 uppercase tracking-[0.26em] text-oj-forest transition-colors duration-300 hover:text-oj-gold-text"
         >
           ← Prev
         </Link>
@@ -40,7 +40,7 @@ export function Pagination({
           <span
             key={p}
             aria-current="page"
-            className="border border-oj-gold px-3.5 py-2 font-body text-xs font-600 text-oj-gold"
+            className="flex h-10 min-w-10 items-center justify-center rounded-full bg-oj-forest px-3 font-body text-[12px] font-600 text-oj-cream"
           >
             {p}
           </span>
@@ -48,7 +48,7 @@ export function Pagination({
           <Link
             key={p}
             href={hrefFor(p)}
-            className="border border-transparent px-3.5 py-2 font-body text-xs text-oj-ink/70 transition-colors hover:text-oj-gold"
+            className="flex h-10 min-w-10 items-center justify-center rounded-full border border-transparent px-3 font-body text-[12px] text-oj-ink/75 transition-colors duration-300 hover:border-oj-taupe/60 hover:text-oj-forest"
           >
             {p}
           </Link>
@@ -57,7 +57,7 @@ export function Pagination({
       {page < pageCount ? (
         <Link
           href={hrefFor(page + 1)}
-          className="px-3 py-2 font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest hover:text-oj-gold"
+          className="px-4 py-2 font-body text-[10.5px] font-600 uppercase tracking-[0.26em] text-oj-forest transition-colors duration-300 hover:text-oj-gold-text"
         >
           Next →
         </Link>

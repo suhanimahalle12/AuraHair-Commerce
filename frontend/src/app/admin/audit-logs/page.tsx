@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AField, AInput, ASelect, useAdminApi } from "@/components/admin/kit";
 
 interface LogRow {
@@ -12,12 +13,67 @@ interface LogRow {
   createdAt: string;
 }
 
+type LogTab = "activity" | "audit";
+
 /**
- * Users & Access → Activity Logs / Audit Logs. Both sidebar entries open this
- * page — they read the same append-only AuditLog collection (CLAUDE.md §5);
- * one feed viewed live, filtered and exported to satisfy either use case.
+ * Users & Access → Activity Logs vs Audit Logs are two views over the same
+ * append-only AuditLog collection (CLAUDE.md §5), split by action category:
+ * admin-account/role/access changes ("admin-users.*") are audit-sensitive,
+ * everything else is day-to-day team activity. Never mixed in either view.
  */
-export default function AuditLogsAdminPage() {
+function isAuditAction(action: string): boolean {
+  return action.startsWith("admin-users.");
+}
+
+const COPY: Record<LogTab, { title: string; subtitle: string; empty: string; filename: string }> = {
+  activity: {
+    title: "Activity logs",
+    subtitle: "Day-to-day team actions — products, orders, content, and more.",
+    empty: "No activity matches these filters.",
+    filename: "ojas-activity-log",
+  },
+  audit: {
+    title: "Audit logs",
+    subtitle: "Security-sensitive events — admin account, role, and access changes.",
+    empty: "No audit events match these filters.",
+    filename: "ojas-audit-log",
+  },
+};
+
+function toCsv(rows: LogRow[]): string {
+  const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  const lines = [
+    "action,entity_type,entity_id,actor_email,at",
+    ...rows.map((r) =>
+      [esc(r.action), esc(r.entityType), esc(r.entityId ?? ""), esc(r.actorEmail ?? "system"), new Date(r.createdAt).toISOString()].join(","),
+    ),
+  ];
+  return lines.join("\r\n");
+}
+
+function downloadCsv(filename: string, rows: LogRow[]) {
+  const blob = new Blob([toCsv(rows)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${filename}-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function AuditLogsAdminPageInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const urlTab = searchParams.get("tab") === "audit" ? "audit" : "activity";
+  const [tab, setTabState] = useState<LogTab>(urlTab);
+
+  useEffect(() => setTabState(urlTab), [urlTab]);
+
+  function setTab(t: LogTab) {
+    setTabState(t);
+    router.replace(`/admin/audit-logs?tab=${t}`, { scroll: false });
+  }
+
   const api = useAdminApi();
   const [items, setItems] = useState<LogRow[]>([]);
   const [entityTypes, setEntityTypes] = useState<string[]>([]);
@@ -34,32 +90,51 @@ export default function AuditLogsAdminPage() {
     if (to) params.set("to", to);
     const data = await api<{ items: LogRow[]; entityTypes: string[] }>(`/api/admin/audit-logs?${params}`);
     if (data) {
-      setItems(data.items);
-      setEntityTypes(data.entityTypes);
+      const filtered = data.items.filter((row) => (tab === "audit" ? isAuditAction(row.action) : !isAuditAction(row.action)));
+      setItems(filtered);
+      setEntityTypes(Array.from(new Set(filtered.map((row) => row.entityType))).sort());
     }
-  }, [api, query, entityType, from, to]);
+  }, [api, query, entityType, from, to, tab]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  const exportUrl = `/api/admin/audit-logs?format=csv${entityType ? `&entityType=${encodeURIComponent(entityType)}` : ""}${query ? `&q=${encodeURIComponent(query)}` : ""}${from ? `&from=${from}` : ""}${to ? `&to=${to}` : ""}`;
+  useEffect(() => {
+    setEntityType("");
+  }, [tab]);
+
+  const copy = COPY[tab];
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-500 text-oj-forest">Activity &amp; audit logs</h1>
-          <p className="mt-1 font-body text-sm font-300 text-oj-ink/70">
-            Append-only record of every admin action — who did what, to what, and when.
-          </p>
+          <h1 className="font-display text-3xl font-500 text-oj-forest">{copy.title}</h1>
+          <p className="mt-1 font-body text-sm font-300 text-oj-ink/70">{copy.subtitle}</p>
         </div>
-        <a
-          href={exportUrl}
+        <button
+          type="button"
+          onClick={() => downloadCsv(copy.filename, items)}
           className="border border-oj-forest/30 px-4 py-2.5 font-body text-[11px] font-600 uppercase tracking-[0.16em] text-oj-forest hover:border-oj-gold hover:text-oj-gold"
         >
           Export CSV
-        </a>
+        </button>
+      </div>
+
+      <div className="flex gap-2">
+        {(["activity", "audit"] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setTab(t)}
+            className={`border px-5 py-2.5 font-body text-[11px] font-600 uppercase tracking-[0.16em] transition-colors ${
+              tab === t ? "border-oj-gold bg-oj-gold/10 text-oj-forest" : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"
+            }`}
+          >
+            {t === "activity" ? "Activity Logs" : "Audit Logs"}
+          </button>
+        ))}
       </div>
 
       <div className="flex flex-wrap items-end gap-3">
@@ -112,7 +187,7 @@ export default function AuditLogsAdminPage() {
             {items.length === 0 ? (
               <tr>
                 <td colSpan={4} className="px-4 py-10 text-center font-body text-sm text-oj-ink/75">
-                  No activity matches these filters.
+                  {copy.empty}
                 </td>
               </tr>
             ) : null}
@@ -120,5 +195,13 @@ export default function AuditLogsAdminPage() {
         </table>
       </div>
     </div>
+  );
+}
+
+export default function AuditLogsAdminPage() {
+  return (
+    <Suspense>
+      <AuditLogsAdminPageInner />
+    </Suspense>
   );
 }

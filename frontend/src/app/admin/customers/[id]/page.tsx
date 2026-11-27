@@ -10,19 +10,35 @@ import { formatPaise } from "@/lib/money";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- admin document
 type Doc = Record<string, any>;
 
+interface SegmentOption {
+  _id: string;
+  name: string;
+  slug: string;
+  type: "automated" | "manual";
+  color?: string;
+}
+
 export default function CustomerDetailPage() {
   const { id } = useParams<{ id: string }>();
   const api = useAdminApi();
   const { toast } = useToast();
   const [data, setData] = useState<{ customer: Doc; orders: Doc[]; loyalty: Doc | null } | null>(null);
   const [segments, setSegments] = useState<string[]>([]);
+  const [availableSegments, setAvailableSegments] = useState<SegmentOption[]>([]);
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
-    const res = await api<{ customer: Doc; orders: Doc[]; loyalty: Doc | null }>(`/api/admin/customers/${id}`);
+    const [res, segRes] = await Promise.all([
+      api<{ customer: Doc; orders: Doc[]; loyalty: Doc | null }>(`/api/admin/customers/${id}`),
+      api<{ items: SegmentOption[] }>("/api/admin/segments"),
+    ]);
+
     if (res) {
       setData(res);
       setSegments(res.customer.segments ?? []);
+    }
+    if (segRes?.items) {
+      setAvailableSegments(segRes.items);
     }
   }, [api, id]);
 
@@ -36,6 +52,29 @@ export default function CustomerDetailPage() {
   const ltv = orders
     .filter((o) => ["paid", "processing", "shipped", "delivered"].includes(o.status))
     .reduce((sum, o) => sum + (o.amounts?.totalPaise ?? 0), 0);
+
+  const toggleSegmentTag = (tag: string) => {
+    const lower = tag.toLowerCase();
+    const exists = segments.some((s) => s.toLowerCase() === lower);
+    if (exists) {
+      setSegments(segments.filter((s) => s.toLowerCase() !== lower));
+    } else {
+      setSegments([...segments, tag]);
+    }
+  };
+
+  const handleSaveSegments = async () => {
+    setSaving(true);
+    const res = await api<{ customer: Doc }>(`/api/admin/customers/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ segments }),
+    });
+    setSaving(false);
+    if (res) {
+      toast("Customer segments saved successfully.");
+      void load();
+    }
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -64,25 +103,57 @@ export default function CustomerDetailPage() {
         ))}
       </div>
 
-      <section aria-label="Segments" className="border border-oj-forest/15 bg-white/40 p-6">
-        <h2 className="mb-3 font-display text-xl font-500 text-oj-forest">Segments</h2>
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="min-w-64 flex-1">
-            <TagInput values={segments} onChange={setSegments} placeholder="vip, salon-partner… + Enter" />
+      <section aria-label="Customer Segments" className="border border-oj-forest/15 bg-white/40 p-6 flex flex-col gap-4">
+        <div>
+          <h2 className="font-display text-xl font-500 text-oj-forest">Customer Segments</h2>
+          <p className="mt-1 font-body text-xs text-oj-ink/70">
+            View assigned automated rules and manage manual segment tags for this customer.
+          </p>
+        </div>
+
+        {/* Quick-toggle Segment Badges */}
+        {availableSegments.length > 0 && (
+          <div>
+            <span className="font-body text-[10px] font-700 uppercase tracking-[0.16em] text-oj-forest/80 block mb-2">
+              Available Database Segments
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {availableSegments.map((seg) => {
+                const active = segments.some(
+                  (s) => s.toLowerCase() === seg.slug.toLowerCase() || s.toLowerCase() === seg.name.toLowerCase()
+                );
+                return (
+                  <button
+                    type="button"
+                    key={seg._id}
+                    onClick={() => toggleSegmentTag(seg.slug)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 font-body text-xs transition-colors border ${
+                      active
+                        ? "border-oj-forest bg-oj-forest text-oj-sand font-600 shadow-xs"
+                        : "border-oj-forest/20 bg-white/80 text-oj-forest hover:border-oj-gold hover:bg-oj-gold/10"
+                    }`}
+                  >
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: seg.color ?? "#2E4034" }} />
+                    {seg.name}
+                    {seg.type === "automated" && (
+                      <span className="text-[9px] opacity-75 uppercase tracking-wider">(Auto)</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <AButton
-            disabled={saving}
-            onClick={async () => {
-              setSaving(true);
-              const res = await api<{ customer: Doc }>(`/api/admin/customers/${id}`, {
-                method: "PATCH",
-                body: JSON.stringify({ segments }),
-              });
-              setSaving(false);
-              if (res) toast("Segments saved.");
-            }}
-          >
-            {saving ? "Saving…" : "Save segments"}
+        )}
+
+        <div className="flex flex-wrap items-end gap-3 pt-2">
+          <div className="min-w-64 flex-1">
+            <span className="font-body text-[10px] font-700 uppercase tracking-[0.16em] text-oj-forest/80 block mb-1">
+              Custom Segment Tags
+            </span>
+            <TagInput values={segments} onChange={setSegments} placeholder="vip, gold-member, hair-fall… + Enter" />
+          </div>
+          <AButton disabled={saving} onClick={handleSaveSegments}>
+            {saving ? "Saving…" : "Save Segments"}
           </AButton>
         </div>
       </section>

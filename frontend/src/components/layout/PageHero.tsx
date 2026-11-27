@@ -14,21 +14,21 @@ export function PageHero({
   quickAnswer?: string | null;
 }) {
   return (
-    <header className="mb-14 flex flex-col items-center gap-4 text-center">
-      <Reveal className="flex flex-col items-center gap-4">
-        <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold-text">
+    <header className="mb-16 flex flex-col items-center gap-5 text-center sm:mb-20">
+      <Reveal className="flex flex-col items-center gap-5">
+        <p className="font-body text-[10.5px] font-600 uppercase tracking-[0.36em] text-oj-gold-text">
           {eyebrow}
         </p>
-        <h1 className="max-w-2xl font-display text-4xl font-500 leading-tight text-oj-forest sm:text-5xl">
+        <h1 className="max-w-3xl font-display text-[clamp(38px,5.4vw,68px)] font-400 leading-[1.04] tracking-[-0.01em] text-oj-forest">
           {title}
         </h1>
         {intro ? (
-          <p className="max-w-xl font-body text-sm font-300 leading-relaxed text-oj-ink/70">
+          <p className="max-w-xl font-body text-[15px] font-300 leading-[1.8] text-oj-ink/75">
             {intro}
           </p>
         ) : null}
         {quickAnswer ? (
-          <p className="mt-2 max-w-2xl border-l-2 border-oj-gold bg-white/40 px-6 py-4 text-left font-body text-sm leading-relaxed text-oj-ink">
+          <p className="mt-4 max-w-2xl rounded-[2px] border border-oj-taupe/40 border-l-oj-gold bg-white px-7 py-5 text-left font-body text-[14px] leading-[1.8] text-oj-ink [border-left-width:2px]">
             {quickAnswer}
           </p>
         ) : null}

@@ -52,50 +52,50 @@ export default async function ConfirmationPage({ params, searchParams }: PagePro
   const isCod = order.payment.provider === "cod";
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-20">
-      <header className="mb-10 text-center">
-        <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold">
+    <div className="mx-auto max-w-2xl px-6 sm:px-8 py-20 lg:py-28">
+      <header className="mb-14 text-center">
+        <p className="font-body text-[10.5px] font-600 uppercase tracking-[0.42em] text-oj-gold-text">
           Order {order.orderNumber}
         </p>
-        <h1 className="mt-3 font-display text-4xl font-500 text-oj-forest">{copy.title}</h1>
-        <p className="mx-auto mt-3 max-w-md font-body text-sm font-300 leading-relaxed text-oj-ink/70">
+        <h1 className="mt-4 font-display text-[clamp(34px,5vw,54px)] font-400 leading-tight text-oj-forest">{copy.title}</h1>
+        <p className="mx-auto mt-4 max-w-md font-body text-sm font-300 leading-[1.8] text-oj-muted">
           {copy.body}
         </p>
       </header>
 
-      <section aria-label="Order summary" className="border border-oj-forest/15 bg-white/40 p-8">
-        <ul className="flex flex-col gap-3 border-b border-oj-forest/10 pb-5">
+      <section aria-label="Order summary" className="rounded-[2px] border border-oj-taupe/40 bg-white p-7 sm:p-10">
+        <ul className="flex flex-col gap-4 border-b border-oj-taupe/40 pb-6">
           {order.items.map((item) => (
             <li key={item.variantSku} className="flex justify-between gap-4 font-body text-sm text-oj-ink">
-              <span className="text-oj-ink/80">
+              <span className="text-oj-ink">
                 {item.productName}{" "}
-                <span className="text-oj-ink/75">· {item.variantLabel} × {item.quantity}</span>
+                <span className="text-oj-muted">· {item.variantLabel} × {item.quantity}</span>
               </span>
               <span>{formatPaise(item.lineTotalPaise)}</span>
             </li>
           ))}
         </ul>
-        <dl className="flex flex-col gap-2.5 py-5 font-body text-sm text-oj-ink/80">
+        <dl className="flex flex-col gap-3.5 py-6 font-body text-sm text-oj-ink">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPaise(a.subtotalPaise)}</dd></div>
           {a.discountPaise > 0 ? (
-            <div className="flex justify-between text-oj-gold"><dt>Discount</dt><dd>− {formatPaise(a.discountPaise)}</dd></div>
+            <div className="flex justify-between text-oj-gold-text"><dt>Discount</dt><dd>− {formatPaise(a.discountPaise)}</dd></div>
           ) : null}
           <div className="flex justify-between">
             <dt>Shipping</dt>
             <dd>{a.shippingPaise === 0 ? "Complimentary" : formatPaise(a.shippingPaise)}</dd>
           </div>
-          <div className="flex justify-between text-oj-ink/75">
+          <div className="flex justify-between text-oj-muted">
             <dt>Includes GST</dt>
             <dd>{formatPaise(a.taxPaise)}</dd>
           </div>
         </dl>
-        <div className="flex justify-between border-t border-oj-forest/10 pt-4">
-          <span className="font-body text-[11px] font-700 uppercase tracking-[0.22em] text-oj-forest">
+        <div className="flex items-baseline justify-between border-t border-oj-taupe/40 pt-6">
+          <span className="font-body text-[10.5px] font-600 uppercase tracking-[0.28em] text-oj-forest">
             {isCod ? "To pay on delivery" : "Paid"}
           </span>
-          <span className="font-display text-2xl text-oj-forest">{formatPaise(a.totalPaise)}</span>
+          <span className="font-display text-[30px] leading-none text-oj-forest">{formatPaise(a.totalPaise)}</span>
         </div>
-        <p className="mt-6 font-body text-xs leading-relaxed text-oj-ink/75">
+        <p className="mt-7 font-body text-xs font-300 leading-[1.8] text-oj-muted">
           Delivering to {order.shippingAddress.fullName}, {order.shippingAddress.line1}
           {order.shippingAddress.line2 ? `, ${order.shippingAddress.line2}` : ""},{" "}
           {order.shippingAddress.city}, {order.shippingAddress.state}{" "}
@@ -104,16 +104,16 @@ export default async function ConfirmationPage({ params, searchParams }: PagePro
         </p>
       </section>
 
-      <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+      <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
         <Link
           href="/track-order"
-          className="border border-oj-forest bg-oj-forest px-8 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-sand transition-colors duration-500 hover:bg-oj-forest-deep"
+          className="oj-wipe rounded-[2px] border border-oj-forest bg-oj-forest px-8 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-cream"
         >
           Track your order
         </Link>
         <Link
           href="/shop"
-          className="border border-oj-forest/30 px-8 py-3.5 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-forest transition-colors hover:border-oj-gold hover:text-oj-gold"
+          className="rounded-[2px] border border-oj-forest/25 px-8 py-4 font-body text-[11px] font-600 uppercase tracking-[0.28em] text-oj-forest transition-colors duration-500 hover:border-oj-forest hover:bg-oj-forest hover:text-oj-cream"
         >
           Continue browsing
         </Link>

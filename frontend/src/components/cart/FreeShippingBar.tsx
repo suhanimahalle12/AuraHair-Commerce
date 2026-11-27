@@ -13,15 +13,15 @@ export function FreeShippingBar({ cart }: { cart: CartView }) {
   );
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="font-body text-xs text-oj-ink/70">
+    <div className="flex flex-col gap-2.5">
+      <p className="font-body text-xs font-400 tracking-[0.02em] text-oj-muted">
         {reached
           ? "Your ritual ships complimentary."
           : `${formatPaise(cart.remainingForFreeShippingPaise)} away from complimentary shipping.`}
       </p>
-      <div className="h-[3px] w-full bg-oj-forest/10" role="presentation">
+      <div className="h-[2px] w-full overflow-hidden rounded-full bg-oj-sand" role="presentation">
         <div
-          className="h-full bg-oj-gold transition-[width] duration-700 ease-out"
+          className="h-full rounded-full bg-oj-gold transition-[width] duration-700 ease-[cubic-bezier(.16,.84,.44,1)]"
           style={{ width: `${progress}%` }}
         />
       </div>

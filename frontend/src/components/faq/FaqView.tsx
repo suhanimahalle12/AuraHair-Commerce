@@ -35,9 +35,9 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
   }, [visible]);
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-8">
-      <div className="flex items-center gap-3 border border-oj-forest/25 bg-white/60 px-5 py-4 focus-within:border-oj-gold">
-        <SearchIcon className="h-4 w-4 shrink-0 text-oj-forest/80" />
+    <div className="mx-auto flex max-w-3xl flex-col gap-10">
+      <div className="flex items-center gap-4 rounded-[2px] border border-oj-taupe/60 bg-white px-5 py-4 transition-[border-color,box-shadow] duration-300 hover:border-oj-taupe focus-within:border-oj-gold focus-within:shadow-[0_0_0_3px_rgba(182,154,104,0.15)]">
+        <SearchIcon className="h-4 w-4 shrink-0 text-oj-muted" />
         <label htmlFor="faq-search" className="sr-only">Search the FAQ</label>
         <input
           id="faq-search"
@@ -45,16 +45,16 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search questions…"
-          className="w-full bg-transparent font-body text-sm text-oj-ink outline-none placeholder:text-oj-ink/40"
+          className="w-full bg-transparent font-body text-sm text-oj-ink outline-none"
         />
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-center gap-2.5">
         <button
           type="button"
           aria-pressed={activeCategory === null}
           onClick={() => setActiveCategory(null)}
-          className={`border px-4 py-2 font-body text-[11px] font-600 uppercase tracking-[0.14em] transition-colors ${activeCategory === null ? "border-oj-gold text-oj-gold" : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"}`}
+          className={`rounded-full border px-5 py-2.5 font-body text-[10.5px] font-600 uppercase tracking-[0.2em] transition-all duration-300 ${activeCategory === null ? "border-oj-forest bg-oj-forest text-oj-cream" : "border-oj-taupe/50 bg-white text-oj-ink/80 hover:border-oj-forest hover:text-oj-forest"}`}
         >
           All
         </button>
@@ -64,7 +64,7 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
             type="button"
             aria-pressed={activeCategory === c}
             onClick={() => setActiveCategory(activeCategory === c ? null : c)}
-            className={`border px-4 py-2 font-body text-[11px] font-600 uppercase tracking-[0.14em] transition-colors ${activeCategory === c ? "border-oj-gold text-oj-gold" : "border-oj-forest/20 text-oj-ink/75 hover:text-oj-gold"}`}
+            className={`rounded-full border px-5 py-2.5 font-body text-[10.5px] font-600 uppercase tracking-[0.2em] transition-all duration-300 ${activeCategory === c ? "border-oj-forest bg-oj-forest text-oj-cream" : "border-oj-taupe/50 bg-white text-oj-ink/80 hover:border-oj-forest hover:text-oj-forest"}`}
           >
             {c}
           </button>
@@ -76,22 +76,22 @@ export function FaqView({ faqs }: { faqs: FaqEntry[] }) {
       </p>
 
       {grouped.length === 0 ? (
-        <p className="py-10 text-center font-body text-sm text-oj-ink/75">
+        <p className="py-16 text-center font-display text-[22px] italic text-oj-muted">
           Nothing matches — try a different word, or ask us via the contact page.
         </p>
       ) : (
         grouped.map(([category, entries]) => (
           <section key={category} aria-label={category}>
-            <h2 className="mb-4 font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold">
+            <h2 className="oj-eyebrow mb-2 mt-4">
               {category}
             </h2>
-            <div className="flex flex-col">
+            <div className="flex flex-col border-t border-oj-taupe/40">
               {entries.map((f) => (
-                <details key={f.question} className="group border-b border-oj-forest/10 py-4">
-                  <summary className="cursor-pointer list-none font-body text-[15px] font-600 text-oj-forest transition-colors hover:text-oj-gold [&::-webkit-details-marker]:hidden">
+                <details key={f.question} className="group border-b border-oj-taupe/40">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 font-display text-[20px] font-500 leading-snug text-oj-forest transition-colors duration-300 hover:text-oj-gold-text sm:text-[22px] [&::-webkit-details-marker]:hidden after:mt-0.5 after:shrink-0 after:font-body after:text-[22px] after:font-200 after:leading-none after:text-oj-gold after:transition-transform after:duration-500 after:content-['+'] group-open:after:rotate-45">
                     {f.question}
                   </summary>
-                  <p className="mt-3 font-body text-sm font-300 leading-relaxed text-oj-ink/80">
+                  <p className="-mt-1 max-w-[64ch] pb-7 pr-10 font-body text-[14.5px] font-300 leading-[1.85] text-oj-ink/80">
                     {f.answer}
                   </p>
                 </details>

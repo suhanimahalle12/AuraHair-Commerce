@@ -65,24 +65,24 @@ export default async function JournalArticlePage({ params }: PageProps) {
       <ShareRail title={post.title} path={`/journal/${post.slug}`} />
 
       {/* ── Article Header ────────────────────────────────────────────── */}
-      <header className="mx-auto max-w-[800px] px-6 pt-12 pb-10 text-center">
-        <Reveal className="flex flex-col items-center gap-4">
-          <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold">
+      <header className="mx-auto max-w-[860px] px-6 sm:px-8 pt-[clamp(56px,8vw,112px)] pb-[clamp(40px,6vw,72px)] text-center">
+        <Reveal className="flex flex-col items-center gap-6">
+          <p className="font-body text-[10.5px] font-600 uppercase tracking-[0.36em] text-oj-gold-text">
             {post.publishedAt
               ? new Date(post.publishedAt).toLocaleDateString("en-IN", { dateStyle: "long" })
               : ""}
             {post.tags[0] ? ` · ${post.tags[0]}` : ""}
           </p>
-          <h1 className="font-display font-500 leading-tight text-oj-forest text-[clamp(34px,5vw,56px)]">
+          <h1 className="font-display font-400 leading-[1.04] tracking-[-0.01em] text-oj-forest text-[clamp(38px,5.6vw,72px)]">
             {post.title}
           </h1>
           {post.excerpt ? (
-            <p className="max-w-[620px] font-body text-base font-300 leading-relaxed text-oj-ink/75">
+            <p className="max-w-[620px] font-display text-[clamp(19px,2vw,23px)] font-400 italic leading-[1.55] text-oj-ink/75">
               {post.excerpt}
             </p>
           ) : null}
           {post.seo?.quickAnswer ? (
-            <div className="mt-4 max-w-[620px] border-l-2 border-oj-gold bg-white/40 px-6 py-4 text-left font-body text-sm leading-relaxed text-oj-ink">
+            <div className="mt-4 max-w-[620px] rounded-[2px] border-l border-oj-gold bg-white px-7 py-5 text-left font-body text-[14px] leading-[1.8] text-oj-ink">
               <span className="font-600 text-oj-forest">Summary: </span>
               {post.seo.quickAnswer}
             </div>
@@ -91,23 +91,23 @@ export default async function JournalArticlePage({ params }: PageProps) {
       </header>
 
       {/* ── Main Layout: Sidebar TOC + Body ───────────────────────────── */}
-      <div className="mx-auto max-w-7xl px-6 pb-20 grid gap-10 lg:grid-cols-[260px_1fr]">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 pb-[clamp(72px,10vw,140px)] grid gap-12 lg:grid-cols-[240px_1fr] lg:gap-20">
         {/* Left: TOC sticky sidebar */}
         <aside className="lg:col-span-1">
           {toc.length > 1 ? (
             <nav
               aria-label="Table of contents"
-              className="border border-oj-forest/12 bg-[#FBF8F1] rounded-2xl p-6 lg:sticky lg:top-28"
+              className="rounded-[2px] border border-oj-taupe/40 bg-white p-6 lg:sticky lg:top-28 lg:border-0 lg:border-l lg:bg-transparent lg:py-2 lg:pl-6 lg:pr-0"
             >
-              <p className="font-body text-[11px] font-700 uppercase tracking-[0.22em] text-oj-gold">
+              <p className="oj-eyebrow">
                 In this letter
               </p>
-              <ol className="mt-4 flex flex-col gap-3">
+              <ol className="mt-5 flex flex-col gap-3.5">
                 {toc.map((item) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className="font-body text-[13px] font-300 text-oj-ink/70 hover:text-oj-gold transition-colors"
+                      className="font-body text-[13px] font-300 leading-snug text-oj-ink/75 transition-colors duration-300 hover:text-oj-gold-text"
                     >
                       {item.label}
                     </a>
@@ -122,7 +122,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
         <main className="max-w-[740px] lg:col-span-1">
           <article className="prose-ojas">
             <div
-              className="flex flex-col gap-6 font-body text-[16px] font-300 leading-[1.85] text-oj-ink/85 [&_em]:italic [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-[28px] [&_h2]:font-500 [&_h2]:text-oj-forest [&_p]:m-0 [&_strong]:font-600 [&_strong]:text-oj-forest [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+              className="flex max-w-[68ch] flex-col gap-6 font-body text-[16px] font-300 leading-[1.9] text-oj-ink/85 [&_a]:text-oj-gold-text [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:border-l [&_blockquote]:border-oj-gold [&_blockquote]:pl-6 [&_blockquote]:font-display [&_blockquote]:text-[22px] [&_blockquote]:italic [&_blockquote]:leading-[1.5] [&_blockquote]:text-oj-forest [&_em]:italic [&_h2]:mt-10 [&_h2]:scroll-mt-32 [&_h2]:font-display [&_h2]:text-[clamp(28px,3.2vw,36px)] [&_h2]:font-400 [&_h2]:leading-tight [&_h2]:text-oj-forest [&_h3]:mt-4 [&_h3]:font-display [&_h3]:text-[24px] [&_h3]:font-400 [&_h3]:text-oj-forest [&_li]:mt-2 [&_p]:m-0 [&_strong]:font-600 [&_strong]:text-oj-forest [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-oj-gold [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:marker:text-oj-gold-text"
               dangerouslySetInnerHTML={{ __html: html }}
             />
           </article>
@@ -130,15 +130,15 @@ export default async function JournalArticlePage({ params }: PageProps) {
           {/* Author bios */}
           <aside
             aria-label="About the author"
-            className="mt-12 flex items-center gap-5 border border-oj-forest/12 bg-[#FBF8F1] rounded-2xl p-7"
+            className="mt-16 flex items-center gap-6 rounded-[2px] border-y border-oj-taupe/40 py-8"
           >
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-oj-forest font-display text-xl text-oj-sand">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-oj-sand font-display text-2xl text-oj-forest">
               {post.author.name.charAt(0)}
             </div>
             <div>
-              <p className="font-body text-sm font-700 text-oj-forest">{post.author.name}</p>
+              <p className="font-display text-[22px] font-500 leading-tight text-oj-forest">{post.author.name}</p>
               {post.author.bio ? (
-                <p className="mt-1 font-body text-xs font-300 leading-relaxed text-oj-ink/60">
+                <p className="mt-1.5 font-body text-[13px] font-300 leading-[1.75] text-oj-muted">
                   {post.author.bio}
                 </p>
               ) : null}
@@ -147,25 +147,25 @@ export default async function JournalArticlePage({ params }: PageProps) {
 
           {/* citation details if present */}
           {post.seo?.citationSummary ? (
-            <p className="mt-8 border border-oj-gold/20 bg-oj-sand/20 rounded-2xl p-6 font-body text-sm leading-relaxed text-oj-ink/80">
+            <p className="mt-8 rounded-[2px] border border-oj-gold/25 bg-oj-sand/30 p-7 font-body text-[14px] leading-[1.8] text-oj-ink/85">
               <span className="font-600 text-oj-forest">In brief: </span>
               {post.seo.citationSummary}
             </p>
           ) : null}
 
           {/* Comments section */}
-          <section aria-labelledby="comments-heading" className="mt-16 border-t border-oj-forest/10 pt-12">
-            <h2 id="comments-heading" className="font-display text-2xl font-500 text-oj-forest mb-8">
+          <section aria-labelledby="comments-heading" className="mt-20 border-t border-oj-taupe/40 pt-14">
+            <h2 id="comments-heading" className="mb-10 font-display text-[clamp(28px,3.4vw,38px)] font-400 leading-tight text-oj-forest">
               Voices ({approvedComments.length})
             </h2>
             {approvedComments.length > 0 ? (
-              <ul className="mb-10 flex flex-col gap-6">
+              <ul className="mb-12 flex flex-col border-t border-oj-taupe/30">
                 {approvedComments.map((comment, i) => (
-                  <li key={i} className="border-b border-oj-forest/10 pb-6">
-                    <p className="font-body text-sm font-300 leading-relaxed text-oj-ink/80">
+                  <li key={i} className="border-b border-oj-taupe/30 py-6">
+                    <p className="font-body text-[14.5px] font-300 leading-[1.8] text-oj-ink/85">
                       {comment.body}
                     </p>
-                    <p className="mt-2 font-body text-[11px] font-600 uppercase tracking-[0.14em] text-oj-ink/50">
+                    <p className="mt-3 font-body text-[10px] font-600 uppercase tracking-[0.22em] text-oj-muted">
                       {comment.authorName} ·{" "}
                       {new Date(comment.createdAt).toLocaleDateString("en-IN", { dateStyle: "medium" })}
                     </p>
@@ -173,7 +173,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
                 ))}
               </ul>
             ) : (
-              <p className="mb-8 font-body text-sm font-300 text-oj-ink/60">
+              <p className="mb-10 font-body text-sm font-300 text-oj-muted">
                 No comments yet — begin the conversation.
               </p>
             )}
@@ -184,29 +184,29 @@ export default async function JournalArticlePage({ params }: PageProps) {
 
       {/* ── Related articles grid ───────────────────────────────────────── */}
       {related.length > 0 ? (
-        <section className="bg-[#FBF8F1] border-t border-oj-forest/10 py-16">
-          <div className="mx-auto max-w-7xl px-6">
-            <h2 className="mb-10 font-display font-500 text-oj-forest text-[clamp(28px,4vw,44px)]">
+        <section className="border-t border-oj-taupe/30 bg-oj-pearl py-[clamp(72px,10vw,140px)]">
+          <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+            <h2 className="mb-[clamp(40px,6vw,64px)] font-display font-400 leading-tight text-oj-forest text-[clamp(32px,4.4vw,52px)]">
               Further letters
             </h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
               {related.map((r) => (
                 <Link
                   key={r.slug}
                   href={`/journal/${r.slug}`}
-                  className="group flex flex-col justify-between border border-oj-forest/12 rounded-2xl bg-white p-7 transition-colors hover:border-oj-gold"
+                  className="oj-lift group flex flex-col justify-between rounded-[2px] border border-oj-taupe/40 bg-white p-8 transition-colors duration-500 hover:border-oj-gold/60"
                 >
                   <div>
-                    <h3 className="font-display text-[21px] font-500 leading-snug text-oj-forest transition-colors group-hover:text-oj-gold">
+                    <h3 className="font-display text-[24px] font-400 leading-[1.2] text-oj-forest transition-colors duration-500 group-hover:text-oj-gold-text">
                       {r.title}
                     </h3>
                     {r.excerpt ? (
-                      <p className="mt-2.5 font-body text-xs font-300 leading-relaxed text-oj-ink/60 line-clamp-3">
+                      <p className="mt-3 font-body text-[13.5px] font-300 leading-[1.75] text-oj-ink/75 line-clamp-3">
                         {r.excerpt}
                       </p>
                     ) : null}
                   </div>
-                  <span className="mt-5 font-body text-[11px] font-600 uppercase tracking-[0.1em] text-oj-gold transition-all duration-300 group-hover:pl-1">
+                  <span className="mt-8 border-t border-oj-taupe/30 pt-5 font-body text-[10.5px] font-600 uppercase tracking-[0.24em] text-oj-gold-text transition-all duration-500 group-hover:tracking-[0.3em]">
                     Read article →
                   </span>
                 </Link>

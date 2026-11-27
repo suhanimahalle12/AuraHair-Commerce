@@ -14,15 +14,23 @@ export interface User {
   phone?: string;
   image?: string;
   birthday?: Date; // powers the loyalty birthday perk
+  gender?: string;
   emailVerifiedAt?: Date;
   marketingOptIn: boolean;
-  /** Admin-managed customer segment tags (e.g. "vip", "salon-partner"). */
+  notificationPreferences?: {
+    orderUpdates: boolean;
+    promotionalEmails: boolean;
+    smsNotifications: boolean;
+    newsletter: boolean;
+  };
   segments: string[];
   /** Deactivated users cannot sign in (admin-user management). */
   active: boolean;
   addresses: Address[];
   passwordResetTokenHash?: string;
   passwordResetExpiresAt?: Date;
+  twoFactorEnabled?: boolean;
+  twoFactorSecret?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -43,6 +51,7 @@ const UserSchema = new Schema<User>(
     phone: { type: String, trim: true },
     image: { type: String, trim: true },
     birthday: { type: Date },
+    gender: { type: String, trim: true, default: "" },
   },
   { timestamps: true },
 );
@@ -50,6 +59,12 @@ const UserSchema = new Schema<User>(
 UserSchema.add({
   emailVerifiedAt: { type: Date },
   marketingOptIn: { type: Boolean, default: false },
+  notificationPreferences: {
+    orderUpdates: { type: Boolean, default: true },
+    promotionalEmails: { type: Boolean, default: true },
+    smsNotifications: { type: Boolean, default: true },
+    newsletter: { type: Boolean, default: true },
+  },
   segments: { type: [String], default: [], index: true },
   active: { type: Boolean, default: true },
   addresses: {
@@ -62,6 +77,8 @@ UserSchema.add({
   },
   passwordResetTokenHash: { type: String, select: false },
   passwordResetExpiresAt: { type: Date, select: false },
+  twoFactorEnabled: { type: Boolean, default: false },
+  twoFactorSecret: { type: String, select: false },
 });
 
 export const UserModel = getModel<User>("User", UserSchema);

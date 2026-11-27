@@ -20,17 +20,43 @@ interface RowResult {
   message: string;
 }
 
-/** Minimal CSV line splitter — handles double-quoted fields with embedded commas/quotes. */
+/** Normalize header strings: strip BOM, zero-width chars, quotes, and convert spaces/hyphens to underscores */
+function normalizeHeader(str: string): string {
+  return str
+    .replace(/^[\uFEFF\u200B-\u200D\uFFFD"'\s]+|["'\s]+$/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s\-_]+/g, "_");
+}
+
+/** Detect delimiter (, or ; or \t) from the header line */
+function detectDelimiter(text: string): string {
+  const firstLine = text.split(/\r?\n/)[0] || "";
+  const commaCount = (firstLine.match(/,/g) || []).length;
+  const semiCount = (firstLine.match(/;/g) || []).length;
+  const tabCount = (firstLine.match(/\t/g) || []).length;
+
+  if (semiCount > commaCount && semiCount > tabCount) return ";";
+  if (tabCount > commaCount && tabCount > semiCount) return "\t";
+  return ",";
+}
+
+/** Robust CSV parser — handles quotes, custom delimiters, CRLF/LF line breaks, and BOM */
 function parseCsv(text: string): string[][] {
+  // Strip UTF-8 Byte Order Mark (BOM) if present at the start of text
+  const cleanText = text.replace(/^[\uFEFF\uEF\uBB\uBF]+/, "");
+  const delimiter = detectDelimiter(cleanText);
+
   const rows: string[][] = [];
   let field = "";
   let row: string[] = [];
   let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
+
+  for (let i = 0; i < cleanText.length; i++) {
+    const c = cleanText[i];
     if (inQuotes) {
       if (c === '"') {
-        if (text[i + 1] === '"') {
+        if (cleanText[i + 1] === '"') {
           field += '"';
           i++;
         } else {
@@ -41,11 +67,11 @@ function parseCsv(text: string): string[][] {
       }
     } else if (c === '"') {
       inQuotes = true;
-    } else if (c === ",") {
+    } else if (c === delimiter) {
       row.push(field);
       field = "";
     } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
+      if (c === "\r" && cleanText[i + 1] === "\n") i++;
       row.push(field);
       rows.push(row);
       field = "";
@@ -54,20 +80,22 @@ function parseCsv(text: string): string[][] {
       field += c;
     }
   }
+
   if (field.length > 0 || row.length > 0) {
     row.push(field);
     rows.push(row);
   }
+
   return rows.filter((r) => r.some((c) => c.trim() !== ""));
 }
 
-const bodySchema = z.object({ csv: z.string().min(1).max(2_000_000) });
+const bodySchema = z.object({ csv: z.string().min(1).max(5_000_000) });
 
 /**
- * Products → Bulk Upload: CSV import, one row per product (single default
- * variant). Re-running the same file is safe — rows are upserted by SKU
- * through the same adminProductSchema every other product write uses.
- * Columns: name, format, sku, variant_label, price_rupees, stock, status?, short_description?
+ * Products → Bulk Upload: CSV import, one row per product.
+ * Re-running the same file is safe — rows are matched and upserted by SKU.
+ * Accepts Excel and Google Sheets CSV exports with UTF-8 BOM support.
+ * Required columns: name, format, sku, variant_label, price_rupees, stock
  */
 export const POST = withErrorHandling("admin/products/bulk", async (request: Request) => {
   const { user, response } = await requireAdminApi("admin");
@@ -77,13 +105,23 @@ export const POST = withErrorHandling("admin/products/bulk", async (request: Req
   if (bad) return bad;
 
   const table = parseCsv(data.csv);
-  if (table.length < 2) return jsonError(400, "empty_csv", "CSV needs a header row plus at least one data row");
-
-  const header = table[0]!.map((h) => h.trim().toLowerCase());
-  const missing = REQUIRED_HEADERS.filter((h) => !header.includes(h));
-  if (missing.length > 0) {
-    return jsonError(400, "missing_columns", `Missing required column(s): ${missing.join(", ")}`);
+  if (table.length < 2) {
+    return jsonError(400, "empty_csv", "CSV file is empty or missing data rows. Please ensure it contains a header row and product rows.");
   }
+
+  const rawHeader = table[0]!;
+  const header = rawHeader.map(normalizeHeader);
+  const missing = REQUIRED_HEADERS.filter((req) => !header.includes(req));
+
+  if (missing.length > 0) {
+    const foundColumns = header.filter(Boolean).join(", ");
+    return jsonError(
+      400,
+      "missing_columns",
+      `Missing required column(s): ${missing.join(", ")}. Found header column(s): ${foundColumns || "none"}`
+    );
+  }
+
   const colIndex = Object.fromEntries(header.map((h, i) => [h, i]));
 
   await connectDb();
@@ -91,18 +129,37 @@ export const POST = withErrorHandling("admin/products/bulk", async (request: Req
 
   for (let r = 1; r < table.length; r++) {
     const cells = table[r]!;
-    const get = (key: string) => (colIndex[key] !== undefined ? (cells[colIndex[key]] ?? "").trim() : "");
-    const sku = get("sku").toUpperCase();
+    const get = (key: string) => {
+      const idx = colIndex[key];
+      return idx !== undefined ? (cells[idx] ?? "").trim() : "";
+    };
+
+    const rawSku = get("sku");
+    const sku = rawSku ? rawSku.toUpperCase() : `SKU-ROW-${r + 1}`;
 
     try {
-      const format = get("format").toLowerCase();
-      if (!(PRODUCT_FORMATS as readonly string[]).includes(format)) {
-        results.push({ row: r + 1, sku, action: "error", message: `Unknown format "${get("format")}" — expected one of ${PRODUCT_FORMATS.join(", ")}` });
+      const name = get("name");
+      if (!name) {
+        results.push({ row: r + 1, sku, action: "error", message: "Product name is required" });
         continue;
       }
-      const pricePaise = Math.round(Number(get("price_rupees")) * 100);
+
+      const format = get("format").toLowerCase();
+      if (!(PRODUCT_FORMATS as readonly string[]).includes(format)) {
+        results.push({
+          row: r + 1,
+          sku,
+          action: "error",
+          message: `Unknown format "${get("format")}" — expected one of: ${PRODUCT_FORMATS.join(", ")}`,
+        });
+        continue;
+      }
+
+      const priceRupeesVal = Number(get("price_rupees"));
+      const pricePaise = Math.round(priceRupeesVal * 100);
       const stockOnHand = Number(get("stock"));
-      if (!Number.isFinite(pricePaise) || pricePaise <= 0) {
+
+      if (!Number.isFinite(priceRupeesVal) || pricePaise <= 0) {
         results.push({ row: r + 1, sku, action: "error", message: "price_rupees must be a positive number" });
         continue;
       }
@@ -111,40 +168,81 @@ export const POST = withErrorHandling("admin/products/bulk", async (request: Req
         continue;
       }
 
-      const existing = await ProductModel.findOne({ "variants.sku": sku });
+      const variantLabel = get("variant_label") || "Default";
+      const statusInput = get("status").toLowerCase();
+      const status = (["draft", "active", "archived"].includes(statusInput) ? statusInput : "draft") as
+        | "draft"
+        | "active"
+        | "archived";
+      const shortDescription = get("short_description") || undefined;
+
+      // Upsert logic: check by SKU first, then by name & format
+      let existing = await ProductModel.findOne({ "variants.sku": sku });
+      if (!existing && name) {
+        existing = await ProductModel.findOne({ name, format });
+      }
+
       if (existing) {
-        const variant = existing.variants.find((v) => v.sku === sku);
-        if (!variant) throw new Error("SKU matched at query time but not in the loaded document");
-        variant.pricePaise = pricePaise;
-        variant.stockOnHand = stockOnHand;
-        variant.label = get("variant_label") || variant.label;
+        existing.name = name;
+        existing.format = format as typeof PRODUCT_FORMATS[number];
+        if (statusInput) existing.status = status;
+        if (shortDescription) existing.shortDescription = shortDescription;
+
+        let variant = existing.variants.find((v) => v.sku === sku);
+        if (variant) {
+          variant.pricePaise = pricePaise;
+          variant.stockOnHand = stockOnHand;
+          if (variantLabel) variant.label = variantLabel;
+        } else if (existing.variants.length > 0) {
+          // Update default variant
+          existing.variants[0].sku = sku;
+          existing.variants[0].pricePaise = pricePaise;
+          existing.variants[0].stockOnHand = stockOnHand;
+          if (variantLabel) existing.variants[0].label = variantLabel;
+        } else {
+          existing.variants.push({
+            sku,
+            label: variantLabel,
+            pricePaise,
+            stockOnHand,
+            isDefault: true,
+          });
+        }
+
         await existing.save();
-        results.push({ row: r + 1, sku, action: "updated", message: `${existing.name} — price/stock updated` });
+        results.push({ row: r + 1, sku, action: "updated", message: `${existing.name} (${sku}) updated` });
         continue;
       }
 
       const candidate = {
-        name: get("name"),
+        name,
         format,
-        status: (["draft", "active", "archived"].includes(get("status")) ? get("status") : "draft") as "draft" | "active" | "archived",
-        shortDescription: get("short_description") || undefined,
+        status,
+        shortDescription,
         variants: [
           {
             sku,
-            label: get("variant_label"),
+            label: variantLabel,
             pricePaise,
             stockOnHand,
             isDefault: true,
           },
         ],
       };
+
       const parsed = adminProductSchema.safeParse(candidate);
       if (!parsed.success) {
-        results.push({ row: r + 1, sku, action: "error", message: parsed.error.issues[0]?.message ?? "Validation failed" });
+        results.push({
+          row: r + 1,
+          sku,
+          action: "error",
+          message: parsed.error.issues[0]?.message ?? "Validation failed",
+        });
         continue;
       }
+
       const doc = await ProductModel.create(parsed.data);
-      results.push({ row: r + 1, sku, action: "created", message: `${doc.name} created` });
+      results.push({ row: r + 1, sku, action: "created", message: `${doc.name} (${sku}) created` });
     } catch (err) {
       const message = err instanceof Error ? err.message : "Unexpected error";
       results.push({ row: r + 1, sku, action: "error", message });

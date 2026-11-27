@@ -46,12 +46,12 @@ export default async function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-14">
-      <header className="mb-10">
-        <p className="font-body text-[11px] font-600 uppercase tracking-[0.42em] text-oj-gold">
+    <div className="mx-auto max-w-6xl px-6 sm:px-8 py-16 lg:py-24">
+      <header className="mb-12 border-b border-oj-taupe/40 pb-10">
+        <p className="font-body text-[10.5px] font-600 uppercase tracking-[0.42em] text-oj-gold-text">
           Checkout
         </p>
-        <h1 className="mt-2 font-display text-4xl font-500 text-oj-forest">Almost yours</h1>
+        <h1 className="mt-3 font-display text-[clamp(36px,5vw,56px)] font-400 leading-none text-oj-forest">Almost yours</h1>
       </header>
       <CheckoutView prefill={prefill} />
     </div>

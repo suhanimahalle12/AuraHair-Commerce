@@ -65,10 +65,10 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="font-display text-3xl font-500 text-oj-forest">Begin your ritual</h1>
-        <p className="mt-2 font-body text-sm font-300 text-oj-ink/70">
+        <h1 className="font-display text-[36px] font-400 leading-none text-oj-forest">Begin your ritual</h1>
+        <p className="mt-3 font-body text-sm font-300 leading-relaxed text-oj-muted">
           Create an account to earn rewards with every order.
         </p>
       </div>
@@ -103,21 +103,21 @@ export default function RegisterPage() {
           autoComplete="new-password"
           placeholder="8+ characters, letters and numbers"
         />
-        <label className="flex items-start gap-3 font-body text-xs font-300 leading-relaxed text-oj-ink/70">
+        <label className="flex items-start gap-3 font-body text-xs font-300 leading-relaxed text-oj-muted">
           <input
             type="checkbox"
             checked={marketingOptIn}
             onChange={(e) => setMarketingOptIn(e.target.checked)}
-            className="mt-0.5 accent-oj-forest"
+            className="mt-0.5 h-4 w-4 accent-oj-forest"
           />
           Send me occasional notes on new rituals and ingredients. No noise, ever.
         </label>
         <SubmitButton pending={pending}>Create account</SubmitButton>
       </form>
 
-      <p className="font-body text-xs text-oj-ink/70">
+      <p className="font-body text-xs text-oj-muted">
         Already with us?{" "}
-        <Link href="/account/login" className="underline-offset-4 transition-colors hover:text-oj-gold hover:underline">
+        <Link href="/account/login" className="oj-link text-oj-forest transition-colors hover:text-oj-gold-text">
           Sign in
         </Link>
       </p>

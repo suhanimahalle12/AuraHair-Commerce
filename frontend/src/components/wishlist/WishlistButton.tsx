@@ -19,10 +19,10 @@ export function WishlistButton({ slug, className }: { slug: string; className?: 
       onClick={() => toggle(slug)}
       className={
         className ??
-        `flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-300 ${
+        `flex h-9 w-9 items-center justify-center rounded-full border shadow-sm backdrop-blur-md transition-all duration-300 ${
           wished
-            ? "border-oj-gold bg-oj-gold/10 text-oj-gold"
-            : "border-oj-forest/20 bg-oj-cream/90 text-oj-forest hover:border-oj-gold hover:text-oj-gold"
+            ? "border-oj-forest bg-oj-forest text-oj-cream"
+            : "border-transparent bg-white/90 text-oj-forest hover:bg-oj-forest hover:text-oj-cream"
         }`
       }
     >

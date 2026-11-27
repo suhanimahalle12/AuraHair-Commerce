@@ -5,6 +5,8 @@ import { useState } from "react";
 interface AccordionSection {
   title: string;
   body: string;
+  /** Body contains rich-text HTML (from the admin editor) and should be rendered, not escaped. */
+  html?: boolean;
 }
 
 /**
@@ -19,23 +21,30 @@ export function PdpAccordion({ sections }: { sections: AccordionSection[] }) {
       {sections.map((s, i) => (
         <div
           key={s.title}
-          className="border-b border-oj-forest/12 py-[18px]"
+          className="border-b border-oj-taupe/40 py-5 first:border-t"
         >
           <button
             type="button"
-            className="flex w-full items-center justify-between text-left"
+            className="group flex w-full items-center justify-between text-left"
             aria-expanded={open === i}
             onClick={() => setOpen(open === i ? null : i)}
           >
-            <span className="font-display text-[21px] text-oj-forest">{s.title}</span>
-            <span className="text-[20px] text-oj-gold transition-transform duration-300">
+            <span className="font-display text-[21px] font-400 text-oj-forest transition-colors duration-300 group-hover:text-oj-gold-text">{s.title}</span>
+            <span className="font-body text-[18px] font-300 text-oj-gold transition-transform duration-300">
               {open === i ? "−" : "+"}
             </span>
           </button>
           {open === i ? (
-            <p className="mt-3 font-body text-sm font-300 leading-[1.75] text-oj-ink/75">
-              {s.body}
-            </p>
+            s.html ? (
+              <div
+                className="mt-4 font-body text-[14px] font-300 leading-[1.85] text-oj-ink/80 [&_p]:m-0 [&_p+p]:mt-3 [&_strong]:font-600 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-oj-gold-text [&_a]:underline [&_a]:underline-offset-4 [&_h2]:font-display [&_h2]:text-base [&_h2]:text-oj-forest [&_h3]:font-display [&_h3]:text-base [&_h3]:text-oj-forest"
+                dangerouslySetInnerHTML={{ __html: s.body }}
+              />
+            ) : (
+              <p className="mt-4 font-body text-[14px] font-300 leading-[1.85] text-oj-ink/80">
+                {s.body}
+              </p>
+            )
           ) : null}
         </div>
       ))}

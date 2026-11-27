@@ -39,3 +39,14 @@ export * from "./Counter";
 export * from "./Settings";
 export * from "./Redirect";
 export * from "./SystemPageSeo";
+export * from "./EmailCampaign";
+export * from "./GiftCard";
+export * from "./PushNotification";
+export * from "./Category";
+export * from "./ReturnRequest";
+export * from "./AdminSession";
+export * from "./LoginHistory";
+export * from "./Segment";
+export * from "./PushSubscription";
+
+

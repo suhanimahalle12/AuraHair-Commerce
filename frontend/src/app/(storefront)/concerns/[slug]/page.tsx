@@ -65,32 +65,32 @@ export default async function ConcernPage({ params }: PageProps) {
       <ShareRail title={concern.title} path={`/concerns/${concern.slug}`} />
 
       {/* ── Dark hero section (reference style) ─────────────────────────── */}
-      <section className="bg-oj-forest text-oj-sand">
-        <div className="mx-auto max-w-[900px] px-6 py-[clamp(56px,8vw,110px)] text-center">
-          <p className="font-body text-[12px] font-600 uppercase tracking-[0.24em] text-oj-gold-light mb-4">
+      <section className="bg-oj-forest-deep text-oj-sand">
+        <div className="mx-auto max-w-[900px] px-6 sm:px-8 py-[clamp(72px,10vw,140px)] text-center">
+          <p className="font-body text-[10.5px] font-600 uppercase tracking-[0.32em] text-oj-gold-light mb-6">
             Shop by Concern
           </p>
-          <h1 className="font-display font-500 leading-none text-oj-sand text-[clamp(44px,6.5vw,88px)]">
+          <h1 className="font-display font-400 leading-[0.98] tracking-[-0.01em] text-oj-cream text-[clamp(44px,6.5vw,92px)]">
             {concern.title}
           </h1>
           {concern.intro ? (
-            <p className="mt-5 mx-auto max-w-[520px] font-body text-lg font-300 leading-[1.7] text-oj-sand/70">
+            <p className="mt-7 mx-auto max-w-[540px] font-body text-[16px] font-300 leading-[1.85] text-oj-sand/75">
               {concern.intro}
             </p>
           ) : null}
           {/* Other concern pills */}
           {allConcerns.length > 1 ? (
-            <div className="mt-9 flex flex-wrap gap-2.5 justify-center">
+            <div className="mt-11 flex flex-wrap gap-2.5 justify-center">
               {allConcerns.map((c) => {
                 const active = c.slug === slug;
                 return (
                   <Link
                     key={String(c._id)}
                     href={`/concerns/${c.slug}`}
-                    className={`rounded-full border px-[18px] py-[10px] font-body text-[12px] font-600 uppercase tracking-[0.08em] transition-all duration-300 ${
+                    className={`rounded-full border px-5 py-2.5 font-body text-[10.5px] font-600 uppercase tracking-[0.2em] transition-all duration-500 ${
                       active
                         ? "border-oj-gold-light bg-oj-gold-light text-oj-forest-deep"
-                        : "border-oj-gold-light/30 text-oj-sand hover:border-oj-gold-light hover:bg-oj-gold-light/10"
+                        : "border-oj-gold-light/25 text-oj-sand/85 hover:border-oj-gold-light hover:text-oj-gold-light"
                     }`}
                   >
                     {c.title}
@@ -104,11 +104,11 @@ export default async function ConcernPage({ params }: PageProps) {
 
       {/* ── Content + key facts ─────────────────────────────────────────── */}
       {concern.content ? (
-        <div className="mx-auto max-w-6xl px-6 py-14">
-          <div className="grid gap-12 lg:grid-cols-3">
+        <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-[clamp(64px,9vw,120px)]">
+          <div className="grid gap-14 lg:grid-cols-3 lg:gap-20">
             <Reveal className="lg:col-span-2">
               <div
-                className="flex flex-col gap-5 font-body text-[15px] font-300 leading-relaxed text-oj-ink/85 [&_p]:m-0"
+                className="flex max-w-[68ch] flex-col gap-6 font-body text-[15px] font-300 leading-[1.85] text-oj-ink/85 [&_p]:m-0 [&_h2]:mt-4 [&_h2]:font-display [&_h2]:text-[30px] [&_h2]:font-400 [&_h2]:leading-tight [&_h2]:text-oj-forest [&_h3]:font-display [&_h3]:text-[23px] [&_h3]:font-400 [&_h3]:text-oj-forest [&_a]:text-oj-gold-text [&_a]:underline [&_a]:underline-offset-4 [&_strong]:font-600 [&_strong]:text-oj-forest"
                 dangerouslySetInnerHTML={{ __html: concern.content }}
               />
             </Reveal>
@@ -116,18 +116,18 @@ export default async function ConcernPage({ params }: PageProps) {
               <Reveal delay={0.1}>
                 <aside
                   aria-label="Key facts"
-                  className="border border-oj-forest/15 bg-white/40 rounded-2xl p-7"
+                  className="rounded-[2px] border border-oj-taupe/40 bg-white p-8 lg:sticky lg:top-28"
                 >
-                  <h2 className="font-body text-[11px] font-700 uppercase tracking-[0.28em] text-oj-gold">
+                  <h2 className="oj-eyebrow border-b border-oj-taupe/30 pb-4">
                     Key facts
                   </h2>
-                  <dl className="mt-5 flex flex-col gap-4">
+                  <dl className="mt-6 flex flex-col gap-5">
                     {concern.seo.keyFacts.map((fact) => (
                       <div key={fact.label}>
-                        <dt className="font-body text-[11px] font-600 uppercase tracking-[0.18em] text-oj-forest/80">
+                        <dt className="font-body text-[10px] font-600 uppercase tracking-[0.24em] text-oj-muted">
                           {fact.label}
                         </dt>
-                        <dd className="mt-1 font-body text-sm text-oj-ink">{fact.value}</dd>
+                        <dd className="mt-1.5 font-display text-[19px] leading-snug text-oj-forest">{fact.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -142,20 +142,20 @@ export default async function ConcernPage({ params }: PageProps) {
       {cards.length > 0 ? (
         <section
           aria-labelledby="ritual-products"
-          className="mx-auto max-w-7xl px-6 py-[clamp(48px,7vw,90px)]"
+          className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 border-t border-oj-taupe/30 py-[clamp(72px,10vw,140px)]"
         >
-          <div className="mb-12 text-center">
-            <p className="font-body text-[12px] font-600 uppercase tracking-[0.24em] text-oj-gold-text mb-3">
+          <div className="mb-[clamp(40px,6vw,72px)] text-center">
+            <p className="oj-eyebrow mb-5">
               The Prescription
             </p>
             <h2
               id="ritual-products"
-              className="font-display font-500 leading-none text-oj-forest text-[clamp(30px,4vw,48px)]"
+              className="font-display font-400 leading-[1.05] text-oj-forest text-[clamp(32px,4.4vw,56px)]"
             >
               Your recommended ritual
             </h2>
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
             {cards.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.06}>
                 <ProductCard product={p} />
@@ -169,19 +169,19 @@ export default async function ConcernPage({ params }: PageProps) {
       {(concern.seo?.faqEntries ?? []).length > 0 ? (
         <section
           aria-labelledby="concern-faq"
-          className="mx-auto max-w-6xl px-6 pb-[clamp(56px,8vw,100px)] border-t border-oj-forest/10 pt-14"
+          className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 border-t border-oj-taupe/30 pb-[clamp(72px,10vw,140px)] pt-[clamp(56px,8vw,96px)]"
         >
           <h2
             id="concern-faq"
-            className="font-display text-2xl font-500 text-oj-forest mb-8"
+            className="mb-10 font-display text-[clamp(30px,4vw,44px)] font-400 leading-tight text-oj-forest"
           >
             Asked often
           </h2>
-          <dl className="flex max-w-3xl flex-col gap-6">
+          <dl className="flex max-w-3xl flex-col border-t border-oj-taupe/40">
             {concern.seo.faqEntries.map((entry) => (
-              <div key={entry.question} className="border-b border-oj-forest/10 pb-6">
-                <dt className="font-body text-sm font-600 text-oj-forest">{entry.question}</dt>
-                <dd className="mt-2 font-body text-sm font-300 leading-relaxed text-oj-ink/80">
+              <div key={entry.question} className="border-b border-oj-taupe/40 py-7">
+                <dt className="font-display text-[21px] font-500 leading-snug text-oj-forest">{entry.question}</dt>
+                <dd className="mt-3 max-w-[68ch] font-body text-[14.5px] font-300 leading-[1.85] text-oj-ink/80">
                   {entry.answer}
                 </dd>
               </div>

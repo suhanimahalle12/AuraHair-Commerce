@@ -18,7 +18,7 @@ export function ProgressBar() {
 
   return (
     <div
-      className="fixed left-0 top-[65px] z-[55] h-0.5 bg-oj-gold-light transition-all duration-75"
+      className="fixed left-0 top-[72px] z-[61] h-px bg-oj-gold transition-[width] duration-75 lg:top-[84px]"
       style={{ width: `${scrollPct}%` }}
     />
   );

@@ -45,10 +45,10 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="font-display text-3xl font-500 text-oj-forest">Reset your password</h1>
-        <p className="mt-2 font-body text-sm font-300 text-oj-ink/70">
+        <h1 className="font-display text-[36px] font-400 leading-none text-oj-forest">Reset your password</h1>
+        <p className="mt-3 font-body text-sm font-300 leading-relaxed text-oj-muted">
           Enter your email and we&apos;ll send a reset link, valid for one hour.
         </p>
       </div>
@@ -75,9 +75,9 @@ export default function ForgotPasswordPage() {
         </>
       )}
 
-      <p className="font-body text-xs text-oj-ink/70">
+      <p className="font-body text-xs text-oj-muted">
         Remembered it?{" "}
-        <Link href="/account/login" className="underline-offset-4 transition-colors hover:text-oj-gold hover:underline">
+        <Link href="/account/login" className="oj-link text-oj-forest transition-colors hover:text-oj-gold-text">
           Back to sign in
         </Link>
       </p>

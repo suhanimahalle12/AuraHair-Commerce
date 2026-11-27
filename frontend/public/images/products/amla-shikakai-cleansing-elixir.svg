@@ -82,7 +82,7 @@
     <text x="0" y="-12" font-family="'Manrope', sans-serif" font-size="7" font-weight="700" letter-spacing="3" fill="#1F3B2E" text-anchor="middle">OJAS</text>
     
     <!-- Product Name -->
-    <text x="0" y="20" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="12" font-weight="600" fill="#1F3B2E" text-anchor="middle">Amla & Shikakai</text>
+    <text x="0" y="20" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="12" font-weight="600" fill="#1F3B2E" text-anchor="middle">Amla &amp; Shikakai</text>
     
     <!-- Product Format -->
     <text x="0" y="45" font-family="'Manrope', sans-serif" font-size="5" font-weight="600" letter-spacing="1.5" fill="#8a887e" text-anchor="middle">CLEANSING ELIXIR</text>

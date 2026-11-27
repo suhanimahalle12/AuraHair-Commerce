@@ -31,9 +31,9 @@ export function ShareRail({ title, path }: { title: string; path: string }) {
   return (
     <div
       aria-label="Share this page"
-      className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2 xl:flex"
+      className="fixed left-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2.5 xl:flex"
     >
-      <span className="mb-1 rotate-180 self-center font-body text-[9px] font-700 uppercase tracking-[0.28em] text-oj-ink/40 [writing-mode:vertical-rl]">
+      <span className="mb-1 rotate-180 self-center font-body text-[9px] font-600 uppercase tracking-[0.34em] text-oj-muted [writing-mode:vertical-rl]">
         Share
       </span>
       {links.map((link) => (
@@ -43,7 +43,7 @@ export function ShareRail({ title, path }: { title: string; path: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Share on ${link.label === "WA" ? "WhatsApp" : link.label === "FB" ? "Facebook" : "X"}`}
-          className="flex h-9 w-9 items-center justify-center border border-oj-forest/20 bg-oj-cream font-body text-[10px] font-700 text-oj-forest transition-colors duration-300 hover:border-oj-gold hover:text-oj-gold"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-oj-taupe/50 bg-white font-body text-[9.5px] font-600 tracking-[0.04em] text-oj-forest transition-all duration-500 hover:border-oj-forest hover:bg-oj-forest hover:text-oj-cream"
         >
           {link.label}
         </a>
@@ -52,7 +52,7 @@ export function ShareRail({ title, path }: { title: string; path: string }) {
         type="button"
         onClick={copy}
         aria-label="Copy link"
-        className="flex h-9 w-9 items-center justify-center border border-oj-forest/20 bg-oj-cream font-body text-[10px] font-700 text-oj-forest transition-colors duration-300 hover:border-oj-gold hover:text-oj-gold"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-oj-taupe/50 bg-white font-body text-[10px] font-600 text-oj-forest transition-all duration-500 hover:border-oj-forest hover:bg-oj-forest hover:text-oj-cream"
       >
         {copied ? "✓" : "⧉"}
       </button>

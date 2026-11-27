@@ -18,7 +18,7 @@ import { env } from "@/lib/env";
 import { getRazorpayKeys, resolveActiveGateway } from "@/lib/payments/keys";
 import { connectDb } from "@backend/lib/db";
 import { logger } from "@/lib/logger";
-import { OrderModel, PaymentModel } from "@backend/models";
+import { GiftCardModel, OrderModel, PaymentModel } from "@backend/models";
 
 export const dynamic = "force-dynamic";
 
@@ -87,6 +87,25 @@ export const POST = withErrorHandling("checkout/orders", async (request: Request
   const { order } = created;
   if (session?.user?.id) {
     await rememberAddress(session.user.id, order.shippingAddress);
+  }
+
+  if (data.giftCardCode) {
+    await connectDb();
+    const gc = await GiftCardModel.findOne({ code: data.giftCardCode.toUpperCase().trim() });
+    if (gc && gc.status === "active" && gc.remainingBalancePaise > 0) {
+      const amountToDeduct = Math.min(gc.remainingBalancePaise, order.amounts.totalPaise);
+      gc.remainingBalancePaise -= amountToDeduct;
+      if (gc.remainingBalancePaise <= 0) {
+        gc.remainingBalancePaise = 0;
+        gc.status = "redeemed";
+      }
+      gc.redemptions.push({
+        orderNumber: order.orderNumber,
+        amountPaise: amountToDeduct,
+        redeemedAt: new Date(),
+      });
+      await gc.save();
+    }
   }
 
   const site = env().NEXT_PUBLIC_SITE_URL;

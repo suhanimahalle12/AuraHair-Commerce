@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function WishlistPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-14">
+    <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 pb-[clamp(72px,10vw,128px)] pt-[clamp(48px,7vw,88px)]">
       <PageHero eyebrow="Kept" title="Your wishlist" />
       <WishlistPageView />
     </div>
